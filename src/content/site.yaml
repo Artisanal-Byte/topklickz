@@ -32,23 +32,20 @@ navbar:
   buttonText: Get in Touch
   buttonLink: /contact
 hero:
-  title: WE CRAFT
-  subtitle: DISTINCTIVE BRANDS
-  description: FOR A DIGITAL WORLD.
+  title: ' WE CREATE WHAT CLICKS.'
+  subtitle: BUILD WHAT GROWS.
+  description: |
+    DELIVER WHAT'S WORTH RELISHING. 
   buttonText: Scroll to Explore
   buttonIcon: mdi:arrow-down
   image: /uploads/hero/hero/image.png
 studio:
-  sectionNumber: '02'
-  sectionTitle: Studio
-  title: >-
-    TOPKLICKZ is a branding, website and content studio helping ambitious
-    businesses create meaningful connections through strategy, design and
-    digital execution.
-  description: >-
-    We partner with founders, startups and growing businesses to create brands,
-    websites and content systems that remain relevant, recognizable and
-    impactful.
+  title: |
+    FROM “WHAT IF?” TO “WHAT’S NEXT?”
+  description: >
+    We turn ambitious ideas into brands, experiences and digital solutions built
+    for growth. We bring strategy, creativity, technology and performance
+    together to help brands show up, stand out and move forward.
   clientTitle: Selected clients
   clients:
     - logo: /uploads/clients/studio/clients/0/logo.png
@@ -68,78 +65,107 @@ services:
   endTitle: practice.
   items:
     - number: '01'
-      title: Brand Strategy
-      description: >-
-        We help brands discover their voice, define their position and create a
-        foundation for sustainable growth.
+      title: BRAND IDENTITY
+      description: >
+        Basic isn't the brief. From the big idea to the tiniest detail, we make
+        your identity impossible to mistake for anyone else's.
       features:
-        - Research
+        - Strategy
         - Positioning
-        - Messaging
-        - Brand Architecture
-        - Customer Insights
+        - Visual Identity
+        - Brand Collaterals
+        - Guidelines
       image: /uploads/services/services/items/0/image.png
-      buttonText: Explore Strategy
+      buttonText: GET THE FULL PICTURE
       buttonIcon: mdi:arrow-top-right
     - number: '02'
-      title: Brand Identity
-      description: >-
-        We create visual identities that build recognition, consistency and
-        trust across every customer touchpoint.
+      title: SEARCH & AI VISIBILITY
+      description: >
+        Being online is easy. Getting noticed is the real game. We help you
+        climb search rankings, show up in AI-generated answers and get
+        discovered by the people already looking for what you offer.
       features:
-        - 'Logo Systems '
-        - 'Visual Language '
-        - 'Guidelines '
-        - 'Creative Direction '
-        - Marketing Assets
+        - Search Engine Optimization
+        - Answer Engine Optimization
+        - Generative Engine Optimization
+        - Technical SEO
+        - Local SEO
       image: /uploads/services/services/items/1/image.png
-      buttonText: See Brand Systems
+      buttonText: GET FOUND
       buttonIcon: mdi:arrow-top-right
     - number: '03'
-      title: Website Design
-      description: >-
-        We design digital experiences that communicate clearly, perform
-        effectively and leave lasting impressions.
+      title: SOCIAL MEDIA STRATEGY
+      description: >
+        No copy-paste content. No posting just for the sake of it. From content
+        that catches eyes to creator collabs that build buzz, we make your
+        social presence worth paying attention to.
       features:
-        - 'UX Strategy '
-        - 'UI Design '
-        - 'Webflow Development '
-        - WordPress Development
-        - ' Landing Pages'
+        - Scroll-Stopping Content
+        - Influencer Campaigns
+        - Audience Engagement
+        - Trend & Culture Research
+        - Content Direction
       image: /uploads/services/services/items/2/image.png
-      buttonText: Explore Digital Experiences
+      buttonText: 'EXPLORE OUR SOCIAL GAME '
       buttonIcon: mdi:arrow-top-right
     - number: '04'
-      title: Social Media Systems
-      description: >-
-        We create visual identities that build recognition, consistency and
-        trust across every customer touchpoint.
+      title: PERFORMANCE MARKETING
+      description: >
+        Clicks are cool. Conversions are better. From smarter ad campaigns to
+        bringing back almost-customers, we turn ad spend into opportunities that
+        actually move the needle.
       features:
-        - 'Content Strategy '
-        - Campaign Design
-        - ' Creative Direction'
-        - ' Reels & Short-form Content'
-        - ' Community Building'
+        - Google Ads
+        - Meta Ads
+        - Lead Generation
+        - Conversion Rate Optimisation (CRO)
+        - Retargeting Campaigns
       image: /uploads/services/services/items/3/image.png
-      buttonText: Explore Campaign Work
+      buttonText: 'SEE HOW WE MAKE IT COUNT '
       buttonIcon: mdi:arrow-top-right
     - number: '05'
-      title: Performance Marketing
-      description: >-
-        We help businesses connect with the right audience through strategic and
-        measurable marketing initiatives.
+      title: WEB DESIGN & DEVELOPMENT
+      description: >
+        Good looks are a start. Great experiences seal the deal. We design and
+        build digital experiences that look sharp, work smoothly and do more
+        than just sit pretty.
       features:
-        - 'Meta Advertising '
-        - 'Google Advertising '
-        - Lead Generation
-        - ' Conversion Optimization '
-        - Analytics
-      buttonText: Explore Digital Experiences
+        - UI Design
+        - Web Design
+        - Custom Website Development
+        - SaaS Platforms
+        - E-commerce Development
+      buttonText: EXPLORE THE BUILD
+      buttonIcon: mdi:arrow-top-right
+    - number: '06'
+      title: CREATIVE DESIGN
+      description: >
+        Basic visuals? Not our thing. From bold graphics to edits that hit just
+        right, we turn creative ideas into visuals that make people look twice.
+      features:
+        - Graphic Design
+        - Video Editing
+        - Motion Graphics
+        - 'Campaign Creatives '
+        - Marketing Collaterals
+      buttonText: BEYOND THE BRIEF
+      buttonIcon: mdi:arrow-top-right
+    - number: '07'
+      title: PHOTOGRAPHY & PRODUCTION
+      description: >
+        Lights on, cameras rolling, ideas in action. We bring your brand to life
+        with visuals and videos that catch the eye and keep the vibe alive.
+      features:
+        - Brand Shoots
+        - Product Shoots
+        - Lifestyle Content
+        - Commercial Films
+        - Podcast Production
+      buttonText: 'TAKE THE SPOTLIGHT '
       buttonIcon: mdi:arrow-top-right
 work:
-  title: Selected Work
-  description: ' Creating a premium hospitality experience through strategy, design and storytelling.'
-  buttonText: See All
+  title: A look at the ideas, stories and experiences we’ve brought to life.
+  buttonText: See What We’ve Done
   buttonIcon: mdi:arrow-right
   projects:
     - image: /uploads/work/work/projects/0/image.png
@@ -163,11 +189,11 @@ work:
         Creating a premium hospitality experience through strategy, design and
         storytelling.
 trustedBrands:
-  title: Trusted by
-  highlight: ambitious brands.
-  description: >-
-    From startups to established businesses, we collaborate with organizations
-    looking to create stronger brands and more meaningful customer experiences.
+  title: THE BRANDS BEHIND
+  highlight: THE JOURNEY
+  description: >
+    Proud to work with brands that trust us to bring their ideas to life, build
+    their presence and create something worth remembering.
   logos:
     - image: /uploads/clients/trustedBrands/logos/0/image.png
       alt: Neujin Solutions Logo
@@ -185,42 +211,60 @@ trustedBrands:
     - image: /uploads/clients/trustedBrands/logos/5/image.png
       alt: veer prabhu
 testimonials:
-  title: WHAT FOUNDERS
-  highlight: SAY
+  title: 'Real Experiences from '
+  highlight: Our Clients
   items:
-    - quote: >-
-        "TOPKLICKZ transformed the way our brand communicates. Their strategic
-        thinking and attention to detail made a lasting impact."
+    - quote: >
+        Topklickz handled the digital marketing for the Bainbridge Open 1.O
+        event extremely well. Their team's performance was excellent from start
+        to finish. They truly stand out as a top digital marketing agency and
+        one of the best advertising agencies you  
       image: /uploads/testimonials/testimonials/items/0/image.png
-      name: Aurum Cafe
-      designation: Founder
-    - quote: >-
-        "The team helped us build a clear identity and digital presence that
-        truly represents who we are."
+      name: Keyur Patel
+      designation: ' Owner - Bainbridge Pickleball Club LLP'
+    - quote: >
+        I strongly recommend "Topklickz-Digital Marketing Agency" for anyone
+        seeking a reliable partner for website development. Their blend of
+        design expertise, technical knowledge, and high end support results in a
+        final product that exceeds expectations. A big thanks to Topklickz, my
+        new website now serves live as an effective platform for my business! 
       image: /uploads/testimonials/testimonials/items/1/image.png
-      name: Pickleball Community
-      designation: Founder
-    - quote: >-
-        "The team helped us build a clear identity and digital presence that
-        truly represents who we are."
+      name: 'Neha Goyal '
+      designation: ' Owner - Designmohalla'
+    - quote: >
+        Recently got my website developed with Topklickz, and it turned out
+        amazing! The entire team was super supportive throughout the process.
+        Highly professional and efficient. 100% recommended! 
       image: /uploads/testimonials/testimonials/items/2/image.png
-      name: Sarah Johnson
-      designation: Marketing Director, NovaTech Solutions
-    - quote: >-
-        "The team helped us build a clear identity and digital presence that
-        truly represents who we are."
-      image: /uploads/testimonials/testimonials/items/3/image.png
-      name: Michael Chen
-      designation: Founder, BrightScale
-    - quote: >-
-        "The team helped us build a clear identity and digital presence that
-        truly represents who we are."
-      image: /uploads/testimonials/testimonials/items/4/image.webp
-      name: Emily Roberts
-      designation: CEO, Horizon Digital
+      name: 'Vanshita '
+      designation: Manager - Helox Power
+    - quote: >
+        Very good agency with wide range of services. Very knowledgeable people
+        with great attitude towards work. Highly recommended for their services.
+      image: /uploads/testimonials/testimonials/items/3/image.webp
+      name: Aalap Sharma
+      designation: Treasurer - Indian Pickleball Association
+    - quote: >
+        Great Work, Great Team, always ready to help and solve your problems.
+        Happy to have such agency to work with.
+      name: Zeel Salecha
+      designation: 'Founder - Ecogreenz '
+    - quote: >
+        We got our website designed and developed by Topklickz, and we’re really
+        happy with the outcome. They understood our requirements, suggested the
+        right improvements, and built a clean and professional website for Havoc
+        Consultants. The team was responsive and easy to work with throughout
+        the process. Highly recommended !!!
+      name: M R Shah
+      designation: Founder - Havoc consultants Pvt Ltd
+    - quote: >
+        Apurva at the Helm is pure Magic!!!Team is just Wowww, covered all Bases
+        and super quick with all the changes suggested!!Highly Recommended💯
+      name: Munil Shah
+      designation: Havoc Consultants Pvt Ltd
 fieldNotes:
-  title: "FIELD NOTES\L"
-  highlight: FROM THE STUDIO.
+  title: 'The Klick '
+  highlight: Journal
   buttonText: See All
   buttonIcon: mdi:arrow-right
   posts:
@@ -243,19 +287,20 @@ fieldNotes:
         Discover how research, strategy and design come together to build
         user-focused digital products.
 teamCulture:
-  title: Passion, curiosity and craftsmanship power everything
-  highlight: we create.
-  descriptionOne: >-
-    We believe meaningful brands are built through thoughtful strategy,
-    purposeful design and consistent execution.
-  descriptionTwo: >-
-    Our approach combines creativity, collaboration and clarity to create
-    experiences that connect with people and support business growth.
+  title: 'The Klickz Crew Makes Growth '
+  highlight: Happen.
+  descriptionOne: >
+    A little chaos, a lot of ideas, and zero boring brainstorms. We’re always
+    bouncing ideas around, hyping each other up, and throwing in the occasional
+    “wait, hear me out.” Not every idea is a hit, but that’s part of the fun. We
+    figure things out together, learn as we go, and turn random “what ifs” into
+    Klickz that count. We keep things fun, help each other grow, and enjoy the
+    process along the way.
   image: /uploads/creative/teamCulture/image.png
   imageAlt: TOPKLICKZ team celebrating together at the studio.
 faq:
-  title: FREQUENTLY
-  highlight: ASKED
+  title: ' AS IT '
+  highlight: IS
   items:
     - question: What services does TOPKLICKZ offer?
       answer: >-
@@ -284,13 +329,14 @@ faq:
         project management tools, and regular communication.
       defaultOpen: false
 cta:
-  title: LET'S CREATE SOMETHING
-  highlight: MEMORABLE.
-  description: >-
-    Whether you're launching a new venture, evolving an existing brand or
-    improving your digital presence, we'd love to hear from you.
+  title: 'YOUR BRAND’S GROWTH ERA '
+  highlight: STARTS NOW.
+  description: >
+    Ready to get noticed and get growing? We bring the strategy, creativity and
+    digital moves to turn your brand’s potential into real progress. It’s time
+    to make things klick.
   button:
-    text: START A PROJECT
+    text: MAKE IT KLICK
     icon: mdi:arrow-right
 footer:
   logo: /uploads/footer/footer/logo.png

@@ -11,13 +11,17 @@ const { footer } = Astro.props;
             <!-- Logo -->
 
             <div>
-                <Image
-                    src={footer.logo}
-                    alt="Footer Logo"
-                    width={100}
-                    height={100}
-                    class="h-16 w-auto"
-                />
+                {
+                    footer?.logo && (
+                        <Image
+                            src={footer.logo}
+                            alt="Footer Logo"
+                            width={100}
+                            height={100}
+                            class="h-16 w-auto"
+                        />
+                    )
+                }
 
                 <div class="mt-6 space-y-2 text-sm text-neutral-300">
                     <p>{footer.email}</p>
