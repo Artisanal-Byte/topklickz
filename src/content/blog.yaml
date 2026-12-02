@@ -1,0 +1,38 @@
+seo:
+  title: Vel enim consequuntu
+  description: Id voluptatem Iust
+hero:
+  eyebrow: UNCOVER IDEAS,
+  titleLine1: UNCOVER IDEAS,
+  titleLine2: INSIGHTS,
+  titleLine3: 'AND '
+  highlight: GROWTH.
+  description: >-
+    Explore expert perspectives, practical strategies, and creative thinking on
+    branding, digital marketing, web experiences, AI, and business growth.
+    Designed to help ambitious brands stay ahead.
+featuredPost:
+  badge: Ducimus ut Nam inve
+  post: first-post
+latestInsights:
+  title: Latest insights
+  viewAllText: View all insights
+  viewAllLink: /blog-inner
+  posts:
+    - slug: first-post
+      image: /uploads/blog/cards/latestInsights/posts/0/image.webp
+      imageAlt: How E-E-A-T Influences Your SEO Strategy and Rankings
+      badge: NEWS
+      title: How E-E-A-T Influences Your SEO Strategy and Rankings
+      description: >-
+        Learn how Google’s E-E-A-T principles impact SEO and discover strategies
+        to build expertise, authority, and trust to improve your search
+        visibility.
+newsletter:
+  title: Stay ahead of the curve.
+  description: >+
+    Every brand strategy engagement follows a proven creative process — rigorous
+    enough to deliver real insight, flexible enough to meet you where you are.
+
+  placeholder: pohac@mailinator.com
+  buttonText: Subscribe

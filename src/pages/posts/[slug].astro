@@ -1,24 +1,58 @@
 ---
 import { getCollection, getEntry, render } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import AboutCtc from '../../components/AboutCtc.astro';
+import BlogDetail from '../../components/blog/BlogDetail.astro';
+import { createReader } from '@keystatic/core/reader';
+import config from '../../../keystatic.config';
 
 export const prerender = true;
 
 const { slug } = Astro.params;
 if (!slug) throw new Error('Slug not found');
-const post = await getEntry('posts', slug);
 
-if (!post) throw new Error('No post found for this slug');
-const { Content } = await render(post);
+const reader = createReader(process.cwd(), config);
+const site = await reader.singletons.site.read();
+const blog = await reader.singletons.blog.read();
+const post = await reader.collections.posts.read(slug);
+const entry = post ? await getEntry('posts', slug) : undefined;
+
+const card = blog?.latestInsights?.posts.find((item) => item.slug === slug);
+if (!post && !card) throw new Error('No post found for this slug');
+const Content = entry ? (await render(entry)).Content : undefined;
+
+const nonEmpty = (value?: string | null) => value?.trim() || undefined;
+
+const displayTitle = nonEmpty(card?.title) ?? nonEmpty(post?.title) ?? 'Blog Article';
+const displayDescription = nonEmpty(card?.description);
+const displayImage = card?.image ?? post?.coverImage ?? undefined;
+const displayImageAlt = nonEmpty(card?.imageAlt) ?? displayTitle;
 
 // Generate static pages
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts.map(post => ({ params: { slug: post.id } }));
+	const posts = await getCollection('posts');
+	const pathReader = createReader(process.cwd(), config);
+	const blogPage = await pathReader.singletons.blog.read();
+	const slugs = new Set(posts.map((post) => post.id));
+	(blogPage?.latestInsights?.posts ?? []).forEach((card) => slugs.add(card.slug));
+	return [...slugs].map((postSlug) => ({ params: { slug: postSlug } }));
 }
 ---
 
-<Layout title={post.data.title}>
-  <h1>{post.data.title}</h1>
-  <Content />
+<Layout
+	title={`${displayTitle} | TOPKLICKZ`}
+	description={displayDescription}
+>
+	<Header navbar={site?.navbar} />
+	<BlogDetail
+		title={displayTitle}
+		heroImage={displayImage}
+		heroImageAlt={displayImageAlt}
+	>
+		{Content && <Content />}
+	</BlogDetail>
+	<AboutCtc />
+	<Footer footer={site?.footer} />
 </Layout>

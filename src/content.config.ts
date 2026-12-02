@@ -7,6 +7,7 @@ const posts = defineCollection({
   // Type-check frontmatter using a schema
   schema: z.object({
     title: z.string(),
+    coverImage: z.string().optional(),
   }),
 });
 
