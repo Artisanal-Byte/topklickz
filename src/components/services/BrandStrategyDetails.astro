@@ -1,182 +1,131 @@
 ---
+interface WhatWeDoItem {
+  number: string;
+  title: string;
+  description: string;
+}
+
 interface Props {
-	title?: string;
-	description?: string;
-	descriptionTwo?: string;
-	image?: string;
-	imageAlt?: string;
-	disciplines?: string[];
+  title?: string;
+  description?: string;
+  descriptionTwo?: string;
+  image?: string;
+  imageAlt?: string;
+  disciplines?: string[];
+  whatWeDo?: WhatWeDoItem[];
 }
 
 const {
-	title = "Brand Strategy",
-
-	description =
-		"Strategy is the spine of everything we build. Without a clear strategic foundation, even the most beautiful brand falls flat. We create the thinking that makes your brand impossible to ignore — and hard to forget.",
-
-	descriptionTwo =
-		"Our brand strategy practice combines market intelligence, audience psychology and creative intuition to give you a positioning that is both defensible and distinctive. We work collaboratively, embedding with your team to surface insights that no external consultant could find alone.",
-
-	image = "/img/brandstratagy.png",
-	imageAlt = "Brand strategy work",
-	disciplines = ["Research", "Positioning", "Messaging", "Brand Architecture", "Customer Insights"],
+  title = "Brand Strategy",
+  description = "Strategy is the spine of everything we build. Without a clear strategic foundation, even the most beautiful brand falls flat. We create the thinking that makes your brand impossible to ignore — and hard to forget.",
+  descriptionTwo = "Our brand strategy practice combines market intelligence, audience psychology and creative intuition to give you a positioning that is both defensible and distinctive.",
+  image = "/img/brandstratagy.png",
+  imageAlt = "Brand strategy work",
+  disciplines = ["Research", "Positioning", "Messaging", "Brand Architecture", "Customer Insights"],
+  whatWeDo = [],
 } = Astro.props;
 ---
 
-<section>
-	<div class="mx-auto max-w-7xl px-4 lg:px-8 lg:py-0 py-10">
-		<!-- Top button -->
-		<a href="#what-we-do" class="site-btn !mt-0">
-			<span
-				class="
-					gradient-bg
-					h-[18px]
-					w-[18px]
-					shrink-0
-					rounded-full
-				"
-			></span>
+<section id="what-we-do" class="w-full">
+  <div class="mx-auto max-w-7xl px-4 py-10 lg:px-8 lg:py-0">
+    <a href="#what-we-do" class="site-btn !mt-0">
+      <span class="h-[18px] w-[18px] shrink-0 rounded-full gradient-bg"></span>
+      <span>What We Do</span>
+    </a>
 
-			<span>What We Do</span>
-		</a>
+    {whatWeDo.length > 0 ? (
+      <div class="mt-[32px] grid grid-cols-1 gap-[45px] lg:grid-cols-[540px_minmax(0,1fr)] lg:gap-[20px]" data-what-we-do>
+        <div>
+          <h2 class="font-clash text-[34px] font-bold leading-[1] tracking-[-0.04em] text-black lg:text-[62px]">{title}</h2>
+          <ul class="mt-[20px] space-y-[7px]" aria-label={`${title} topics`}>
+            {whatWeDo.map((item, index) => (
+              <li>
+                <button
+                  type="button"
+                  class:list={["what-we-do-topic block w-fit font-geist text-left text-[25px] leading-[1.12] tracking-[-0.02em] transition-colors duration-300", index === 0 ? "is-active text-[#171717]" : "text-[#B7B7B7] hover:text-black"]}
+                  data-topic-index={index}
+                  data-description={item.description}
+                  aria-controls="what-we-do-description"
+                  aria-selected={index === 0 ? "true" : "false"}
+                  role="tab"
+                >
+                  {item.title}
+                </button>
+              </li>
+            ))}
+          </ul>
+          <div class="mt-[19px] h-[3px] w-[10px] rounded-full bg-[linear-gradient(90deg,#FF9B38_0%,#FF336F_45%,#693BFF_100%)]"></div>
+        </div>
 
-		<!-- Content Grid -->
-		<div
-			class="
-				mt-[32px]
-				grid
-				grid-cols-1
-				gap-[45px]
-				lg:grid-cols-[540px_minmax(0,1fr)]
-				lg:gap-[20px]
-			"
-		>
-			<!-- LEFT -->
-			<div>
-				<h2
-					class="
-						font-clash
-						text-[34px]
-						font-bold
-						leading-[1]
-						tracking-[-0.04em]
-						text-black
-						lg:text-[62px]
-					"
-				>
-					{title}
-				</h2>
+        <div class="max-w-[720px]" role="tabpanel" aria-live="polite">
+          <p id="what-we-do-description" class="font-clash text-[15px] leading-[1.45] tracking-[-0.02em] text-[#171717] lg:text-[25px] lg:leading-[1.42]">{whatWeDo[0]?.description}</p>
+          <div class="mt-[28px] w-full max-w-[720px] overflow-hidden bg-[#F5F1EC] lg:mt-[30px]">
+            <img src={image} alt={imageAlt} loading="lazy" class="block aspect-[2.45/1] w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02]" />
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div class="mt-[32px] grid grid-cols-1 gap-[45px] lg:grid-cols-[540px_minmax(0,1fr)] lg:gap-[20px]">
+        <div>
+          <h2 class="font-clash text-[34px] font-bold leading-[1] tracking-[-0.04em] text-black lg:text-[62px]">{title}</h2>
+          <div class="mt-[20px]">
+            <ul class="space-y-[7px]">
+              {disciplines.map((discipline, index) => (
+                <li><button type="button" class:list={["block w-fit font-geist text-left text-[25px] leading-[1.12] tracking-[-0.02em] transition-colors duration-300", index === 0 ? "font-normal text-[#171717]" : "font-normal text-[#B7B7B7] hover:text-black"]}>{discipline}</button></li>
+              ))}
+            </ul>
+            <div class="mt-[19px] h-[3px] w-[10px] rounded-full bg-[linear-gradient(90deg,#FF9B38_0%,#FF336F_45%,#693BFF_100%)]"></div>
+          </div>
+        </div>
 
-				<!-- Discipline List -->
-				<div class="mt-[20px]">
-					<ul class="space-y-[7px]">
-						{
-							disciplines.map((title, index) => (
-								<li>
-									<button
-										type="button"
-										class:list={[
-											`
-												block
-												w-fit
-												font-geist
-												text-left
-												text-[25px]
-												leading-[1.12]
-												tracking-[-0.02em]
-												transition-colors
-												duration-300
-											`,
-											index === 0
-												? "font-normal text-[#171717]"
-												: "font-normal text-[#B7B7B7] hover:text-black",
-										]}
-									>
-										{title}
-									</button>
-								</li>
-							))
-						}
-					</ul>
-
-					<!-- small gradient line -->
-					<div
-						class="
-							mt-[19px]
-							h-[3px]
-							w-[10px]
-							rounded-full
-							bg-[linear-gradient(90deg,#FF9B38_0%,#FF336F_45%,#693BFF_100%)]
-						"
-					></div>
-				</div>
-			</div>
-
-			<!-- RIGHT -->
-			<div class="max-w-[720px]">
-				<!-- Main description -->
-				<p
-					class="
-						font-clash
-						text-[15px]
-						leading-[1.45]
-						tracking-[-0.02em]
-						text-[#171717]
-						lg:text-[25px]
-						lg:leading-[1.42]
-					"
-				>
-					{description}
-				</p>
-
-				<!-- Second description -->
-				<p
-					class="
-						mt-[27px]
-						max-w-[600px]
-						font-clash
-						text-[13px]
-						font-normal
-						leading-[1.55]
-						tracking-[-0.01em]
-						text-[#313131]
-						lg:mt-[34px]
-						lg:text-[18px]
-						lg:leading-[1.6]
-					"
-				>
-					{descriptionTwo}
-				</p>
-
-				<!-- Image -->
-				<div
-					class="
-						mt-[28px]
-						w-full
-						max-w-[720px]
-						overflow-hidden
-						bg-[#F5F1EC]
-
-						lg:mt-[30px]
-					"
-				>
-					<img
-						src={image}
-						alt={imageAlt}
-						loading="lazy"
-						class="
-							block
-							aspect-[2.45/1]
-							w-full
-							object-cover
-							transition-transform
-							duration-500
-							ease-out
-							hover:scale-[1.02]
-						"
-					/>
-				</div>
-			</div>
-		</div>
-	</div>
+        <div class="max-w-[720px]">
+          <p class="font-clash text-[15px] leading-[1.45] tracking-[-0.02em] text-[#171717] lg:text-[25px] lg:leading-[1.42]">{description}</p>
+          <p class="mt-[27px] max-w-[600px] font-clash text-[13px] leading-[1.55] tracking-[-0.01em] text-[#313131] lg:mt-[34px] lg:text-[18px] lg:leading-[1.6]">{descriptionTwo}</p>
+          <div class="mt-[28px] w-full max-w-[720px] overflow-hidden bg-[#F5F1EC] lg:mt-[30px]">
+            <img src={image} alt={imageAlt} loading="lazy" class="block aspect-[2.45/1] w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.02]" />
+          </div>
+        </div>
+      </div>
+    )}
+  </div>
 </section>
+
+{whatWeDo.length > 0 && (
+  <script is:inline>
+    (() => {
+      const root = document.querySelector("[data-what-we-do]");
+      if (!root || root.dataset.ready === "true") return;
+      root.dataset.ready = "true";
+
+      const topics = Array.from(root.querySelectorAll("[data-topic-index]"));
+      const description = root.querySelector("[data-topic-index]")?.closest("[data-what-we-do]")?.querySelector("#what-we-do-description");
+
+      const activate = (index) => {
+        topics.forEach((topic, topicIndex) => {
+          const active = topicIndex === index;
+          topic.classList.toggle("is-active", active);
+          topic.classList.toggle("text-[#171717]", active);
+          topic.classList.toggle("text-[#B7B7B7]", !active);
+          topic.setAttribute("aria-selected", String(active));
+        });
+        const activeTopic = topics[index];
+        if (description && activeTopic) description.textContent = activeTopic.dataset.description || "";
+      };
+
+      topics.forEach((topic) => {
+        const index = Number(topic.dataset.topicIndex);
+        topic.addEventListener("mouseenter", () => activate(index));
+        topic.addEventListener("focus", () => activate(index));
+        topic.addEventListener("click", () => activate(index));
+      });
+    })();
+  </script>
+)}
+
+<style>
+  @media (prefers-reduced-motion: reduce) {
+    .what-we-do-topic {
+      transition: none;
+    }
+  }
+</style>

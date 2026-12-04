@@ -11,11 +11,13 @@ export interface ServicePageData {
   detailsDescription: string;
   detailsDescriptionTwo: string;
   disciplines: string[];
+  whatWeDo?: { number: string; title: string; description: string }[];
   approachIntro: string;
   approachHeading: string;
-  steps: { number: string; title: string; description: string; tags: string[] }[];
+  steps: { number: string; title: string; description: string; tags?: string[] }[];
   deliverables: { number: string; title: string }[];
   deliverablesDescription: string;
+  whatYouGetHeading?: string;
   faqs: { question: string; answer: string }[];
 }
 
@@ -56,15 +58,22 @@ export const servicePages: Record<string, ServicePageData> = {
   "brand-identity": {
     slug: "brand-identity", number: "07", category: "Brand Identity", title: "Brand", gradientTitle: "Identity.",
     description: "We turn the right strategy into a distinctive visual system that people recognise, remember and trust.", image: "/uploads/services/services/items/0/image.png", imageAlt: "Brand identity design",
-    detailsTitle: "Brand Identity", detailsDescription: "A strong identity gives every idea a recognisable shape. We create flexible visual systems that make your brand unmistakable wherever it shows up.", detailsDescriptionTwo: "From the logo and typography to colour, imagery and motion, every element is designed to work together with clarity and character.", disciplines: ["Visual Direction", "Logo Systems", "Typography", "Colour Systems", "Brand Guidelines"],
-    approachHeading: "Five moves to a memorable identity.", approachIntro: "We turn strategic clarity into a visual language your team can use confidently across every channel.", steps: commonSteps([
-      { number: "01", title: "Creative Direction", description: "We establish the visual territory, references and point of view that make your brand feel like itself.", tags: ["Moodboards", "Art Direction", "Visual Territories"] },
-      { number: "02", title: "Identity System", description: "We design the core identity assets and the rules that keep them working together.", tags: ["Logo System", "Typography", "Colour Palette"] },
-      { number: "03", title: "Applications", description: "We bring the identity to life across the touchpoints that matter most to your audience.", tags: ["Digital", "Print", "Social"] },
-      { number: "04", title: "Design Language", description: "We define the supporting details that make your brand feel consistent without feeling repetitive.", tags: ["Imagery", "Layouts", "Motion"] },
-      { number: "05", title: "Guidance & Handoff", description: "We leave your team with a clear system, examples and confidence to keep building.", tags: ["Guidelines", "Templates", "Handoff"] },
+    detailsTitle: "Brand Identity", detailsDescription: "A strong identity gives every idea a recognisable shape. We create flexible visual systems that make your brand unmistakable wherever it shows up.", detailsDescriptionTwo: "From the logo and typography to colour, imagery and motion, every element is designed to work together with clarity and character.", disciplines: ["Strategy", "Positioning", "Visual Identity", "Brand Collaterals", "Guidelines"],
+    whatWeDo: [
+      { number: "01", title: "Strategy", description: "Before we touch the visuals, we get into the thinking. What does your brand stand for? Who needs to know about it? And what makes it worth choosing? We connect the dots between your business, your audience, and your goals to give your brand a direction that actually makes sense." },
+      { number: "02", title: "Positioning", description: "Your brand shouldn’t blend into a market full of lookalikes. We figure out what makes you different, what your audience cares about, and where you can own your space. The result? A clear point of view and a brand people have a reason to pick, not just another option on the list." },
+      { number: "03", title: "Visual Identity", description: "Time to give your brand its look and feel. From logos and colour palettes to typography and graphic elements, we build a visual language that matches your personality. Every detail has a role, every element works together, and the whole thing feels like you, not a template picked off the internet." },
+      { number: "04", title: "Brand Collaterals", description: "Your identity needs to show up well everywhere, not just on your website. We take your brand across business cards, stationery, presentations, and digital creatives, making sure every touchpoint feels connected. Different formats, one consistent brand identity." },
+      { number: "05", title: "Guidelines", description: "A great identity only works when people know how to use it. We put together clear, practical guidelines for your logo, colours, typography, imagery, and other visual elements. No guesswork, no random design choices, just a shared playbook that keeps your brand looking like itself." },
+    ],
+    approachHeading: "Five steps to a brand that feels like you.", approachIntro: "No jumping straight into logos. No designing just because something looks cool. We get the thinking right first, then turn it into an identity that feels right for your brand and works in the real world.", steps: commonSteps([
+      { number: "01", title: "Get to Know Your Brand", description: "We get to know your business, audience, competitors, and ambitions before jumping into ideas. The better we understand the bigger picture, the smarter our next moves become." },
+      { number: "02", title: "Find Your Difference", description: "We pin down what makes your brand different and why people should care. That becomes the starting point for your positioning, messaging, and creative direction." },
+      { number: "03", title: "Bring It to Life", description: "We turn the strategy into a visual identity, exploring the right mix of logos, colours, typography, and design elements to make your brand instantly feel like itself." },
+      { number: "04", title: "Take It Everywhere", description: "We bring your identity into the real world, from business stationery and presentations to packaging and digital assets. The brand stays consistent, wherever it shows up." },
+      { number: "05", title: "Make It Consistent", description: "We put the rules and assets in one place, so your team knows what goes where and how everything should look. Consistency gets easier when everyone’s on the same page." },
     ]),
-    deliverablesDescription: "A practical identity system that helps your team show up consistently and distinctively.", deliverables: ["Logo Suite", "Colour System", "Typography System", "Brand Guidelines", "Social Templates", "Stationery", "Presentation Templates", "Launch Assets"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    whatYouGetHeading: "Everything you need to bring your brand together.", deliverablesDescription: "The strategy, visuals, and brand assets to show up consistently and make every touchpoint feel connected.", deliverables: ["Brand Strategy Document", "Brand Positioning", "Logo & Visual Identity", "Colour & Typography System", "Brand Collaterals", "Brand Guidelines", "Digital Brand Assets", "Organised Asset Handover"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
     faqs: [
       { question: "Do you create a logo from scratch?", answer: "Yes. We build identity systems around the right idea, including the logo, typography, colour and supporting visual language." },
       { question: "Can you work with an existing logo?", answer: "Yes. We can refine, extend or systemise an existing identity when the foundations are worth keeping." },

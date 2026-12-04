@@ -44,11 +44,12 @@ const site = await reader.singletons.site.read();
     description={service.detailsDescription}
     descriptionTwo={service.detailsDescriptionTwo}
     disciplines={service.disciplines}
+    whatWeDo={service.whatWeDo}
     image={service.image}
-    imageAlt={service.imageAlt}
+    imageAlt={service.imageAlt} 
   />
   <OurApproachBrandStrategy steps={service.steps} heading={service.approachHeading} intro={service.approachIntro} />
-  <WhatYouGetBrandStrategy deliverables={service.deliverables} description={service.deliverablesDescription} />
+  <WhatYouGetBrandStrategy deliverables={service.deliverables} description={service.deliverablesDescription} heading={service.whatYouGetHeading} />
   <SelectedWorkBrandStrategy />
   <StatsStripBrandStrategy />
   <BrandsBrandStrategy />
