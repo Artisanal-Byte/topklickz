@@ -4,7 +4,7 @@ interface FaqItem {
     answer: string;
 }
 
-const faqs: FaqItem[] = [
+const defaultFaqs: FaqItem[] = [
     {
         question: "What makes your brand strategy different?",
         answer: "Our approach combines research, positioning, messaging and creative thinking to build a strategy that is practical, distinctive and aligned with your business goals.",
@@ -22,6 +22,12 @@ const faqs: FaqItem[] = [
         answer: "We ask you to bring your business context, goals, customer understanding and an openness to collaborate throughout the strategy process.",
     },
 ];
+
+interface Props {
+    faqs?: FaqItem[];
+}
+
+const { faqs = defaultFaqs } = Astro.props;
 ---
 
 <section class="w-full bg-white">

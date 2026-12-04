@@ -1,33 +1,11 @@
 ---
-const disciplines = [
-	{
-		title: "Research",
-		active: true,
-	},
-	{
-		title: "Positioning",
-		active: false,
-	},
-	{
-		title: "Messaging",
-		active: false,
-	},
-	{
-		title: "Brand Architecture",
-		active: false,
-	},
-	{
-		title: "Customer Insights",
-		active: false,
-	},
-];
-
 interface Props {
 	title?: string;
 	description?: string;
 	descriptionTwo?: string;
 	image?: string;
 	imageAlt?: string;
+	disciplines?: string[];
 }
 
 const {
@@ -41,6 +19,7 @@ const {
 
 	image = "/img/brandstratagy.png",
 	imageAlt = "Brand strategy work",
+	disciplines = ["Research", "Positioning", "Messaging", "Brand Architecture", "Customer Insights"],
 } = Astro.props;
 ---
 
@@ -92,7 +71,7 @@ const {
 				<div class="mt-[20px]">
 					<ul class="space-y-[7px]">
 						{
-							disciplines.map((item) => (
+							disciplines.map((title, index) => (
 								<li>
 									<button
 										type="button"
@@ -108,12 +87,12 @@ const {
 												transition-colors
 												duration-300
 											`,
-											item.active
+											index === 0
 												? "font-normal text-[#171717]"
 												: "font-normal text-[#B7B7B7] hover:text-black",
 										]}
 									>
-										{item.title}
+										{title}
 									</button>
 								</li>
 							))

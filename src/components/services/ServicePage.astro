@@ -1,0 +1,58 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import config from "../../../keystatic.config";
+import { createReader } from "@keystatic/core/reader";
+import Header from "../Header.astro";
+import Footer from "../Footer.astro";
+import BrandStrategyHero from "./BrandStrategyHero.astro";
+import BrandStrategyDetails from "./BrandStrategyDetails.astro";
+import ServicesGrid from "./ServicesGrid.astro";
+import OurApproachBrandStrategy from "./OurApproachBrandStrategy.astro";
+import WhatYouGetBrandStrategy from "./WhatYouGetBrandStrategy.astro";
+import SelectedWorkBrandStrategy from "./SelectedWorkBrandStrategy.astro";
+import StatsStripBrandStrategy from "./StatsStripBrandStrategy.astro";
+import BrandsBrandStrategy from "./BrandsBrandStrategy.astro";
+import FaqBrandStrategy from "./FaqBrandStrategy.astro";
+import BrandPhilosophy from "../BrandPhilosophy.astro";
+import { servicePages } from "../../data/services";
+
+interface Props {
+  serviceKey: keyof typeof servicePages;
+}
+
+const { serviceKey } = Astro.props;
+const service = servicePages[serviceKey];
+const reader = createReader(process.cwd(), config);
+const site = await reader.singletons.site.read();
+---
+
+<Layout title={`${service.category} | TOPKLICKZ`} description={service.description}>
+  <Header navbar={site?.navbar} />
+  <BrandStrategyHero
+    number={service.number}
+    category={service.category}
+    title={service.title}
+    gradientTitle={service.gradientTitle}
+    description={service.description}
+    image={service.image}
+    imageAlt={service.imageAlt}
+    exploreLink="#discipline"
+  />
+  <div id="discipline"><ServicesGrid activeSlug={service.slug} /></div>
+  <BrandStrategyDetails
+    title={service.detailsTitle}
+    description={service.detailsDescription}
+    descriptionTwo={service.detailsDescriptionTwo}
+    disciplines={service.disciplines}
+    image={service.image}
+    imageAlt={service.imageAlt}
+  />
+  <OurApproachBrandStrategy steps={service.steps} heading={service.approachHeading} intro={service.approachIntro} />
+  <WhatYouGetBrandStrategy deliverables={service.deliverables} description={service.deliverablesDescription} />
+  <SelectedWorkBrandStrategy />
+  <StatsStripBrandStrategy />
+  <BrandsBrandStrategy />
+  <FaqBrandStrategy faqs={service.faqs} />
+  <BrandPhilosophy />
+  <Footer footer={site?.footer} />
+</Layout>
