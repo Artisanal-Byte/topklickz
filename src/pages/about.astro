@@ -18,8 +18,6 @@ import BrandPhilosophy from "../components/BrandPhilosophy.astro";
 import AboutCtc from "../components/AboutCtc.astro";
 const reader = createReader(process.cwd(), config);
 const site = await reader.singletons.site.read();
-
-
 ---
 
 <Layout>
@@ -27,12 +25,10 @@ const site = await reader.singletons.site.read();
 
     <!-- about hero section  -->
     <section class="mx-auto max-w-7xl px-4 lg:px-8 lg:py-20 py-10">
-        <h1
-            class="font-clash text-2xl font-[550] leading-[120%] tracking-normal text-black lg:text-[64px]"
-        >
-            A <span class="gradient-text">GOOD MIX</span> OF<br />
-            STRATEGISTS, DESIGNERS,<br />
-            CREATORS, AND BUILDERS.
+        <h1 class="font-clash text-2xl font-[550] leading-[120%] tracking-normal text-black lg:text-[64px]">
+            A <span class="gradient-text">MIX OF</span> CREATIVE <br />
+            MINDS AND DIGITAL DOERS.
+            <br />
         </h1>
     </section>
 
@@ -41,31 +37,27 @@ const site = await reader.singletons.site.read();
         <img src="/img/about.webp" class="w-full h-full" />
 
         <section class="w-full bg-[#0a0a0a]">
-            <div
-                class="mx-auto max-w-7xl px-4 lg:px-8 lg:py-14 py-10 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-10"
-            >
+            <div class="mx-auto max-w-7xl px-4 lg:px-8 lg:py-14 py-10 grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-10">
                 <!-- Left Content -->
                 <div>
-                    <h2
-                        class="m-0 font-Clash_Grotesk text-[20px] leading-[25px] lg:text-[30px] font-medium uppercase lg:leading-[40px] tracking-[-0.03em] text-white"
-                    >
-                        <span class="gradient-text"> TOPKLICKZ </span>
-                        IS A CREATIVE STUDIO
+                    <h2 class="m-0 font-Clash_Grotesk text-[20px] leading-[25px] lg:text-[30px] font-medium uppercase lg:leading-[40px] tracking-[-0.03em] text-white">
+                        <span class="gradient-text"> WE MAKE </span>
+                        BRANDS CLICK,
                         <br class="hidden sm:block" />
-                        BUILDING MEMORABLE BRANDS AND
+                        TURN ATTENTION INTO GROWTH,
                         <br class="hidden sm:block" />
-                        MEANINGFUL EXPERIENCES.
+                        AND CREATE EXPERIENCES WORTH RELISHING.
                     </h2>
                 </div>
 
                 <!-- Right Content -->
                 <div class="lg:pt-6">
-                    <p
-                        class="font-Geist text-[14px] font-normal leading-[22.4px] tracking-normal text-[#aaa7a7]"
-                    >
-                        We bring together strategy, design, content and
-                        technology to help businesses communicate clearly,
-                        connect deeply and grow confidently.
+                    <p class="font-Geist text-[14px] font-normal leading-[22.4px] tracking-normal text-[#aaa7a7]">
+                        We’re a creative bunch who believe brands can do more
+                        than just show up. At TopKlickz, we bring ideas, design,
+                        and digital strategy together to help brands find their
+                        edge, connect with their people, and make moves that
+                        matter.
                     </p>
                 </div>
             </div>
@@ -88,6 +80,6 @@ const site = await reader.singletons.site.read();
     <StudioImage />
     <AboutTestimonials />
     <BrandPhilosophy />
-    <AboutCtc />
+    <!-- <AboutCtc /> -->
     <Footer footer={site?.footer} />
 </Layout>
