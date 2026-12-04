@@ -59,7 +59,7 @@ export const servicePages: Record<string, ServicePageData> = {
     ],
   },
   "brand-identity": {
-    slug: "brand-identity", number: "07", category: "Brand Identity", title: "Brand", gradientTitle: "Identity.",
+    slug: "brand-identity", number: "01", category: "Brand Identity", title: "Brand", gradientTitle: "Identity.",
     description: "We turn the right strategy into a distinctive visual system that people recognise, remember and trust.", image: "/uploads/services/services/items/0/image.png", imageAlt: "Brand identity design",
     detailsTitle: "Brand Identity", detailsDescription: "A strong identity gives every idea a recognisable shape. We create flexible visual systems that make your brand unmistakable wherever it shows up.", detailsDescriptionTwo: "From the logo and typography to colour, imagery and motion, every element is designed to work together with clarity and character.", disciplines: ["Strategy", "Positioning", "Visual Identity", "Brand Collaterals", "Guidelines"],
     whatWeDo: [
