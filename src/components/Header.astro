@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { serviceNavigation } from "../data/services";
 
 const { navbar } = Astro.props;
 
@@ -9,139 +10,73 @@ const normalizePath = (path: string) => {
 };
 
 const currentPath = normalizePath(Astro.url.pathname);
-const getNavPath = (href?: string) =>
-  normalizePath(href?.startsWith("/") ? href : `/${href ?? ""}`);
+const getNavPath = (href?: string) => normalizePath(href?.startsWith("/") ? href : `/${href ?? ""}`);
 const isActive = (href?: string) => {
   const navPath = getNavPath(href);
-
   if (navPath === "/") return currentPath === "/";
-
   return currentPath === navPath || currentPath.startsWith(`${navPath}/`);
 };
+const isServicePath = currentPath === "/brand-strategy" || serviceNavigation.some((service) => isActive(`/${service.slug}`));
 ---
 
 <header class="relative z-20" data-site-header>
   <div class="mx-auto max-w-7xl px-4 py-3 backdrop-blur-md sm:px-5 sm:py-4">
     <div class="flex items-center justify-between gap-3 lg:gap-8">
-      <!-- Logo -->
       <a href="/" class="shrink-0">
-        {
-          navbar?.logo && (
-            <Image
-              src={navbar.logo}
-              alt="Logo"
-              width={80}
-              height={80}
-              class="h-12 w-auto sm:h-14 lg:h-16"
-            />
-          )
-        }
+        {navbar?.logo && <Image src={navbar.logo} alt="TOPKLICKZ" width={80} height={80} class="h-12 w-auto sm:h-14 lg:h-16" />}
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden flex-1 items-center justify-center gap-2 lg:flex">
-        {
-          navbar?.navigation?.map((item) => (
-            <a
-              href={item.href ?? "/"}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              class:list={[
-                "nav-link rounded-full px-5 py-2 font-clash text-[18px] font-bold leading-none tracking-normal",
-                isActive(item.href)
-                  ? "is-active gradient-bg text-white"
-                  : "text-[#0f0f11] hover:bg-gray-100",
-              ]}
+      <nav class="hidden flex-1 items-center justify-center gap-2 lg:flex" aria-label="Primary navigation">
+        {navbar?.navigation?.map((item) => item.title === "Services" ? (
+          <div class="group relative">
+            <button
+              type="button"
+              class:list={["nav-link inline-flex items-center gap-2 rounded-full px-5 py-2 font-clash text-[18px] font-bold leading-none tracking-normal", isServicePath ? "is-active gradient-bg text-white" : "text-[#0f0f11] hover:bg-gray-100"]}
+              aria-haspopup="true"
+              aria-expanded="false"
             >
-              {item.title}
-            </a>
-          ))
-        }
+              <span>Services</span>
+              <svg viewBox="0 0 12 7" class="h-2 w-3 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" aria-hidden="true"><path d="M1 1.25 6 5.75 11 1.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div class="invisible absolute left-1/2 top-full z-50 w-[290px] -translate-x-1/2 translate-y-2 rounded-2xl border border-black/10 bg-white p-2 opacity-0 shadow-[0_18px_50px_rgba(15,15,17,0.14)] transition-all duration-200 group-hover:visible group-hover:translate-y-1 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-1 group-focus-within:opacity-100" role="menu">
+              {serviceNavigation.map((service) => (
+                <a href={`/${service.slug}`} role="menuitem" class:list={["flex items-center gap-3 rounded-xl px-4 py-3 font-clash text-[16px] font-semibold transition-colors", isActive(`/${service.slug}`) ? "gradient-bg text-white" : "text-[#171717] hover:bg-gray-100"]}>
+                  <span>{service.category}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a href={item.href ?? "/"} aria-current={isActive(item.href) ? "page" : undefined} class:list={["nav-link rounded-full px-5 py-2 font-clash text-[18px] font-bold leading-none tracking-normal", isActive(item.href) ? "is-active gradient-bg text-white" : "text-[#0f0f11] hover:bg-gray-100"]}>{item.title}</a>
+        ))}
       </nav>
 
       <div class="flex items-center gap-2 sm:gap-3 lg:gap-4">
-        <!-- Desktop Button -->
-          <a
-            href={navbar?.buttonLink}
-            class="gradient-expand-btn group !hidden lg:!inline-flex gradient-border"
-          >
-            <span class="gradient-expand-btn-inner">
-              <!-- Gradient circle -->
-              <span class="gradient-expand-btn-bg"></span>
-
-              <!-- Text -->
-              <span
-                class="gradient-expand-btn-text
-          font-clash
-          text-[17px]
-          font-bold
-          leading-none
-          tracking-normal
-          text-black
-          transition-colors
-          duration-300
-          group-hover:text-white"
-              >
-                {navbar?.buttonText}
-              </span>
-            </span>
-          </a>
-
-        <!-- Mobile Menu Button -->
-        <button
-          type="button"
-          class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white text-[#0f0f11] shadow-sm transition hover:bg-gray-50 lg:hidden"
-          aria-label="Toggle navigation menu"
-          aria-expanded="false"
-          aria-controls="mobile-navigation"
-          data-nav-toggle
-        >
-          <span class="relative block h-4 w-5">
-            <span
-              class="absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-200"
-              data-nav-icon="top"></span>
-            <span
-              class="absolute left-0 top-1.5 h-0.5 w-5 rounded-full bg-current transition-opacity duration-200"
-              data-nav-icon="middle"></span>
-            <span
-              class="absolute left-0 top-3 h-0.5 w-5 rounded-full bg-current transition-transform duration-200"
-              data-nav-icon="bottom"></span>
-          </span>
+        <a href={navbar?.buttonLink} class="gradient-expand-btn group !hidden lg:!inline-flex gradient-border">
+          <span class="gradient-expand-btn-inner"><span class="gradient-expand-btn-bg"></span><span class="gradient-expand-btn-text font-clash text-[17px] font-bold leading-none tracking-normal text-black transition-colors duration-300 group-hover:text-white">{navbar?.buttonText}</span></span>
+        </a>
+        <button type="button" class="inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/10 bg-white text-[#0f0f11] shadow-sm transition hover:bg-gray-50 lg:hidden" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-navigation" data-nav-toggle>
+          <span class="relative block h-4 w-5"><span class="absolute left-0 top-0 h-0.5 w-5 rounded-full bg-current transition-transform duration-200" data-nav-icon="top"></span><span class="absolute left-0 top-1.5 h-0.5 w-5 rounded-full bg-current transition-opacity duration-200" data-nav-icon="middle"></span><span class="absolute left-0 top-3 h-0.5 w-5 rounded-full bg-current transition-transform duration-200" data-nav-icon="bottom"></span></span>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Navigation -->
-    <div
-      id="mobile-navigation"
-      class="mt-4 hidden rounded-2xl border border-black/5 bg-white p-3 shadow-[0_14px_40px_rgba(15,15,17,0.08)] lg:hidden"
-      data-nav-panel
-    >
-      <nav class="flex flex-col gap-2">
-        {
-          navbar?.navigation?.map((item) => (
-            <a
-              href={item.href ?? "/"}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              class:list={[
-                "nav-link rounded-2xl px-4 py-3 font-clash text-[16px] font-bold leading-none tracking-normal",
-                isActive(item.href)
-                  ? "is-active gradient-bg text-white"
-                  : "bg-gray-50 text-[#0f0f11] hover:bg-gray-100",
-              ]}
-            >
-              {item.title}
-            </a>
-          ))
-        }
+    <div id="mobile-navigation" class="mt-4 hidden rounded-2xl border border-black/5 bg-white p-3 shadow-[0_14px_40px_rgba(15,15,17,0.08)] lg:hidden" data-nav-panel>
+      <nav class="flex flex-col gap-2" aria-label="Mobile navigation">
+        {navbar?.navigation?.map((item) => item.title === "Services" ? (
+          <div>
+            <button type="button" class:list={["flex w-full items-center justify-between rounded-2xl px-4 py-3 font-clash text-[16px] font-bold leading-none", isServicePath ? "gradient-bg text-white" : "bg-gray-50 text-[#0f0f11] hover:bg-gray-100"]} aria-expanded="false" aria-controls="mobile-services-menu" data-service-toggle>
+              <span>Services</span><svg viewBox="0 0 12 7" class="h-2 w-3 transition-transform duration-200" data-service-chevron aria-hidden="true"><path d="M1 1.25 6 5.75 11 1.25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </button>
+            <div id="mobile-services-menu" class="mt-2 hidden space-y-1 pl-3" data-service-menu>
+              {serviceNavigation.map((service) => <a href={`/${service.slug}`} class:list={["flex items-center rounded-xl px-4 py-3 font-clash text-[15px] font-semibold", isActive(`/${service.slug}`) ? "gradient-bg text-white" : "bg-gray-50 text-[#171717] hover:bg-gray-100"]}><span>{service.category}</span></a>)}
+            </div>
+          </div>
+        ) : (
+          <a href={item.href ?? "/"} aria-current={isActive(item.href) ? "page" : undefined} class:list={["nav-link rounded-2xl px-4 py-3 font-clash text-[16px] font-bold leading-none", isActive(item.href) ? "is-active gradient-bg text-white" : "bg-gray-50 text-[#0f0f11] hover:bg-gray-100"]}>{item.title}</a>
+        ))}
       </nav>
-
-      <a
-        href={navbar?.buttonLink}
-        class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0f0f11] px-4 py-3 font-clash text-[16px] font-medium leading-none tracking-normal text-white transition hover:bg-black"
-      >
-        <span class="h-6 w-6 rounded-full gradient-bg"></span>
-        {navbar?.buttonText}
-      </a>
+      <a href={navbar?.buttonLink} class="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#0f0f11] px-4 py-3 font-clash text-[16px] font-medium leading-none text-white transition hover:bg-black"><span class="h-6 w-6 rounded-full gradient-bg"></span>{navbar?.buttonText}</a>
     </div>
   </div>
 </header>
@@ -151,6 +86,9 @@ const isActive = (href?: string) => {
   if (header) {
     const toggle = header.querySelector("[data-nav-toggle]");
     const panel = header.querySelector("[data-nav-panel]");
+    const serviceToggle = header.querySelector("[data-service-toggle]");
+    const serviceMenu = header.querySelector("[data-service-menu]");
+    const serviceChevron = header.querySelector("[data-service-chevron]");
     const topBar = header.querySelector('[data-nav-icon="top"]');
     const middleBar = header.querySelector('[data-nav-icon="middle"]');
     const bottomBar = header.querySelector('[data-nav-icon="bottom"]');
@@ -159,46 +97,23 @@ const isActive = (href?: string) => {
       if (!toggle || !panel) return;
       toggle.setAttribute("aria-expanded", String(open));
       panel.classList.toggle("hidden", !open);
-
-      if (topBar && middleBar && bottomBar) {
-        topBar.classList.toggle("translate-y-1.5", open);
-        topBar.classList.toggle("rotate-45", open);
-        middleBar.classList.toggle("opacity-0", open);
-        bottomBar.classList.toggle("-translate-y-1.5", open);
-        bottomBar.classList.toggle("-rotate-45", open);
-      }
+      topBar?.classList.toggle("translate-y-1.5", open);
+      topBar?.classList.toggle("rotate-45", open);
+      middleBar?.classList.toggle("opacity-0", open);
+      bottomBar?.classList.toggle("-translate-y-1.5", open);
+      bottomBar?.classList.toggle("-rotate-45", open);
     };
-
-    toggle?.addEventListener("click", () => {
-      const isOpen = toggle.getAttribute("aria-expanded") === "true";
-      setOpen(!isOpen);
-    });
-
-    panel?.addEventListener("click", (event) => {
-      if (event.target instanceof HTMLAnchorElement) {
-        setOpen(false);
-      }
-    });
-
-    document.addEventListener("click", (event) => {
-      const isOpen = toggle?.getAttribute("aria-expanded") === "true";
-      if (!isOpen) return;
-      const target = event.target;
-      if (target instanceof Node && !header.contains(target)) {
-        setOpen(false);
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
-        setOpen(false);
-      }
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth >= 1024) {
-        setOpen(false);
-      }
-    });
+    const setServicesOpen = (open) => {
+      if (!serviceToggle || !serviceMenu) return;
+      serviceToggle.setAttribute("aria-expanded", String(open));
+      serviceMenu.classList.toggle("hidden", !open);
+      serviceChevron?.classList.toggle("rotate-180", open);
+    };
+    toggle?.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    serviceToggle?.addEventListener("click", () => setServicesOpen(serviceToggle.getAttribute("aria-expanded") !== "true"));
+    panel?.addEventListener("click", (event) => { if (event.target instanceof HTMLAnchorElement) setOpen(false); });
+    document.addEventListener("click", (event) => { if (toggle?.getAttribute("aria-expanded") === "true" && event.target instanceof Node && !header.contains(event.target)) setOpen(false); });
+    document.addEventListener("keydown", (event) => { if (event.key === "Escape") { setOpen(false); setServicesOpen(false); } });
+    window.addEventListener("resize", () => { if (window.innerWidth >= 1024) { setOpen(false); setServicesOpen(false); } });
   }
 </script>

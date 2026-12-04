@@ -38,6 +38,15 @@ const deliverables: Deliverable[] = [
 		title: "Customer Journey Map",
 	},
 ];
+
+interface Props {
+	deliverables?: Deliverable[];
+	description?: string;
+}
+
+const props = Astro.props as Props;
+const deliverableItems = props.deliverables ?? deliverables;
+const deliverablesDescription = props.description ?? "A clear, actionable set of deliverables that give your team everything needed to build and grow your brand with confidence.";
 ---
 
 <section class="w-full bg-black text-white lg:mt-20 mt-0">
@@ -121,9 +130,7 @@ const deliverables: Deliverable[] = [
 						lg:text-[16px]
 					"
 				>
-					A clear, actionable set of deliverables that give
-					your team everything needed to build and grow
-					your brand with confidence.
+					{deliverablesDescription}
 				</p>
 			</div>
 
@@ -141,7 +148,7 @@ const deliverables: Deliverable[] = [
 					"
 				>
 					{
-						deliverables.map((item) => (
+						deliverableItems.map((item) => (
 							<div
 								class="
 									group

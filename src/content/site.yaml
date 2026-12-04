@@ -77,6 +77,7 @@ services:
         - Guidelines
       image: /uploads/services/services/items/0/image.png
       buttonText: GET THE FULL PICTURE
+      buttonLink: /brand-identity
       buttonIcon: mdi:arrow-top-right
     - number: '02'
       title: SEARCH & AI VISIBILITY
@@ -92,6 +93,7 @@ services:
         - Local SEO
       image: /uploads/services/services/items/1/image.png
       buttonText: GET FOUND
+      buttonLink: /search-ai-visibility
       buttonIcon: mdi:arrow-top-right
     - number: '03'
       title: SOCIAL MEDIA STRATEGY
@@ -107,6 +109,7 @@ services:
         - Content Direction
       image: /uploads/services/services/items/2/image.png
       buttonText: 'EXPLORE OUR SOCIAL GAME '
+      buttonLink: /social-media-strategy
       buttonIcon: mdi:arrow-top-right
     - number: '04'
       title: PERFORMANCE MARKETING
@@ -122,6 +125,7 @@ services:
         - Retargeting Campaigns
       image: /uploads/services/services/items/3/image.png
       buttonText: 'SEE HOW WE MAKE IT COUNT '
+      buttonLink: /performance-marketing
       buttonIcon: mdi:arrow-top-right
     - number: '05'
       title: WEB DESIGN & DEVELOPMENT
@@ -136,6 +140,7 @@ services:
         - SaaS Platforms
         - E-commerce Development
       buttonText: EXPLORE THE BUILD
+      buttonLink: /web-design-development
       buttonIcon: mdi:arrow-top-right
     - number: '06'
       title: CREATIVE DESIGN
@@ -149,6 +154,7 @@ services:
         - 'Campaign Creatives '
         - Marketing Collaterals
       buttonText: BEYOND THE BRIEF
+      buttonLink: /creative-design
       buttonIcon: mdi:arrow-top-right
     - number: '07'
       title: PHOTOGRAPHY & PRODUCTION
@@ -162,6 +168,7 @@ services:
         - Commercial Films
         - Podcast Production
       buttonText: 'TAKE THE SPOTLIGHT '
+      buttonLink: /photography-production
       buttonIcon: mdi:arrow-top-right
 work:
   title: A look at the ideas, stories and experiences we’ve brought to life.
