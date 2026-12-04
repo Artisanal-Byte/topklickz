@@ -16,6 +16,7 @@ interface Props {
 
     image?: string;
     imageAlt?: string;
+    compactTitle?: boolean;
 }
 
 const {
@@ -35,6 +36,7 @@ const {
 
     image = "/img/service.png",
     imageAlt = "Brand strategy",
+    compactTitle = false,
 } = Astro.props;
 ---
 
@@ -102,7 +104,10 @@ const {
 
                     <!-- Heading -->
                     <h1
-                        class="font-clash text-[60px] font-[550] leading-[90%] tracking-normal text-black lg:text-[90px]"
+                        class:list={[
+                            "font-clash font-[550] leading-[90%] tracking-normal text-black",
+                            compactTitle ? "text-[52px] lg:text-[72px]" : "text-[60px] lg:text-[90px]",
+                        ]}
                     >
                         <span class="block">
                             {title}

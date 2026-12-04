@@ -19,9 +19,17 @@ const { steps, heading, intro } = Astro.props;
   <div class="mx-auto max-w-7xl px-4 py-8 lg:px-8 lg:py-12">
     <a href="#approach" class="site-btn !mt-0"><span class="h-[22px] w-[22px] shrink-0 rounded-full gradient-bg"></span><span>Our Approach</span></a>
 
-    <div class="mt-10 grid grid-cols-1 gap-7 md:grid-cols-[1fr_0.95fr] md:items-end md:gap-[70px] lg:grid-cols-[1fr_0.92fr] lg:gap-[120px]">
-      <h2 class="max-w-[540px] font-clash text-[40px] font-semibold leading-[0.99] tracking-[-0.045em] text-black lg:text-[62px]">{heading}</h2>
-      <p class="max-w-[520px] font-geist text-[16px] leading-[1.55] tracking-[-0.015em] text-[#222222] lg:text-[20px] lg:leading-[1.5]">{intro}</p>
+    <div class:list={[
+      "mt-10",
+      intro
+        ? "grid grid-cols-1 gap-7 md:grid-cols-[1fr_0.95fr] md:items-end md:gap-[70px] lg:grid-cols-[1fr_0.92fr] lg:gap-[120px]"
+        : "block",
+    ]}>
+      <h2 class:list={[
+        "font-clash text-[40px] font-semibold leading-[0.99] tracking-[-0.045em] text-black lg:text-[62px]",
+        intro ? "max-w-[540px]" : "max-w-none",
+      ]}>{heading}</h2>
+      {intro && <p class="max-w-[520px] font-geist text-[16px] leading-[1.55] tracking-[-0.015em] text-[#222222] lg:text-[20px] lg:leading-[1.5]">{intro}</p>}
     </div>
 
     <div class="mt-8 md:mt-10">
