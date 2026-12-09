@@ -4,6 +4,7 @@ import config from "../../../keystatic.config";
 import { createReader } from "@keystatic/core/reader";
 import Header from "../Header.astro";
 import Footer from "../Footer.astro";
+import Cta from "../Cta.astro";
 import BrandStrategyHero from "./BrandStrategyHero.astro";
 import BrandStrategyDetails from "./BrandStrategyDetails.astro";
 import ServicesGrid from "./ServicesGrid.astro";
@@ -36,6 +37,7 @@ const site = await reader.singletons.site.read();
     description={service.description}
     exploreText={service.heroSecondaryCta}
     projectText={service.heroPrimaryCta}
+
     compactTitle={service.compactHeroTitle}
     image={service.image}
     imageAlt={service.imageAlt}
@@ -58,5 +60,8 @@ const site = await reader.singletons.site.read();
   <BrandsBrandStrategy />
   <FaqBrandStrategy faqs={service.faqs} />
   <BrandPhilosophy />
+
+  <!-- Keep the shared conversion CTA directly above the footer on every service page. -->
+  <Cta cta={service.cta} />
   <Footer footer={site?.footer} />
 </Layout>

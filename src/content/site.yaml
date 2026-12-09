@@ -344,6 +344,7 @@ cta:
     to make things klick.
   button:
     text: MAKE IT KLICK
+    link: /contact
     icon: mdi:arrow-right
 footer:
   logo: /uploads/footer/footer/logo.png

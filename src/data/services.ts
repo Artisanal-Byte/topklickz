@@ -10,6 +10,16 @@ export interface ServicePageData {
   compactHeroTitle?: boolean;
   image: string;
   imageAlt: string;
+  cta: {
+    title: string;
+    highlight: string;
+    description: string;
+    button: {
+      text: string;
+      link: string;
+      icon: string;
+    };
+  };
   detailsTitle: string;
   detailsDescription: string;
   detailsDescriptionTwo: string;
@@ -36,6 +46,12 @@ export const servicePages: Record<string, ServicePageData> = {
     description: "We help brands discover their voice, define their position and create a foundation for sustainable growth.",
     image: "/img/service.png",
     imageAlt: "Brand strategy workshop",
+    cta: {
+      title: "YOUR BRAND STRATEGY",
+      highlight: "STARTS HERE.",
+      description: "Ready to give your brand a sharper direction? Let’s turn the right insight into a strategy built for growth.",
+      button: { text: "START A CONVERSATION", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Brand Strategy",
     detailsDescription: "Strategy is the spine of everything we build. We create the thinking that makes your brand impossible to ignore — and hard to forget.",
     detailsDescriptionTwo: "Our brand strategy practice combines market intelligence, audience psychology and creative intuition to give you a positioning that is both defensible and distinctive.",
@@ -61,6 +77,12 @@ export const servicePages: Record<string, ServicePageData> = {
   "brand-identity": {
     slug: "brand-identity", number: "01", category: "Brand Identity", title: "Brand", gradientTitle: "Identity.",
     description: "We turn the right strategy into a distinctive visual system that people recognise, remember and trust.", image: "/uploads/services/services/items/0/image.png", imageAlt: "Brand identity design",
+    cta: {
+      title: "LET’S GIVE YOUR BRAND",
+      highlight: "ITS OWN IDENTITY.",
+      description: "Let’s build a brand identity that feels like you, stands apart from the usual, and gives people a reason to remember your name.",
+      button: { text: "LET’S BUILD YOUR BRAND", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Brand Identity", detailsDescription: "A strong identity gives every idea a recognisable shape. We create flexible visual systems that make your brand unmistakable wherever it shows up.", detailsDescriptionTwo: "From the logo and typography to colour, imagery and motion, every element is designed to work together with clarity and character.", disciplines: ["Strategy", "Positioning", "Visual Identity", "Brand Collaterals", "Guidelines"],
     whatWeDo: [
       { number: "01", title: "Strategy", description: "Before we touch the visuals, we get into the thinking. What does your brand stand for? Who needs to know about it? And what makes it worth choosing? We connect the dots between your business, your audience, and your goals to give your brand a direction that actually makes sense." },
@@ -87,6 +109,12 @@ export const servicePages: Record<string, ServicePageData> = {
   "search-ai-visibility": {
     slug: "search-ai-visibility", number: "02", category: "Search & AI Visibility", title: "Search &", gradientTitle: "AI Visibility.",
     description: "Your audience is already searching. The question is, are they finding you? We help your brand get discovered across search engines, local searches, and AI-powered platforms through strategies that bring together useful content, solid technical foundations, and a stronger online presence.", heroPrimaryCta: "Let's Talk Visibility", heroSecondaryCta: "See What We Optimise", image: "/uploads/services/services/items/1/image.png", imageAlt: "Search and AI visibility dashboard",
+    cta: {
+      title: "LET’S GET YOUR WEBSITE",
+      highlight: "ON THE SEARCH MAP",
+      description: "From stronger rankings to better discovery across AI-powered platforms, let’s help the right people find your website when it matters.",
+      button: { text: "BUILD MY SEARCH PRESENCE", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Search & AI Visibility", detailsDescription: "", detailsDescriptionTwo: "", disciplines: ["Search Engine Optimization", "Answer Engine Optimization", "Generative Engine Optimization", "Technical SEO", "Local SEO", "Off-Page SEO & Link Building"],
     whatWeDo: [
       { number: "01", title: "Search Engine Optimization", description: "Ranking takes more than adding keywords to a page. We look at what your audience is searching for, how your website answers their needs, and where there's room to improve. From keyword research and on-page optimisation to content planning, we help your website earn more relevant organic traffic." },
@@ -114,6 +142,12 @@ export const servicePages: Record<string, ServicePageData> = {
   "social-media-strategy": {
     slug: "social-media-strategy", number: "03", category: "Social Media Strategy", title: "Social Media", gradientTitle: "Strategy.",
     description: "Your audience is scrolling every day. Give them something worth stopping for. We bring strategy, creativity, and a feel for internet culture together to help your brand show up with purpose, connect with the right people, and build a presence that keeps them coming back.", heroPrimaryCta: "Let's Make Some Noise", heroSecondaryCta: "Explore Our Playbook", image: "/uploads/services/services/items/2/image.png", imageAlt: "Social media content planning",
+    cta: {
+      title: "LET’S GIVE YOUR AUDIENCE",
+      highlight: "SOMETHING TO TALK ABOUT.",
+      description: "From the first scroll to the next conversation, let’s build a social presence that feels like your brand and gives people a reason to stick around.",
+      button: { text: "PLAN MY SOCIALS", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Social Media Strategy", detailsDescription: "", detailsDescriptionTwo: "", disciplines: ["Scroll-Stopping Content", "Influencer Campaigns", "Audience Engagement", "Trend & Culture Research", "Content Direction"],
     whatWeDo: [
       { number: "01", title: "Scroll-Stopping Content", description: "Your content has a second to catch someone's eye, so make it count. We create platform-ready posts, reels, carousels, and videos that feel relevant to your audience, reflect your brand, and give people a reason to pause the scroll." },
@@ -140,6 +174,12 @@ export const servicePages: Record<string, ServicePageData> = {
   "performance-marketing": {
     slug: "performance-marketing", number: "04", category: "Performance Marketing", title: "Performance", gradientTitle: "Marketing.",
     description: "We put your brand in front of the right people with ads that speak to their interests and strategies shaped around your business goals. From attracting attention to driving conversions, we focus on making your ad spend work smarter.", heroPrimaryCta: "Let's Get Results", heroSecondaryCta: "See How We Do It", image: "/uploads/services/services/items/3/image.png", imageAlt: "Performance marketing campaign dashboard",
+    cta: {
+      title: "READY TO GET MORE FROM",
+      highlight: "YOUR AD SPEND?",
+      description: "Let's put your marketing spend behind smarter ideas, sharper targeting, and campaigns built to bring in meaningful results.",
+      button: { text: "TURN CLICKS INTO ACTION ", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Performance Marketing", detailsDescription: "", detailsDescriptionTwo: "", disciplines: ["Google Ads", "Meta Ads", "Lead Generation", "Conversion Rate Optimisation (CRO)", "Retargeting Campaigns"],
     whatWeDo: [
       { number: "01", title: "Google Ads", description: "Show up when your audience is already looking. From search campaigns to display ads, we put your brand in front of people with the intent to take action. The right keywords, sharper targeting, and constant optimisation help make every click count." },
@@ -166,6 +206,12 @@ export const servicePages: Record<string, ServicePageData> = {
   "web-design-development": {
     slug: "web-design-development", number: "05", category: "Web Design & Development", title: "Web Design &", gradientTitle: "Development.",
     description: "Your website should do more than look the part. It should guide visitors, make information easy to find, and turn interest into action. Whether you need a template-based website or a fully custom digital experience, we combine thoughtful design, smart technology, and solid development to create websites that are built to perform.", heroPrimaryCta: "HAVE A PROJECT IN MIND?", heroSecondaryCta: "EXPLORE OUR CAPABILITIES", compactHeroTitle: true, image: "/img/portfolioinner.png", imageAlt: "Web design and development project",
+    cta: {
+      title: "YOUR NEXT BIG IDEA DESERVES",
+      highlight: "A BETTER WEBSITE.",
+      description: "Whether it's a website you've been planning or a digital product you've been thinking about, this is where we turn that idea into something people can actually experience.",
+      button: { text: "BRING YOUR VISION ONLINE ", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Web Design & Development", detailsDescription: "", detailsDescriptionTwo: "", disciplines: ["UI Design", "Web Design", "Custom Website Development", "SaaS Platforms", "E-commerce Development"],
     whatWeDo: [
       { number: "01", title: "UI Design", description: "A great interface doesn't make people think twice. We design intuitive, user-friendly interfaces that make every interaction feel natural. From navigation and layouts to micro-interactions and visual hierarchy, every element is considered to keep the experience clear, engaging, and easy to use." },
@@ -192,6 +238,12 @@ export const servicePages: Record<string, ServicePageData> = {
   "creative-design": {
     slug: "creative-design", number: "06", category: "Creative Design", title: "Creative", gradientTitle: "Design.",
     description: "Basic visuals? Not our thing. We create bold graphics, engaging edits, and motion-led content that give your brand a distinct look and a personality of its own. From everyday content to big campaign moments, we make sure your visuals catch the eye, hold attention, and leave something worth remembering.", heroPrimaryCta: "LET'S SEE YOUR VISION", heroSecondaryCta: "TAKE A LOOK AT OUR CREATIVE SIDE", image: "/img/ipl.png", imageAlt: "Creative design work",
+    cta: {
+      title: "YOUR BRAND HAS A LOOK.",
+      highlight: "LET'S MAKE IT UNMISSABLE.",
+      description: "From a fresh creative direction to visuals that stop the scroll, give your brand the kind of creative attention it deserves.",
+      button: { text: "MAKE YOUR VISUAL MOVE ", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Creative Design", detailsDescription: "", detailsDescriptionTwo: "", disciplines: ["Graphic Design", "Video Editing", "Motion Graphics", "Campaign Creatives", "Marketing Collaterals"],
     whatWeDo: [
       { number: "01", title: "Graphic Design", description: "First impressions happen fast. Make yours count. We create scroll-worthy graphics, bold layouts, and visual compositions that bring your message to life. From digital designs to print assets, every colour, typeface, and detail works together to give your brand its own visual vibe." },
@@ -218,6 +270,12 @@ export const servicePages: Record<string, ServicePageData> = {
   "photography-production": {
     slug: "photography-production", number: "07", category: "Photography & Production", title: "Photography &", gradientTitle: "Production.",
     description: "The way your brand looks tells a story before a single word is read. We capture the details, people, products, and moments that bring your brand to life. From planned photoshoots to full-scale video production, we create visual content that feels authentic, looks polished, and gives people a closer look at what makes you different.", heroPrimaryCta: "HAVE A SHOOT IN MIND?", heroSecondaryCta: "EXPLORE OUR VISUAL WORK", compactHeroTitle: true, image: "/img/project.png", imageAlt: "Photography and production project",
+    cta: {
+      title: "YOUR STORY DESERVES ",
+      highlight: "TO BE SEEN.",
+      description: "From the smallest product detail to the bigger picture of your brand, create visuals that capture attention and stay with your audience.",
+      button: { text: "GET THE CAMERA ROLLING ", link: "/contact", icon: "mdi:arrow-right" },
+    },
     detailsTitle: "Photography & Production", detailsDescription: "", detailsDescriptionTwo: "", disciplines: ["Brand Shoots", "Product Shoots", "Lifestyle Content", "Commercial Films", "Podcast Production"],
     whatWeDo: [
       { number: "01", title: "Brand Shoots", description: "We create brand-focused photographs that capture your identity, people, workspace, and the details behind your business. With thoughtful concepts, styling, and direction, we build a visual library that gives your brand a consistent look across its website, social media, and marketing platforms." },
