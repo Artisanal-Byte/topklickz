@@ -1,169 +1,49 @@
 ---
-const projects = {
-	"afro-cafe": {
-		title: "Afro Cafe",
-		description: "A premium Afrocentric dining experience",
-		year: "2024",
-		image: "/img/projects/afro-cafe.webp",
-		link: "#",
-		tags: ["Brand Identity", "Packaging", "Website Design"],
-	},
-
-	bainbridge: {
-		title: "Bainbridge",
-		description: "Modern identity for a bold new venture",
-		year: "2024",
-		image: "/img/projects/bainbridge.webp",
-		link: "#",
-		tags: ["Brand Identity", "Website Design", "Social Media"],
-	},
-
-	nymora: {
-		title: "Nymora",
-		description: "Positioning a lifestyle brand for global scale",
-		year: "2023",
-		image: "/img/projects/nymora.webp",
-		link: "#",
-		tags: ["Brand Strategy", "Brand Identity"],
-	},
-
-	"veer-prabhu": {
-		title: "Veer Prabhu",
-		description: "Heritage craft meets contemporary brand voice",
-		year: "2024",
-		image: "/img/projects/veer-prabhu.webp",
-		link: "#",
-		tags: ["Brand Identity", "Packaging"],
-	},
-
-	"gf-studio": {
-		title: "GF Studio",
-		description: "A boutique creative studio's visual identity",
-		year: "2023",
-		image: "/img/projects/gf-studio.webp",
-		link: "#",
-		tags: ["Brand Identity", "Digital"],
-	},
-
-	"sawaca-enterprises": {
-		title: "Sawaca Enterprises",
-		description: "Corporate refresh anchored in trust and clarity",
-		year: "2024",
-		image: "/img/projects/sawaca-enterprises.webp",
-		link: "#",
-		tags: ["Brand Identity", "Website Design"],
-	},
-
-	neujin: {
-		title: "Neujin",
-		description: "A new-age tech brand built to disrupt",
-		year: "2024",
-		image: "/img/projects/neujin.webp",
-		link: "#",
-		tags: ["Brand Identity", "Digital"],
-	},
-
-	"layer-one": {
-		title: "Layer One",
-		description: "Packaging design for an urban wellness brand",
-		year: "2024",
-		image: "/img/projects/layer-one.webp",
-		link: "#",
-		tags: ["Brand Identity", "Packaging"],
-	},
-
-	"pickleball-community": {
-		title: "Pickleball Community",
-		description: "Building a passionate sports community brand",
-		year: "2024",
-		image: "/img/projects/pickleball-community.webp",
-		link: "#",
-		tags: ["Brand Identity", "Digital"],
-	},
-
-	"ipa-group": {
-		title: "IPA Group",
-		description: "Strategic positioning for a professional services firm",
-		year: "2023",
-		image: "/img/projects/ipa-group.webp",
-		link: "#",
-		tags: ["Brand Strategy", "Website Design"],
-	},
-
-	swc: {
-		title: "SWC",
-		description: "Community-driven brand storytelling at scale",
-		year: "2024",
-		image: "/img/projects/swc.webp",
-		link: "#",
-		tags: ["Brand Strategy", "Digital"],
-	},
-
-	"pixel-studio": {
-		title: "Pixel Studio",
-		description: "Digital-first experience for modern audiences",
-		year: "2024",
-		image: "/img/projects/pixel-studio.webp",
-		link: "#",
-		tags: ["Digital", "Website Design"],
-	},
+const categoryLabels: Record<string, string> = {
+	digital: "Digital Marketing",
+	branding: "Branding",
+	web: "Web Design & Development",
 };
+
+const projects = [
+	{ id: "easypharmacy", title: "EasyPharmacy", categories: ["digital", "web"], image: "/img/project.png" },
+	{ id: "nymora", title: "Nymora", categories: ["digital", "branding"], image: "/img/project.png" },
+	{ id: "ipa", title: "IPA", categories: ["branding", "digital"], image: "/img/project.png" },
+	{ id: "bainbridge", title: "Bainbridge", categories: ["digital"], image: "/uploads/work/work/projects/1/image.png" },
+	{ id: "neujin", title: "Neujin", categories: ["digital", "web"], image: "/img/neujin.png" },
+	{ id: "sawaca", title: "Sawaca", categories: ["digital", "web"], image: "/img/sawaca.png" },
+	{ id: "mahaarajaa", title: "MahaaRajaa", categories: ["digital", "web"], image: "/img/mh.png" },
+	{ id: "globofarm", title: "Globofarm", categories: ["digital", "web"], image: "/img/gf.png" },
+	{ id: "ecogreenz", title: "Ecogreenz", categories: ["digital", "web"], image: "/img/project.png" },
+	{ id: "anand-niketan-bopal", title: "Anand Niketan Bopal", categories: ["web", "digital"], image: "/img/project.png" },
+	{ id: "sattvapediatric", title: "SattvaPediatric", categories: ["web"], image: "/img/project.png" },
+	{ id: "sai-finance", title: "SAI Finance", categories: ["web", "digital"], image: "/img/project.png" },
+	{ id: "rajmeen-agrotech", title: "Rajmeen Agrotech", categories: ["web"], image: "/img/project.png" },
+	{ id: "helox", title: "Helox", categories: ["web"], image: "/img/project.png" },
+	{ id: "design-mohalla", title: "Design Mohalla", categories: ["web"], image: "/img/project.png" },
+	{ id: "afro", title: "Afro", categories: ["digital", "branding", "web"], image: "/uploads/work/work/projects/0/image.png" },
+	{ id: "vr5", title: "VR5", categories: ["web"], image: "/img/project.png" },
+	{ id: "havoc-job-consultants", title: "Havoc Job Consultants Private Limited", categories: ["web"], image: "/img/project.png" },
+	{ id: "puru-patel", title: "Puru Patel", categories: ["web"], image: "/img/project.png" },
+	{ id: "s2it", title: "S2IT", categories: ["web"], image: "/img/project.png" },
+	{ id: "renukrish", title: "Renukrish Cafe & Kitchen", categories: ["digital"], image: "/img/project.png" },
+	{ id: "veer-prabhu", title: "Veer Prabhu Developers", categories: ["digital"], image: "/img/veer.png" },
+	{ id: "sunbeachwear", title: "SunBeachWear", categories: ["web"], image: "/img/project.png" },
+];
 
 const sections = [
 	{
-		id: "brand-identity",
-		title: "Brand Identity",
-		filter: "branding",
-		projects: [
-			"afro-cafe",
-			"bainbridge",
-			"nymora",
-			"veer-prabhu",
-			"gf-studio",
-			"sawaca-enterprises",
-			"neujin",
-			"layer-one",
-			"pickleball-community",
-		],
+		id: "all",
+		title: "All Projects",
+		filter: "all",
+		projects,
 	},
-
-	{
-		id: "brand-strategy",
-		title: "Brand Strategy",
-		filter: "branding",
-		projects: [
-			"nymora",
-			"sawaca-enterprises",
-			"ipa-group",
-			"swc",
-		],
-	},
-
-	{
-		id: "digital",
-		title: "Digital",
-		filter: "digital",
-		projects: [
-			"gf-studio",
-			"neujin",
-			"pickleball-community",
-			"swc",
-			"pixel-studio",
-		],
-	},
-
-	{
-		id: "website-design",
-		title: "Website Design",
-		filter: "website-design",
-		projects: [
-			"afro-cafe",
-			"bainbridge",
-			"sawaca-enterprises",
-			"ipa-group",
-			"pixel-studio",
-		],
-	},
+	...Object.entries(categoryLabels).map(([filter, title]) => ({
+		id: filter,
+		title,
+		filter,
+		projects: projects.filter((project) => project.categories.includes(filter)),
+	})),
 ];
 
 const filters = [
@@ -171,25 +51,10 @@ const filters = [
 		label: "All",
 		value: "all",
 	},
-	{
-		label: "Digital",
-		value: "digital",
-	},
-	{
-		label: "Branding",
-		value: "branding",
-	},
-	{
-		label: "Website Design",
-		value: "website-design",
-	},
+	...Object.entries(categoryLabels).map(([value, label]) => ({ label, value })),
 ];
 
-const uniqueProjectIds = [
-	...new Set(
-		sections.flatMap((section) => section.projects),
-	),
-];
+const uniqueProjectIds = projects.map((project) => project.id);
 ---
 
 <section
@@ -380,15 +245,7 @@ const uniqueProjectIds = [
 							"
 						>
 							{
-								section.projects.map((projectId) => {
-									const project =
-										projects[
-											projectId as keyof typeof projects
-										];
-
-									if (!project) return null;
-
-									return (
+								section.projects.map((project) => (
 										<article
 											class="
 												group
@@ -398,7 +255,7 @@ const uniqueProjectIds = [
 											<!-- IMAGE -->
 
 											<a
-												href={project.link}
+												href={project.link ?? "#"}
 												class="
 													relative
 													block
@@ -409,21 +266,6 @@ const uniqueProjectIds = [
 													bg-[#f4f4f4]
 												"
 											>
-												<img
-													src={project.image}
-													alt={project.title}
-													loading="lazy"
-													class="
-														h-full
-														w-full
-														object-cover
-														transition-transform
-														duration-700
-														ease-out
-														group-hover:scale-[1.04]
-													"
-												/>
-
 												<div
 													class="
 														pointer-events-none
@@ -450,7 +292,7 @@ const uniqueProjectIds = [
 												"
 											>
 												<a
-													href={project.link}
+													href={project.link ?? "#"}
 													class="
 														font-clash
 														text-[25px]
@@ -476,7 +318,7 @@ const uniqueProjectIds = [
 														text-[#aaa]
 													"
 												>
-													{project.year}
+														{project.year ?? ""}
 												</p>
 											</div>
 
@@ -493,7 +335,7 @@ const uniqueProjectIds = [
 													lg:text-[16px]
 												"
 											>
-												{project.description}
+												{project.description ?? "Selected TOPKLICKZ project."}
 											</p>
 
 											<!-- TAGS -->
@@ -507,7 +349,7 @@ const uniqueProjectIds = [
 												"
 											>
 												{
-													project.tags.map(
+														project.categories.map(
 														(tag) => (
 															<span
 																class="
@@ -525,15 +367,14 @@ const uniqueProjectIds = [
 																	text-[#8a8a8a]
 																"
 															>
-																{tag}
+																{categoryLabels[tag]}
 															</span>
 														),
 													)
 												}
 											</div>
 										</article>
-									);
-								})
+								))
 							}
 						</div>
 					</section>
@@ -600,8 +441,8 @@ const uniqueProjectIds = [
 					section.dataset.sectionFilter;
 
 				const show =
-					filter === "all" ||
-					filter === sectionFilter;
+					filter === sectionFilter ||
+					(filter === "all" && sectionFilter === "all");
 
 				if (show) {
 					section.classList.remove("hidden");
