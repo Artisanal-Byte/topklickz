@@ -34,7 +34,7 @@ const founders = [
           >
             <div
               class:list={[
-                "mx-auto w-full max-w-[280px] lg:col-span-1 lg:mx-0 lg:max-w-[320px]",
+                "order-2 mx-auto w-full max-w-[280px] lg:col-span-1 lg:mx-0 lg:order-none lg:max-w-[320px]",
                 index === 0 ? "lg:justify-self-start" : "lg:justify-self-end",
               ]}
             >
@@ -55,17 +55,17 @@ const founders = [
               </div>
             </div>
 
-            <div class="max-w-[750px] lg:col-span-2 text-justify">
+            <div class="order-1 max-w-[750px] lg:col-span-2 lg:order-none">
               <p class="mb-3 font-satoshi text-[11px] font-bold uppercase leading-[16.5px] tracking-[2px] text-[#6B6962]">
                 {founder.number}. {founder.name}
               </p>
               <p class="mb-4 font-satoshi text-[15px] font-normal leading-[22px] text-[#6B6962] lg:text-[16px]">
                 {founder.role}
               </p>
-              <h3 class=" font-clash-display text-[28px] font-semibold uppercase leading-[1.1] tracking-[-0.4px] text-[#0A0A0A] lg:text-[44px]">
+              <h3 class="m-0 font-clash-display text-[24px] font-semibold uppercase leading-[1.05] tracking-[-0.02em] text-[#0A0A0A] lg:text-[44px] lg:leading-[1.1] lg:tracking-[-0.4px]">
                 {founder.title}
               </h3>
-              <p class="mt-5 font-satoshi text-[14px] font-normal leading-[22.27px] tracking-[1px] text-[#6B6962] lg:mt-7 lg:text-[16px] lg:leading-[24px]">
+              <p class="mt-5 font-satoshi text-[14px] font-normal leading-[22.27px] tracking-[0.3px] text-[#6B6962] lg:mt-7 lg:text-[16px] lg:leading-[24px] lg:tracking-[1px]">
                 {founder.description}
               </p>
             </div>
