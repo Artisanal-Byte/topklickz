@@ -1,169 +1,77 @@
 ---
-const descriptions = [
-	"We believe strong brands are built through clarity, consistency and craftsmanship.",
-	"Every project is an opportunity to solve a real challenge, create a stronger connection and leave a lasting impression.",
-	"We don't chase trends. We build systems that help businesses grow with purpose.",
-	"Our goal is to inspire innovation and foster creativity in every aspect of our work.",
-];
-
-const stats = [
-	{
-		value: 3,
-		suffix: "+",
-		label: "Years Growing",
-	},
-	{
-		value: 25,
-		suffix: "+",
-		label: "Ideas Made Real",
-	},
-	{
-		value: 10,
-		suffix: "+",
-		label: "Industries Explored",
-	},
-	{
-		value: 15,
-		suffix: "+",
-		label: "Creative Perspectives",
-	},
-	{
-		value: 30,
-		suffix: "%",
-		label: "Tools in Our Stack",
-	},
+const founders = [
+  {
+    number: "01",
+    name: "Apurva Shah",
+    role: "Founder, TopKlickz",
+    title: "Experience Meets Ambition.",
+    description:
+      "With 20+ years of experience across manufacturing, HR, and marketing, Apurva founded TopKlickz in 2023 with a vision to help brands think bigger and grow smarter. He brings real-world business insight and a hands-on approach to every challenge, combining strategy and creativity to turn ambitious ideas into meaningful growth.",
+    image: "/img/about_img_co-founder.jpg",
+  },
+  {
+    number: "02",
+    name: "Bhavil Jain",
+    role: "Co-founder & Head of Development",
+    title: "From Curiosity to Code.",
+    description:
+      "Bhavil’s journey into tech began with a genuine love for figuring out how things work. Coming from a non-tech background, he taught himself to code while supporting his family’s business. Today, he brings that same drive and problem-solving mindset to TopKlickz, turning creative ideas into seamless digital experiences built to perform.",
+    image: "/img/about_main_img.jpg",
+  },
 ];
 ---
 
-<section>
-	<div class="mx-auto max-w-5xl px-4 py-10 lg:px-8 lg:py-20">
-		<!-- Top Section -->
-		<div
-			class="
-				grid grid-cols-1 gap-5
-				lg:grid-cols-[0.8fr_1.5fr]
-				lg:gap-24
-			"
-		>
-			<!-- Left -->
-			<div>
-				<h2
-					class="
-						m-0
-						font-clash
-						text-[22px]
-						font-semibold
-						uppercase
-						leading-none
-						tracking-[0.04em]
-						text-[#111111]
-					"
-				>
-					WHO WE ARE
-				</h2>
+<section class="w-full bg-white" aria-label="TopKlickz founders">
+  <div class="mx-auto max-w-7xl px-4 pb-10 pt-6 lg:px-8 lg:pb-20 lg:pt-20">
+    <div class="space-y-8 lg:space-y-12">
+      {
+        founders.map((founder, index) => (
+          <article
+            class:list={[
+              "grid items-center gap-8 lg:grid-cols-3 lg:gap-0",
+              index % 2 === 1 && "lg:[&>div:first-child]:order-2",
+            ]}
+          >
+            <div
+              class:list={[
+                "mx-auto w-full max-w-[280px] lg:col-span-1 lg:mx-0 lg:max-w-[320px]",
+                index === 0 ? "lg:justify-self-start" : "lg:justify-self-end",
+              ]}
+            >
+              <div class="aspect-[0.75] overflow-hidden rounded-[15px] border-[1.5px] border-[#111] bg-[#ece9e2] shadow-[5px_6px_0_#111]">
+                <img
+                  src={founder.image}
+                  alt={`${founder.name}, ${founder.role}`}
+                  class="h-full w-full object-cover"
+                  loading="lazy"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                />
+                <div class="hidden h-full place-items-center bg-[linear-gradient(145deg,#f8f5ee,#d9d4ca)] text-center">
+                  <div>
+                    <span class="block font-clash-display text-[64px] leading-none text-[#0A0A0A]">{founder.initials}</span>
+                    <span class="mt-3 block font-satoshi text-xs uppercase tracking-[0.16em] text-[#6B6962]">Photo coming soon</span>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-				<div
-					class="
-						mt-2
-						h-[4px]
-						w-[94px]
-						bg-gradient-to-r
-						from-[#ff9b42]
-						via-[#ef2362]
-						to-[#6944db]
-					"
-				>
-				</div>
-			</div>
-
-			<!-- Right -->
-			<div
-				class="
-					max-w-[590px]
-					font-geist
-					text-[16px]
-					font-normal
-					leading-[24px]
-					tracking-normal
-					text-[#1d1d1d]
-				"
-			>
-				{
-					descriptions.map((paragraph, index) => (
-						<p class={index === 0 ? "m-0" : "mb-0 mt-3 lg:mt-5"}>
-							{paragraph}
-						</p>
-					))
-				}
-			</div>
-		</div>
-	</div>
-
-	<!-- Stats -->
-	<div class="mx-auto max-w-7xl px-6 lg:px-8">
-		<div class="border-t [border-image:linear-gradient(to_right,#ff9b42,#ef2362,#6944db)_1]">
-			<div
-				class="
-					grid
-					grid-cols-1
-					sm:grid-cols-2
-					lg:grid-cols-5
-				"
-			>
-				{
-					stats.map((stat, index) => (
-						<div
-							class:list={[
-								"min-h-[145px] px-5 py-9 sm:px-6 lg:px-5",
-
-								index !== stats.length - 1 &&
-									"lg:border-r lg:[border-image:linear-gradient(to_bottom,#ff9b42,#ef2362,#6944db)_1]",
-
-								index !== stats.length - 1 &&
-									"max-lg:border-b max-lg:[border-image:linear-gradient(to_right,#ff9b42,#ef2362,#6944db)_1]",
-							]}
-						>
-							<h3
-								class="
-									font-clash-display
-									text-4xl
-									font-[550]
-									leading-[120%]
-									tracking-normal
-									gradient-text
-									gradient-text-static
-									lg:text-[45px]
-								"
-							>
-								<span
-									class="counter"
-									data-target={stat.value}
-									data-suffix={stat.suffix}
-								>
-									0{stat.suffix}
-								</span>
-							</h3>
-
-							<p
-								class="
-									mb-0
-									mt-3
-									font-satoshi
-									text-[15px]
-									font-normal
-									uppercase
-									leading-[15.75px]
-									tracking-[0.84px]
-									text-[#858585]
-								"
-							>
-								{stat.label}
-							</p>
-						</div>
-					))
-				}
-			</div>
-		</div>
-	</div>
-	
+            <div class="max-w-[750px] lg:col-span-2 text-justify">
+              <p class="mb-3 font-satoshi text-[11px] font-bold uppercase leading-[16.5px] tracking-[2px] text-[#6B6962]">
+                {founder.number}. {founder.name}
+              </p>
+              <p class="mb-4 font-satoshi text-[15px] font-normal leading-[22px] text-[#6B6962] lg:text-[16px]">
+                {founder.role}
+              </p>
+              <h3 class=" font-clash-display text-[28px] font-semibold uppercase leading-[1.1] tracking-[-0.4px] text-[#0A0A0A] lg:text-[44px]">
+                {founder.title}
+              </h3>
+              <p class="mt-5 font-satoshi text-[14px] font-normal leading-[22.27px] tracking-[1px] text-[#6B6962] lg:mt-7 lg:text-[16px] lg:leading-[24px]">
+                {founder.description}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
 </section>
