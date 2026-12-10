@@ -354,9 +354,13 @@ footer:
   copyright: © 2026 TOPKLICKZ
   companyLinks:
     - title: About
+      href: /about
     - title: Work
-    - title: Careers
+      href: /portfolio
+    - title: Blog
+      href: /blog
     - title: Contact
+      href: /contact
   serviceLinks:
     - title: Brand Strategy
     - title: Brand Identity

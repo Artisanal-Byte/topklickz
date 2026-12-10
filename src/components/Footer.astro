@@ -1,107 +1,133 @@
 ---
-import { Image } from "astro:assets";
+import { serviceNavigation } from "../data/services";
+import { Icon } from "astro-icon/components";
 
 const { footer } = Astro.props;
-// import { Image } from "@astrojs/image/components";
+
+const socialItems = [
+  { label: "Instagram", icon: "mdi:instagram", color: "bg-[#f21f67]" },
+  { label: "WhatsApp", icon: "mdi:whatsapp", color: "bg-[#19c66b]" },
+  { label: "Facebook", icon: "mdi:facebook", color: "bg-[#202124]" },
+  { label: "LinkedIn", icon: "mdi:linkedin", color: "bg-[#0a84c6]" },
+];
 ---
 
-<footer class="bg-black text-white">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div class="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-            <!-- Logo -->
+<footer id="site-footer" class="bg-[#050505] text-white">
+  <div class="mx-auto max-w-7xl px-5 pb-8 pt-12 sm:px-8 lg:px-10 lg:pb-10 lg:pt-16">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.78fr_1.35fr_1.8fr] lg:gap-0">
+      <!-- Contact -->
+      <div class="contents lg:block lg:pr-10">
+        <img
+          src={footer?.logo ?? "/uploads/footer/footer/logo.png"}
+          alt="TopKlickz"
+          class="order-1 h-20 w-auto object-contain sm:h-24 lg:order-none"
+        />
 
-            <div>
-                {
-                    footer?.logo && (
-                        <Image
-                            src={footer.logo}
-                            alt="Footer Logo"
-                            width={100}
-                            height={100}
-                            class="h-16 w-auto"
-                        />
-                    )
-                }
-
-                <div class="mt-6 space-y-2 text-sm text-neutral-300">
-                    <p>{footer.email}</p>
-                    <p>{footer.phone}</p>
-                    <p>{footer.address}</p>
-                </div>
-
-                <div class="mt-8 text-xs text-neutral-500">
-                    <p>{footer.policyText}</p>
-                    <p>{footer.copyright}</p>
-                </div>
-            </div>
-
-            <!-- Company -->
-
-            <div>
-                <h3 class="mb-5 font-semibold">Company</h3>
-
-                <ul class="space-y-3">
-                    {
-                        footer.companyLinks.map((item) => (
-                            <li>
-                                <a class="text-neutral-300 transition hover:text-white" href={item.href}>{item.title}</a>
-                            </li>
-                        ))
-                    }
-                </ul>
-            </div>
-
-            <!-- Services -->
-
-            <div>
-                <h3 class="mb-5 font-semibold">Services</h3>
-
-                <ul class="space-y-3">
-                    {
-                        footer.serviceLinks.map((item) => (
-                            <li>
-                                <a class="text-neutral-300 transition hover:text-white" href={item.href}>{item.title}</a>
-                            </li>
-                        ))
-                    }
-                </ul>
-            </div>
-
-            <!-- Social -->
-
-            <div>
-                <h3 class="mb-5 font-semibold">Socials</h3>
-
-                <ul class="space-y-3">
-                    {
-                        footer.socialLinks.map((item) => (
-                            <li>
-                                <a class="text-neutral-300 transition hover:text-white" href={item.href} target="_blank" rel="noopener noreferrer">
-                                    {item.title}
-                                </a>
-                            </li>
-                        ))
-                    }
-                </ul>
-            </div>
+        <div class="order-4 mt-7 space-y-4 font-satoshi text-[15px] leading-[1.35] text-white/80 lg:order-none">
+          <p class="flex items-center gap-4">
+            <svg class="h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 5.5h16v13H4z" stroke="currentColor" stroke-width="1.7" />
+              <path d="m4.8 6.4 7.2 5.7 7.2-5.7" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            </svg>
+            <span>{footer?.email}</span>
+          </p>
+          <p class="flex items-center gap-4">
+            <svg class="h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7.2 4.5 9.7 4l2 4.4-1.8 1.4a14.8 14.8 0 0 0 4.3 4.3l1.4-1.8 4.4 2-.5 2.5c-.2 1-1.1 1.7-2.1 1.6C10.4 17.7 6.3 13.6 5.6 8.6c-.1-1 .6-1.9 1.6-2.1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            </svg>
+            <span>{footer?.phone}</span>
+          </p>
+          <p class="flex items-center gap-4">
+            <svg class="h-5 w-5 shrink-0 text-white" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M19 10.2c0 5-7 9.3-7 9.3s-7-4.3-7-9.3a7 7 0 1 1 14 0Z" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="12" cy="10" r="2.2" stroke="currentColor" stroke-width="1.7" />
+            </svg>
+            <span>{footer?.address}</span>
+          </p>
         </div>
+
+        <div class="order-5 mt-9 lg:order-none">
+          <p class="inline-block whitespace-nowrap px-1 py-1 font-clash-display text-[24px] font-semibold italic leading-[1.2] tracking-[-0.02em]">
+            <span class="inline-block pr-0.5">LET'S</span>
+            <span class="inline-block whitespace-nowrap gradient-text">CONNECT</span>
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            {
+              socialItems.map((social, index) => (
+                <a
+                  href={footer?.socialLinks?.[index]?.href ?? "#"}
+                  aria-label={social.label}
+                  class:list={["grid h-11 w-11 place-items-center rounded-full font-clash-display text-[19px] font-semibold text-white transition hover:-translate-y-1", social.color]}
+                >
+                  <Icon name={social.icon} class="h-5 w-5" />
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Company -->
+      <div class="order-2 h-fit border-white/20 lg:order-none lg:col-span-1 lg:self-start lg:border-l lg:pl-8">
+        <h2 class="font-satoshi text-[12px] font-bold uppercase tracking-[0.2em] text-white">
+          Company
+        </h2>
+        <ul class="mt-6 space-y-3 font-satoshi text-[16px] text-white/75">
+          {
+            (footer?.companyLinks ?? []).map((item) => (
+              <li>
+                <a class="transition hover:text-white" href={item.href ?? "#"}>{item.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div class="order-3 h-fit border-white/20 lg:order-none lg:col-span-1 lg:self-start lg:border-l lg:pl-8">
+        <h2 class="font-satoshi text-[12px] font-bold uppercase tracking-[0.2em] text-white">
+          Our Services
+        </h2>
+        <ul class="mt-6 space-y-3 font-satoshi text-[16px] text-white/75">
+          {
+            serviceNavigation.map((service) => (
+              <li>
+                <a class="transition hover:text-white" href={`/${service.slug}`}>{service.category}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <!-- Brand wordmark -->
+      <div class="order-6 flex min-h-full items-center justify-start lg:order-none lg:pl-10 lg:pt-8">
+        <div class="w-full">
+          {footer?.marqueeImage && (
+            <img
+              src={footer.marqueeImage}
+              alt="TOPKLICKZ"
+              class="w-full max-w-[570px] object-contain"
+            />
+          )}
+          <p class="mt-4 text-center font-satoshi text-[12px] font-semibold uppercase tracking-[0.26em] text-white sm:text-[14px]">
+            {footer?.tagline}
+          </p>
+        </div>
+      </div>
     </div>
 
-    <div class="overflow-hidden border-t border-neutral-800 px-4 pb-10 sm:px-6 lg:px-8">
-        {
-            footer.marqueeImage && (
-                <Image
-                    src={footer.marqueeImage}
-                    alt="Marquee Image"
-                    width={800}
-                    height={300}
-                    class="mx-auto mt-10 w-full max-w-2xl object-cover lg:ml-auto lg:mr-0"
-                />
-            )
-        }
+    <div class="mt-12 flex flex-col gap-5 border-t border-white/20 pt-6 font-satoshi text-[12px] text-white/75 sm:flex-row sm:items-center sm:justify-between lg:mt-14">
+      <p>© 2026 TopKlickz. All rights reserved.</p>
 
-        <p class="mt-6 text-center text-lg sm:text-xl lg:text-right">
-            {footer.tagline}
-        </p>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-3 sm:justify-end">
+        <a href="#" class="transition hover:text-white">Privacy Policy</a>
+        <span class="hidden h-4 w-px bg-white/30 sm:block" aria-hidden="true"></span>
+        <a href="#" class="transition hover:text-white">Terms &amp; Conditions</a>
+        <span class="hidden h-4 w-px bg-white/30 sm:block" aria-hidden="true"></span>
+        <a href="#site-footer" class="font-bold uppercase tracking-[0.08em] text-white transition hover:text-fuchsia-400">
+          Back to top <span class="ml-1 text-xl leading-none text-fuchsia-400">↑</span>
+        </a>
+      </div>
     </div>
+  </div>
 </footer>
