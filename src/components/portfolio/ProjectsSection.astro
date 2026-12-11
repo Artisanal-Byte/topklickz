@@ -28,13 +28,13 @@ const sections = showCategorySections
 		]
 	: [allSection];
 
-const filters = showCategorySections ? [
+const filters = [
 	{
 		label: "All",
 		value: "all",
 	},
 	...Object.entries(categoryLabels).map(([value, label]) => ({ label, value })),
-] : [{ label: "All", value: "all" }];
+];
 
 const uniqueProjectIds = projects.map((project) => project.id);
 ---
@@ -114,7 +114,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 					text-[#aaa]
 				"
 			>
-				<span id="portfolio-total-count">
+				<span id="portfolio-total-count" data-total-count={uniqueProjectIds.length}>
 					{uniqueProjectIds.length}
 				</span>
 				projects
@@ -169,6 +169,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 								"
 							>
 								<h2
+									data-section-title
 									class="
 										font-['Clash_Display',sans-serif]
 										text-[32px]
@@ -184,6 +185,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 								</h2>
 
 								<p
+									data-section-count
 									class="
 										mb-[3px]
 										font-['Satoshi',sans-serif]
@@ -229,6 +231,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 							{
 								section.projects.map((project) => (
 										<article
+											data-project-categories={project.categories.join(" ")}
 											class="
 												group
 												min-w-0
@@ -437,6 +440,55 @@ const uniqueProjectIds = projects.map((project) => project.id);
 		}
 
 		function filterSections(filter) {
+			const singleAllSection =
+				projectSections.length === 1 &&
+				projectSections[0].dataset.sectionFilter === "all";
+
+			if (singleAllSection) {
+				const section = projectSections[0];
+				const cards = section.querySelectorAll("article");
+				const sectionTitle = section.querySelector("[data-section-title]");
+				const sectionCount = section.querySelector("[data-section-count]");
+				let count = 0;
+
+				cards.forEach((card) => {
+					const categories = (card.dataset.projectCategories ?? "").split(" ");
+					const show = filter === "all" || categories.includes(filter);
+
+					card.classList.toggle("hidden", !show);
+					card.style.display = show ? "" : "none";
+					if (show) count += 1;
+				});
+
+				section.classList.remove("hidden");
+				const activeButton = Array.from(filterButtons).find(
+					(button) => button.dataset.filter === filter,
+				);
+				if (sectionTitle) {
+					sectionTitle.textContent = filter === "all"
+						? "All Projects"
+						: activeButton?.textContent?.trim() ?? filter;
+				}
+				if (sectionCount) {
+					sectionCount.textContent = `${filter === "all" ? (totalCount?.dataset.totalCount ?? count) : count} projects`;
+				}
+				section.animate(
+					[
+						{ opacity: 0, transform: "translateY(18px)" },
+						{ opacity: 1, transform: "translateY(0)" },
+					],
+					{ duration: 400, easing: "ease-out" },
+				);
+
+				if (totalCount) {
+						totalCount.textContent = filter === "all"
+							? (totalCount.dataset.totalCount ?? "0")
+						: String(count);
+				}
+
+				return;
+			}
+
 			let visibleProjects = new Set();
 
 			projectSections.forEach((section) => {
@@ -496,7 +548,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 			if (totalCount) {
 				if (filter === "all") {
 					totalCount.textContent =
-						"{uniqueProjectIds.length}";
+						totalCount.dataset.totalCount ?? "0";
 				} else {
 					let count = 0;
 
