@@ -2,6 +2,8 @@
 interface Props {
 	category?: string;
 	client?: string;
+	industry?: string;
+	services?: string[];
 	year?: string;
 	scope?: string[];
 	title?: string;
@@ -14,6 +16,8 @@ interface Props {
 const {
 	category = "BRAND IDENTITY",
 	client = "Nymora",
+	industry = "Beauty & Wellness",
+	services = ["Brand Identity", "Packaging", "Art Direction"],
 	year = "2024",
 	scope = ["Brand Identity", "Packaging", "Art Direction"],
 	title = "Nymora",
@@ -106,6 +110,7 @@ const {
 			<!-- =================================== -->
 
 			<div>
+				<p class="mb-5 text-[10px] font-medium uppercase tracking-[0.24em] text-[#a4a4a4]">01 — Project Introduction</p>
 				<!-- Category pill -->
 
 				<div
@@ -165,7 +170,7 @@ const {
 						</p>
 					</div>
 
-					<!-- Year -->
+					<!-- Industry -->
 
 					<div>
 						<p
@@ -177,7 +182,7 @@ const {
 								tracking-[0.12em]
 								text-[#AFAFAF]"
 						>
-							YEAR
+							INDUSTRY
 						</p>
 
 						<p
@@ -187,11 +192,11 @@ const {
 								leading-[1.4]
 								text-[#555555]"
 						>
-							{year}
+							{industry}
 						</p>
 					</div>
 
-					<!-- Scope -->
+					<!-- Services -->
 
 					<div>
 						<p
@@ -203,7 +208,7 @@ const {
 								tracking-[0.12em]
 								text-[#AFAFAF]"
 						>
-							SCOPE
+							SERVICES
 						</p>
 
 						<p
@@ -216,7 +221,7 @@ const {
 								sm:text-[16px]"
 						>
 							{
-								scope.map((item, index) => (
+								services.map((item, index) => (
 									<>
 										<span>{item}</span>
 
@@ -245,7 +250,7 @@ const {
 						tracking-[-0.055em]
 						text-black
 						md:text-[92px]
-						lg:text-[88px]"
+						lg:text-[60px]"
 				>
 					{title}
 				</h1>
@@ -260,7 +265,7 @@ const {
 						tracking-[-0.015em]
 						text-[#949494]
 						lg:mt-9
-						lg:text-[27px]"
+						lg:text-[20px]"
 				>
 					{subtitle}
 				</p>

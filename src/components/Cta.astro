@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 
 interface CTAProps {
   title: string;
-  highlight: string;
+  highlight?: string;
   description: string;
   button: {
     text: string;
@@ -64,7 +64,7 @@ const { cta } = Astro.props as {
             {cta.title}
           </span>
 
-          <span
+          {cta.highlight && <span
             class="
               block
               bg-gradient-to-r
@@ -76,7 +76,7 @@ const { cta } = Astro.props as {
             "
           >
             {cta.highlight}
-          </span>
+          </span>}
         </h2>
 
         <!-- Description -->

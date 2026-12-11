@@ -8,6 +8,7 @@ export type PortfolioCategory = keyof typeof portfolioCategoryLabels;
 
 export interface PortfolioProject {
 	id: string;
+	client?: string;
 	title: string;
 	categories: PortfolioCategory[];
 	image: string;
@@ -17,21 +18,117 @@ export interface PortfolioProject {
 	inner?: PortfolioInnerContent;
 }
 
+export interface PortfolioShowcaseItem {
+	image: string;
+	label: string;
+	alt?: string;
+}
+
+export interface PortfolioProcessItem {
+	number: string;
+	title: string;
+	description: string;
+}
+
+export interface PortfolioResult {
+	value: string;
+	title: string;
+	description: string;
+}
+
+export interface PortfolioTestimonial {
+	quote?: string;
+	name?: string;
+	role?: string;
+	status?: string;
+}
+
+export interface PortfolioNextProject {
+	title: string;
+	description: string;
+	buttonText?: string;
+	link?: string;
+}
+
+export interface PortfolioCta {
+	title: string;
+	highlight?: string;
+	description: string;
+	button: {
+		text: string;
+		link: string;
+		icon: string;
+	};
+}
+
 export interface PortfolioInnerContent {
 	subtitle: string;
+	client?: string;
+	industry?: string;
+	services?: string[];
+	contextTitle?: string;
+	contextDescription?: string;
+	overviewTitle?: string;
+	tags?: string[];
+	showcase?: PortfolioShowcaseItem[];
+	finalWork?: string[];
 	overview: string;
 	challenge: string;
 	approach: string;
+	process?: PortfolioProcessItem[];
 	direction: string;
 	system: string;
 	nextChapter: string;
 	note: string;
+	results?: PortfolioResult[];
+	testimonial?: PortfolioTestimonial;
+	nextProject?: PortfolioNextProject;
+	cta?: PortfolioCta;
 }
 
 export const portfolioProjects: PortfolioProject[] = [
 	{
-		id: "easypharmacy", title: "EasyPharmacy", categories: ["digital", "web"], image: "/img/project.png", year: "2024",
-		inner: { subtitle: "Making everyday healthcare easier to find online.", overview: "EasyPharmacy needed a clear digital storefront that could make products, information and next steps feel simple for everyday customers.", challenge: "Turn a broad pharmacy offering into an easy-to-navigate online experience without losing trust or clarity.", approach: "We combined useful content, direct journeys and a practical web structure to make the brand easier to discover and use.", direction: "Clear healthcare journeys", system: "Search-first web experience", nextChapter: "A stronger digital shelf", note: "The new experience gives everyday customers a clearer path from product discovery to confident enquiry." },
+		id: "easypharmacy", client: "EasyPharmacy UK", title: "EasyPharmacy UK", categories: ["digital", "web"], image: "/img/project.png", year: "2024",
+		inner: {
+			subtitle: "From everyday prescriptions to specialised healthcare services, EasyPharmacy has plenty to offer. The challenge was making all of it easier to find online. We gave the website a rethink, made the experience easier to navigate, worked on its SEO foundation, and brought its social presence into the picture for a more connected digital experience.",
+			client: "EasyPharmacy UK",
+			industry: "Healthcare · Community Pharmacy",
+			services: ["Website Development", "UI/UX", "SEO", "Social Media Management"],
+			contextTitle: "Good care, less searching",
+			contextDescription: "Finding the right healthcare service shouldn't feel like a maze. We made the online experience easier to explore, with clearer information and a more straightforward way to find what you're looking for.",
+			overviewTitle: "A lot to offer, now easier to explore",
+			tags: ["WordPress", "UI/UX", "SEO", "Website Development", "Social Media Management"],
+			showcase: [
+				{ image: "/img/project.png", label: "Website homepage", alt: "EasyPharmacy website homepage" },
+				{ image: "/img/service.png", label: "Service pages", alt: "EasyPharmacy service page" },
+				{ image: "/img/portfolioinner.png", label: "Desktop website views", alt: "EasyPharmacy desktop website view" },
+				{ image: "/img/neulearn.png", label: "Mobile responsive screens", alt: "EasyPharmacy mobile responsive screen" },
+				{ image: "/img/email.png", label: "Navigation and UI details", alt: "EasyPharmacy navigation detail" },
+				{ image: "/img/blog-middle.png", label: "Social media creatives", alt: "EasyPharmacy social media creative" },
+			],
+			finalWork: ["Full website visuals", "Key page layouts", "Responsive mobile designs", "Service information screens", "Social media grid and creatives"],
+			overview: "EasyPharmacy offers a range of healthcare services, but its website needed a clearer way to bring them all together. We worked on organising the information, simplifying the browsing experience, and building a stronger foundation for search visibility. Social media was part of the bigger picture too, giving the pharmacy another way to stay active and connected online.",
+			challenge: "The website lacked a clear structure, navigation needed improvement, and its SEO foundation wasn't doing enough to support discoverability. With a range of healthcare services to communicate, visitors needed a simpler way to find the right information.",
+			approach: "We reworked the website structure and user journey, making service information easier to browse and navigation more intuitive. A responsive interface, WordPress development, SEO groundwork, and social media management came together to give EasyPharmacy a more connected digital presence.",
+			process: [
+				{ number: "01", title: "Research", description: "We explored the business, its services, its audience, and the existing website to understand what needed improving." },
+				{ number: "02", title: "Structure", description: "We reorganised the information and mapped a simpler website journey to make services easier to find." },
+				{ number: "03", title: "Design & Development", description: "We designed a clean, responsive interface and brought it to life on WordPress, keeping usability and SEO essentials in mind." },
+				{ number: "04", title: "Beyond the Website", description: "We extended the work into social media, creating a more consistent way for EasyPharmacy to communicate and show up online." },
+			],
+			direction: "Clearer healthcare journeys",
+			system: "Connected digital presence",
+			nextChapter: "More confident discovery",
+			note: "From pharmacy services to social content, the work gives EasyPharmacy a clearer and more connected way to be found online.",
+			results: [
+				{ value: "100%", title: "RESPONSIVE WEBSITE EXPERIENCE", description: "" },
+				{ value: "0.01 SECONDS", title: "WEBSITE LOAD TIME", description: "" },
+				{ value: "1,00,000+", title: "SOCIAL MEDIA IMPRESSIONS IN 1 WEEK", description: "" },
+			],
+			testimonial: { status: "To be added when genuine client feedback is available." },
+			nextProject: { title: "A Healthier Digital Experience Starts Here.", description: "From pharmacy services to pediatric care, explore how we create digital experiences that make healthcare information easier to access and build trust with the people who matter.", buttonText: "EXPLORE PROJECT", link: "/work/sattvapediatric" },
+			cta: { title: "MAKING HEALTHCARE EASIER TO FIND", description: "From clear service information to a smoother online experience, the right digital presence can make a real difference in how people discover and connect with healthcare services. Have a healthcare business that needs a better digital experience? Let's make it easier for people to find you.", button: { text: "LET'S MAKE IT KLICK", link: "/contact", icon: "mdi:arrow-top-right" } },
+		},
 	},
 	{
 		id: "nymora", title: "Nymora", categories: ["digital", "branding"], image: "/img/brandstratagy.png", year: "2024",

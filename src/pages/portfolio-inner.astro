@@ -16,8 +16,16 @@ import PortfolioInnerKeyResults from "../components/portfolio/PortfolioInnerKeyR
 import PortfolioInnerTestimonial from "../components/portfolio/PortfolioInnerTestimonial.astro";
 import NextProject from "../components/portfolio/NextProject.astro";
 import Cta from "../components/Cta.astro";
+import { portfolioProjects } from "../data/portfolio";
 const reader = createReader(process.cwd(), config);
 const site = await reader.singletons.site.read();
+const project = portfolioProjects[0];
+const content = project.inner!;
+const projectWork = { projects: [] };
+const thinkingItems = [
+  { title: "The Challenge", description: content.challenge },
+  { title: "Our Approach", description: content.approach },
+];
 ---
 
 <Layout>
@@ -34,7 +42,16 @@ const site = await reader.singletons.site.read();
           data-portfolio-context-hero
           class="absolute inset-0 z-10 overflow-y-auto bg-white will-change-[transform,opacity]"
         >
-          <PortfolioInnerHero />
+          <PortfolioInnerHero
+            category="DIGITAL MARKETING / WEB DESIGN & DEVELOPMENT"
+            client={content.client}
+            industry={content.industry}
+            services={content.services}
+            title="EasyPharmacy UK"
+            subtitle={content.subtitle}
+            parentTitle="EASYPHARMACY UK"
+            backLink="/work"
+          />
         </div>
 
         <div
@@ -42,21 +59,34 @@ const site = await reader.singletons.site.read();
           class="pointer-events-none absolute inset-0 z-20 overflow-hidden bg-black opacity-0 will-change-[transform,opacity]"
           aria-hidden="true"
         >
-          <PortfolioInnerContext />
+          <PortfolioInnerContext
+            eyebrow="02 — WORK IN CONTEXT"
+            titleTop="Good care, less"
+            titleGradient="searching"
+            description={content.contextDescription}
+            background=""
+          />
         </div>
       </div>
     </section>
     <PortfolioInnerImage />
-    <PortfolioInnerOverview />
+    <PortfolioInnerOverview title={content.overviewTitle} overview={content.overview} points={content.tags} />
     <PortfolioInnerImageSection />
-    <PortfolioInnerProcess />
-    <PortfolioInnerThinking />
-    <PortfolioInnerWrok work={site?.work} />
+    <PortfolioInnerProcess items={content.process} />
+    <PortfolioInnerThinking items={thinkingItems} />
+    <PortfolioInnerWrok work={projectWork} />
     <!-- <PortfolioInnerContext /> -->
-    <PortfolioInnerKeyResults />
-    <PortfolioInnerTestimonial />
-    <NextProject />
-    <Cta cta={site?.cta} />
+    <PortfolioInnerKeyResults results={content.results} />
+    <PortfolioInnerTestimonial testimonial={content.testimonial} />
+    <NextProject
+      title={content.nextProject?.title}
+      description={content.nextProject?.description}
+      image=""
+      tags={[]}
+      buttonText={content.nextProject?.buttonText}
+      buttonLink={content.nextProject?.link}
+    />
+    <Cta cta={content.cta ?? site?.cta} />
     <Footer footer={site?.footer} />
 </Layout>
 

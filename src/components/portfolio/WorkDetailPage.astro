@@ -19,9 +19,18 @@ interface Props {
 
 const { project, site } = Astro.props as Props;
 const categoryNames = project.categories.map((category) => portfolioCategoryLabels[category]);
+const content = project.inner;
+const projectIndustry = content?.industry ?? categoryNames.join(" · ");
+const projectServices = content?.services ?? categoryNames;
 const projectIndex = portfolioProjects.findIndex((item) => item.id === project.id);
 const projectNumber = String(projectIndex + 1).padStart(2, "0");
 const nextProject = portfolioProjects[(projectIndex + 1) % portfolioProjects.length];
+const nextProjectContent = content?.nextProject ?? {
+	title: nextProject.title.toUpperCase(),
+	description: nextProject.inner?.subtitle ?? `${portfolioCategoryLabels[nextProject.categories[0]]} project by TOPKLICKZ`,
+	buttonText: "VIEW CASE STUDY",
+};
+const pageCta = content?.cta ?? site?.cta;
 ---
 
 <Layout title={`${project.title} | TOPKLICKZ`} description={project.inner?.subtitle}>
@@ -41,11 +50,12 @@ const nextProject = portfolioProjects[(projectIndex + 1) % portfolioProjects.len
 			>
 				<PortfolioInnerHero
 					category={categoryNames.join(" / ")}
-					client={project.title}
+					client={content?.client ?? project.client ?? project.title}
+					industry={projectIndustry}
+					services={projectServices}
 					year={project.year ?? "2024"}
-					scope={categoryNames}
 					title={project.title}
-					subtitle={project.inner?.subtitle ?? `${categoryNames.join(" and ")} project by TOPKLICKZ`}
+					subtitle={content?.subtitle ?? `${categoryNames.join(" and ")} project by TOPKLICKZ`}
 					parentTitle={project.title.toUpperCase()}
 					backLink="/work"
 				/>
@@ -58,9 +68,9 @@ const nextProject = portfolioProjects[(projectIndex + 1) % portfolioProjects.len
 			>
 				<div class="flex h-full items-end px-6 pb-12 md:px-12 md:pb-20">
 					<div class="max-w-7xl">
-						<p class="text-[10px] uppercase tracking-[0.24em] text-white/50">WORK IN CONTEXT</p>
-						<h2 class="mt-5 text-5xl font-semibold tracking-[-0.05em] text-white md:text-8xl">{project.title}</h2>
-						<p class="mt-5 max-w-xl text-base leading-7 text-white/55">{project.inner?.subtitle ?? `${project.title} project by TOPKLICKZ.`}</p>
+						<p class="text-[10px] uppercase tracking-[0.24em] text-white/50">02 — WORK IN CONTEXT</p>
+						<h2 class="mt-5 text-5xl font-semibold tracking-[-0.05em] text-white md:text-8xl">{content?.contextTitle ?? project.title}</h2>
+						<p class="mt-5 max-w-xl text-base leading-7 text-white/55">{content?.contextDescription ?? content?.overview ?? `${project.title} project by TOPKLICKZ.`}</p>
 					</div>
 				</div>
 			</div>
@@ -69,13 +79,14 @@ const nextProject = portfolioProjects[(projectIndex + 1) % portfolioProjects.len
 
 	<PortfolioCaseStudyContent project={project} categoryNames={categoryNames} projectNumber={projectNumber} />
 	<NextProject
-		title={nextProject.title.toUpperCase()}
-		description={nextProject.inner?.subtitle ?? `${portfolioCategoryLabels[nextProject.categories[0]]} project by TOPKLICKZ`}
+		title={nextProjectContent.title}
+		description={nextProjectContent.description}
 		tags={nextProject.categories.map((category) => portfolioCategoryLabels[category].toUpperCase())}
 		image={nextProject.image}
-		buttonLink={`/work/${nextProject.id}`}
+		buttonText={nextProjectContent.buttonText}
+		buttonLink={nextProjectContent.link ?? `/work/${nextProject.id}`}
 	/>
-	<Cta cta={site?.cta} />
+	<Cta cta={pageCta} />
 	<Footer footer={site?.footer} />
 </Layout>
 

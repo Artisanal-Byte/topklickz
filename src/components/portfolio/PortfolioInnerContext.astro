@@ -1,12 +1,19 @@
 ---
-const section = {
-	eyebrow: "WORK IN CONTEXT",
-	titleTop: "Craft that",
-	titleGradient: "endures.",
-	description:
-		"Every system we build is designed to stay relevant and consistent long after we hand it over.",
-	background: "/img/portfolioinner.png",
-};
+interface Props {
+	eyebrow?: string;
+	titleTop?: string;
+	titleGradient?: string;
+	description?: string;
+	background?: string;
+}
+
+const {
+	eyebrow = "02 — WORK IN CONTEXT",
+	titleTop = "",
+	titleGradient = "",
+	description = "",
+	background = "",
+} = Astro.props as Props;
 ---
 
 <section
@@ -21,8 +28,8 @@ const section = {
 >
 	<!-- Background Image -->
 	<img
-		src={section.background}
-		alt="Nymora salon storefront"
+		src={background}
+		alt=""
 		class="
 			absolute
 			inset-0
@@ -97,7 +104,7 @@ const section = {
 					sm:text-[10px]
 				"
 			>
-				{section.eyebrow}
+				{eyebrow}
 			</p>
 
 			<!-- Heading -->
@@ -115,7 +122,7 @@ const section = {
 				"
 			>
 				<span class="block">
-					{section.titleTop}
+					{titleTop}
 				</span>
 
 				<span
@@ -130,7 +137,7 @@ const section = {
 						text-transparent
 					"
 				>
-					{section.titleGradient}
+						{titleGradient}
 				</span>
 			</h2>
 
@@ -148,7 +155,7 @@ const section = {
 					lg:mt-8
 				"
 			>
-				{section.description}
+				{description}
 			</p>
 		</div>
 	</div>

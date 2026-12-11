@@ -14,8 +14,8 @@ interface Props {
 
 const { work } = Astro.props as Props;
 const fallbackProject: WorkProject = {
-	image: "/img/project.png",
-	title: "Selected work",
+	image: "",
+	title: "",
 };
 const projectAt = (index: number) => work?.projects?.[index] ?? work?.projects?.[0] ?? fallbackProject;
 const workSamples = [0, 1, 2, 3, 4].map((index) => {
