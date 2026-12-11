@@ -1,35 +1,5 @@
 ---
-const categoryLabels: Record<string, string> = {
-	digital: "Digital Marketing",
-	branding: "Branding",
-	web: "Web Design & Development",
-};
-
-const projects = [
-	{ id: "easypharmacy", title: "EasyPharmacy", categories: ["digital", "web"], image: "/img/project.png" },
-	{ id: "nymora", title: "Nymora", categories: ["digital", "branding"], image: "/img/project.png" },
-	{ id: "ipa", title: "IPA", categories: ["branding", "digital"], image: "/img/project.png" },
-	{ id: "bainbridge", title: "Bainbridge", categories: ["digital"], image: "/uploads/work/work/projects/1/image.png" },
-	{ id: "neujin", title: "Neujin", categories: ["digital", "web"], image: "/img/neujin.png" },
-	{ id: "sawaca", title: "Sawaca", categories: ["digital", "web"], image: "/img/sawaca.png" },
-	{ id: "mahaarajaa", title: "MahaaRajaa", categories: ["digital", "web"], image: "/img/mh.png" },
-	{ id: "globofarm", title: "Globofarm", categories: ["digital", "web"], image: "/img/gf.png" },
-	{ id: "ecogreenz", title: "Ecogreenz", categories: ["digital", "web"], image: "/img/project.png" },
-	{ id: "anand-niketan-bopal", title: "Anand Niketan Bopal", categories: ["web", "digital"], image: "/img/project.png" },
-	{ id: "sattvapediatric", title: "SattvaPediatric", categories: ["web"], image: "/img/project.png" },
-	{ id: "sai-finance", title: "SAI Finance", categories: ["web", "digital"], image: "/img/project.png" },
-	{ id: "rajmeen-agrotech", title: "Rajmeen Agrotech", categories: ["web"], image: "/img/project.png" },
-	{ id: "helox", title: "Helox", categories: ["web"], image: "/img/project.png" },
-	{ id: "design-mohalla", title: "Design Mohalla", categories: ["web"], image: "/img/project.png" },
-	{ id: "afro", title: "Afro", categories: ["digital", "branding", "web"], image: "/uploads/work/work/projects/0/image.png" },
-	{ id: "vr5", title: "VR5", categories: ["web"], image: "/img/project.png" },
-	{ id: "havoc-job-consultants", title: "Havoc Job Consultants Private Limited", categories: ["web"], image: "/img/project.png" },
-	{ id: "puru-patel", title: "Puru Patel", categories: ["web"], image: "/img/project.png" },
-	{ id: "s2it", title: "S2IT", categories: ["web"], image: "/img/project.png" },
-	{ id: "renukrish", title: "Renukrish Cafe & Kitchen", categories: ["digital"], image: "/img/project.png" },
-	{ id: "veer-prabhu", title: "Veer Prabhu Developers", categories: ["digital"], image: "/img/veer.png" },
-	{ id: "sunbeachwear", title: "SunBeachWear", categories: ["web"], image: "/img/project.png" },
-];
+import { portfolioCategoryLabels as categoryLabels, portfolioProjects as projects } from "../../data/portfolio";
 
 const sections = [
 	{
@@ -255,7 +225,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 											<!-- IMAGE -->
 
 											<a
-												href={project.link ?? "#"}
+												href={project.link ?? `/work/${project.id}`}
 												class="
 													relative
 													block
@@ -266,6 +236,12 @@ const uniqueProjectIds = projects.map((project) => project.id);
 													bg-[#f4f4f4]
 												"
 											>
+												<img
+													src={project.image}
+													alt={`${project.title} project`}
+													class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+													loading="lazy"
+												/>
 												<div
 													class="
 														pointer-events-none
@@ -292,7 +268,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 												"
 											>
 												<a
-													href={project.link ?? "#"}
+															href={project.link ?? `/work/${project.id}`}
 													class="
 														font-clash
 														text-[25px]
@@ -382,6 +358,8 @@ const uniqueProjectIds = projects.map((project) => project.id);
 			}
 		</div>
 	</div>
+
+	
 </section>
 
 <script>

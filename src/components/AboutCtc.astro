@@ -7,9 +7,12 @@
 			items-center
 			text-center
 			lg:text-left
-			gap-5
-			px-4
-			pt-18
+			gap-7
+			px-5
+			py-12
+			sm:gap-8
+			sm:px-6
+			sm:py-14
 			md:px-8
 			lg:grid-cols-[1.1fr_0.9fr_auto]
 			lg:gap-16
@@ -21,10 +24,11 @@
 				class="m-0
 					font-clash-display
 					lg:text-[48px]
-					text-[30px]
-					leading-[1.20]
+					text-[28px]
+					leading-[1.08]
 					font-semibold
 					uppercase
+					sm:text-[30px]
 					lg:leading-[0.98]
 					tracking-[-0.7px]
 					text-white"
@@ -45,7 +49,8 @@
 		<!-- Center Description -->
 		<div>
 			<p
-				class="m-0
+				class="mx-auto
+					max-w-[290px]
 					font-satoshi
 					text-[12px]
 					font-normal
@@ -60,7 +65,7 @@
 		</div>
 
 		<!-- CTA Button -->
-		<div class="lg:justify-self-end">
+		<div class="justify-self-center lg:justify-self-end">
 			<a
 				href="/contact"
 				class="group
@@ -115,20 +120,21 @@
 			items-center
 			justify-center
 			gap-3
-			translate-x-[14px]
+			translate-x-0
+			lg:translate-x-[14px]
 			transition-transform
 			duration-500
 			ease-[cubic-bezier(0.65,0,0.35,1)]
 			group-hover:translate-x-0"
 				>
-					<span class="whitespace-nowrap ml-3"> START A PROJECT </span>
+					<span class="ml-1 whitespace-nowrap lg:ml-3"> START A PROJECT </span>
 
 					<span
 						class="text-[16px]
 				leading-none
 				transition-transform
 				duration-300
-				group-hover:translate-x-1 mr-4"
+				group-hover:translate-x-1 mr-1 lg:mr-4"
 					>
 						→
 					</span>

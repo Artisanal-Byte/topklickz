@@ -51,7 +51,7 @@ const site = await reader.singletons.site.read();
     <PortfolioInnerImageSection />
     <PortfolioInnerProcess />
     <PortfolioInnerThinking />
-    <PortfolioInnerWrok />
+    <PortfolioInnerWrok work={site?.work} />
     <!-- <PortfolioInnerContext /> -->
     <PortfolioInnerKeyResults />
     <PortfolioInnerTestimonial />

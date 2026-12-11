@@ -1,0 +1,124 @@
+export const portfolioCategoryLabels: Record<string, string> = {
+	digital: "Digital Marketing",
+	branding: "Branding",
+	web: "Web Design & Development",
+};
+
+export type PortfolioCategory = keyof typeof portfolioCategoryLabels;
+
+export interface PortfolioProject {
+	id: string;
+	title: string;
+	categories: PortfolioCategory[];
+	image: string;
+	year?: string;
+	description?: string;
+	link?: string;
+	inner?: PortfolioInnerContent;
+}
+
+export interface PortfolioInnerContent {
+	subtitle: string;
+	overview: string;
+	challenge: string;
+	approach: string;
+	direction: string;
+	system: string;
+	nextChapter: string;
+	note: string;
+}
+
+export const portfolioProjects: PortfolioProject[] = [
+	{
+		id: "easypharmacy", title: "EasyPharmacy", categories: ["digital", "web"], image: "/img/project.png", year: "2024",
+		inner: { subtitle: "Making everyday healthcare easier to find online.", overview: "EasyPharmacy needed a clear digital storefront that could make products, information and next steps feel simple for everyday customers.", challenge: "Turn a broad pharmacy offering into an easy-to-navigate online experience without losing trust or clarity.", approach: "We combined useful content, direct journeys and a practical web structure to make the brand easier to discover and use.", direction: "Clear healthcare journeys", system: "Search-first web experience", nextChapter: "A stronger digital shelf", note: "The new experience gives everyday customers a clearer path from product discovery to confident enquiry." },
+	},
+	{
+		id: "nymora", title: "Nymora", categories: ["digital", "branding"], image: "/img/brandstratagy.png", year: "2024",
+		inner: { subtitle: "A refined identity for a modern beauty ritual.", overview: "Nymora was shaped as a calm, premium beauty world with a visual language that feels considered across every customer touchpoint.", challenge: "Balance luxury and warmth so the brand feels elevated without becoming distant or overly polished.", approach: "We built the direction around ritual, texture and a softer digital presence that gives the brand room to breathe.", direction: "Premium beauty language", system: "Ritual-led identity", nextChapter: "A wider brand world", note: "A calmer identity system gives Nymora a distinctive world to extend across packaging, content and digital touchpoints." },
+	},
+	{
+		id: "ipa", title: "IPA", categories: ["branding", "digital"], image: "/img/ipl.png", year: "2023",
+		inner: { subtitle: "Building a sharper presence for a professional audience.", overview: "IPA needed a confident brand direction that could communicate expertise while staying approachable across digital channels.", challenge: "Give a serious professional-services brand a memorable voice and a more consistent visual presence.", approach: "We focused on hierarchy, credibility and a clear content rhythm that makes the brand easier to understand.", direction: "Confident business identity", system: "Trust-led communication", nextChapter: "A more visible IPA", note: "A clearer identity and communication rhythm help IPA show expertise with more confidence across every channel." },
+	},
+	{
+		id: "bainbridge", title: "Bainbridge", categories: ["digital"], image: "/img/bb.png", year: "2024",
+		inner: { subtitle: "Turning a sports community into a digital conversation.", overview: "Bainbridge needed digital momentum around its community, events and experiences so more people could discover and join in.", challenge: "Keep the energy of an in-person sports community alive across fast-moving digital touchpoints.", approach: "We used timely content, event-led communication and an active visual rhythm to keep attention moving.", direction: "Community-first marketing", system: "Event content engine", nextChapter: "Growing the next match", note: "A consistent event-led content engine keeps the Bainbridge community active before, during and after every match." },
+	},
+	{
+		id: "neujin", title: "Neujin", categories: ["digital", "web"], image: "/img/neujin.png", year: "2024",
+		inner: { subtitle: "A digital presence for a future-facing technology brand.", overview: "Neujin needed a web experience that could explain its offer quickly while presenting the brand as modern, capable and ready for scale.", challenge: "Translate technical value into a clear story that different audiences can understand and act on.", approach: "We paired concise messaging with a structured web journey that moves visitors from curiosity to confidence.", direction: "Future-facing technology", system: "Clarity-led website", nextChapter: "Ready for scale", note: "Neujin now has a clearer digital story that turns technical capability into an easier first conversation." },
+	},
+	{
+		id: "sawaca", title: "Sawaca", categories: ["digital", "web"], image: "/img/sawaca.png", year: "2023",
+		inner: { subtitle: "Making a corporate story easier to trust and navigate.", overview: "Sawaca needed a digital presence that could organise its business story and make its capabilities feel more accessible to customers.", challenge: "Create a stronger first impression for a complex corporate offering without overloading the visitor.", approach: "We simplified the information architecture and gave key business messages a clearer visual hierarchy.", direction: "Corporate clarity", system: "Structured business website", nextChapter: "A clearer market presence", note: "A structured website makes Sawaca's capabilities easier to scan, understand and act on." },
+	},
+	{
+		id: "mahaarajaa", title: "MahaaRajaa", categories: ["digital", "web"], image: "/img/mh.png", year: "2024",
+		inner: { subtitle: "Creating a richer digital home for a lifestyle brand.", overview: "MahaaRajaa needed a web experience that could hold its distinctive world together and make the brand feel memorable from the first scroll.", challenge: "Bring a premium lifestyle proposition to life without sacrificing speed, clarity or ease of use.", approach: "We created a more expressive digital rhythm around products, story and discovery.", direction: "Lifestyle-led storytelling", system: "Editorial shopping journey", nextChapter: "More room to explore", note: "An editorial shopping journey gives MahaaRajaa more space to connect product, story and discovery." },
+	},
+	{
+		id: "globofarm", title: "Globofarm", categories: ["digital", "web"], image: "/img/gf.png", year: "2023",
+		inner: { subtitle: "Bringing agri-tech value into a clearer digital story.", overview: "Globofarm needed a digital presence that could make its agriculture-focused offer easier to understand for partners and customers.", challenge: "Explain a specialised business in a way that feels credible, useful and easy to move through.", approach: "We organised the story around outcomes, services and a more direct path to enquiry.", direction: "Purposeful agri-tech", system: "Outcome-led website", nextChapter: "Growing the digital story", note: "Globofarm's outcome-led story makes specialised agri-tech services easier for partners to evaluate." },
+	},
+	{
+		id: "ecogreenz", title: "Ecogreenz", categories: ["digital", "web"], image: "/img/Layer_1 2.png", year: "2024",
+		inner: { subtitle: "A cleaner digital presence for a greener ambition.", overview: "Ecogreenz needed a web experience that could connect its sustainability promise with practical information and clear action.", challenge: "Make an environmental proposition feel credible and compelling rather than generic.", approach: "We shaped a simple content flow that lets the purpose lead while keeping every next step visible.", direction: "Purpose-led communication", system: "Sustainable web story", nextChapter: "Turning interest into action", note: "A purpose-led digital story helps Ecogreenz connect sustainability ambition with practical action." },
+	},
+	{
+		id: "anand-niketan-bopal", title: "Anand Niketan Bopal", categories: ["web", "digital"], image: "/img/an.png", year: "2023",
+		inner: { subtitle: "Helping a school community find the right information faster.", overview: "Anand Niketan Bopal needed a welcoming website that could serve parents, students and the wider school community with clarity.", challenge: "Bring many audiences and information needs together without making the experience feel overwhelming.", approach: "We prioritised intuitive navigation, clear calls to action and a warmer digital tone.", direction: "Welcoming education brand", system: "Community-first website", nextChapter: "A better school doorway", note: "A warmer, clearer school website gives parents and students a more confident first step." },
+	},
+	{
+		id: "sattvapediatric", title: "SattvaPediatric", categories: ["web"], image: "/img/service.png", year: "2024",
+		inner: { subtitle: "A calm, reassuring website for families and care.", overview: "SattvaPediatric needed a simple online experience that could help parents feel informed and comfortable before reaching out.", challenge: "Communicate medical expertise with warmth, clarity and the right level of reassurance.", approach: "We kept the structure focused on services, trust signals and easy contact moments.", direction: "Care-led communication", system: "Reassuring clinic website", nextChapter: "Making care easier to reach", note: "A calm service structure helps families find the right information before they make contact." },
+	},
+	{
+		id: "sai-finance", title: "SAI Finance", categories: ["web", "digital"], image: "/img/email.png", year: "2023",
+		inner: { subtitle: "Making financial services feel clearer and more approachable.", overview: "SAI Finance needed a web presence that could simplify its offering and make the path to enquiry feel more trustworthy.", challenge: "Turn financial complexity into straightforward information without losing professionalism.", approach: "We built the experience around plain-language content, clear service paths and confident presentation.", direction: "Trust-first finance", system: "Clarity-led service site", nextChapter: "More confident enquiries", note: "Plain-language service paths make SAI Finance easier to understand and easier to approach." },
+	},
+	{
+		id: "rajmeen-agrotech", title: "Rajmeen Agrotech", categories: ["web"], image: "/img/Vector.png", year: "2024",
+		inner: { subtitle: "A practical digital home for an agriculture business.", overview: "Rajmeen Agrotech needed a website that could present its offer clearly and create a stronger foundation for future business conversations.", challenge: "Make a specialised agriculture business easy to understand for different visitors.", approach: "We organised the website around products, capability and direct contact points.", direction: "Practical agriculture brand", system: "Capability-led website", nextChapter: "Built for the next harvest", note: "A capability-led website gives Rajmeen Agrotech a practical foundation for new business conversations." },
+	},
+	{
+		id: "helox", title: "Helox", categories: ["web"], image: "/img/tk.png", year: "2023",
+		inner: { subtitle: "A stronger web presence for power and performance.", overview: "Helox needed a website that could make its offer feel reliable, capable and easy for customers to evaluate.", challenge: "Show technical strength while keeping the experience direct and human.", approach: "We created a focused content hierarchy that lets capability and trust lead the journey.", direction: "Performance-led brand", system: "Technical clarity", nextChapter: "Powering better decisions", note: "A focused technical story helps Helox communicate capability without losing clarity or warmth." },
+	},
+	{
+		id: "design-mohalla", title: "Design Mohalla", categories: ["web"], image: "/img/portfolioinner.png", year: "2024",
+		inner: { subtitle: "A creative website with more room for ideas to speak.", overview: "Design Mohalla needed a distinctive website that could show its point of view while making its work easy to explore.", challenge: "Balance expressive creative direction with a portfolio experience that remains simple to navigate.", approach: "We gave the work the spotlight and used rhythm, spacing and hierarchy to keep the story moving.", direction: "Independent creative voice", system: "Portfolio-led website", nextChapter: "More work, more room", note: "A portfolio-led website gives Design Mohalla more room to express ideas while keeping exploration effortless." },
+	},
+	{
+		id: "afro", title: "Afro", categories: ["digital", "branding", "web"], image: "/uploads/work/work/projects/0/image.png", year: "2024",
+		inner: { subtitle: "A bold hospitality world built for appetite and memory.", overview: "Afro needed a recognisable brand and digital experience that could bring its food, culture and atmosphere together.", challenge: "Create a distinctive hospitality presence that feels energetic, warm and easy to engage with.", approach: "We connected identity, storytelling and web touchpoints into one expressive experience.", direction: "Culture-forward hospitality", system: "Bold dining experience", nextChapter: "A bigger table", note: "A culture-forward identity brings Afro's food, atmosphere and digital touchpoints into one memorable experience." },
+	},
+	{
+		id: "vr5", title: "VR5", categories: ["web"], image: "/img/neulearn.png", year: "2023",
+		inner: { subtitle: "A sharper digital front door for a modern business.", overview: "VR5 needed a focused website that could introduce its capabilities quickly and create confidence in the next conversation.", challenge: "Make a compact business story feel credible, useful and easy to act on.", approach: "We focused the experience around clear positioning, proof and a simple enquiry path.", direction: "Modern business presence", system: "Focused conversion site", nextChapter: "Ready for the next brief", note: "A focused conversion site helps VR5 move visitors from quick understanding to a confident enquiry." },
+	},
+	{
+		id: "havoc-job-consultants", title: "Havoc Job Consultants Private Limited", categories: ["web"], image: "/img/blog.png", year: "2024",
+		inner: { subtitle: "Making recruitment expertise easier to discover and trust.", overview: "Havoc needed a professional website that could explain its recruitment value and help the right candidates and companies take action.", challenge: "Serve two audiences with different needs while keeping the brand focused and credible.", approach: "We shaped clear paths for candidates and employers, supported by a more confident business story.", direction: "People-first recruitment", system: "Two-audience website", nextChapter: "Better connections ahead", note: "Clear candidate and employer journeys help Havoc turn recruitment expertise into better connections." },
+	},
+	{
+		id: "puru-patel", title: "Puru Patel", categories: ["web"], image: "/img/about.webp", year: "2023",
+		inner: { subtitle: "A personal website built around credibility and character.", overview: "Puru Patel needed a clear personal web presence that could bring experience, work and perspective into one memorable story.", challenge: "Make a personal profile feel distinctive without making the experience harder to scan.", approach: "We balanced personality with structure so visitors can quickly understand the person and the work.", direction: "Personal brand clarity", system: "Profile-led website", nextChapter: "A stronger personal platform", note: "A structured personal platform lets Puru Patel's experience and point of view lead the conversation." },
+	},
+	{
+		id: "s2it", title: "S2IT", categories: ["web"], image: "/img/blog-middle.png", year: "2024",
+		inner: { subtitle: "A clearer digital story for an IT partner.", overview: "S2IT needed a website that could present its technical capabilities in a way that feels accessible to decision-makers.", challenge: "Turn a wide technology offering into a focused story with clear reasons to start a conversation.", approach: "We organised the content around capabilities, outcomes and a more direct path to contact.", direction: "Technology with clarity", system: "Capability-led website", nextChapter: "Built for better conversations", note: "A capability-led structure helps S2IT explain technical value in a way decision-makers can use." },
+	},
+	{
+		id: "renukrish", title: "Renukrish Cafe & Kitchen", categories: ["digital"], image: "/img/blog-middle-oat.png", year: "2023",
+		inner: { subtitle: "Keeping a cafe brand active, local and easy to choose.", overview: "Renukrish Cafe & Kitchen needed digital communication that could turn everyday attention into visits, cravings and repeat discovery.", challenge: "Keep the brand fresh and visible while making food, atmosphere and updates feel immediate.", approach: "We built a content direction around moments, menus and the reasons people come back.", direction: "Everyday food energy", system: "Local content rhythm", nextChapter: "More reasons to visit", note: "A local content rhythm keeps Renukrish visible, current and easy to choose for its community." },
+	},
+	{
+		id: "veer-prabhu", title: "Veer Prabhu Developers", categories: ["digital"], image: "/img/veer.png", year: "2024",
+		inner: { subtitle: "Bringing a developer's promise closer to its audience.", overview: "Veer Prabhu Developers needed a digital presence that could make its projects, trust and long-term vision easier to discover.", challenge: "Communicate real-estate value in a way that feels aspirational, credible and grounded.", approach: "We connected project storytelling with useful information and clear next steps for interested buyers.", direction: "Trust-led real estate", system: "Project discovery journey", nextChapter: "Building stronger interest", note: "Project-led storytelling helps Veer Prabhu Developers build interest with more trust and clarity." },
+	},
+	{
+		id: "sunbeachwear", title: "SunBeachWear", categories: ["web"], image: "/img/nextproject.jpg", year: "2024",
+		inner: { subtitle: "A brighter online shop for a beach-first fashion brand.", overview: "SunBeachWear needed a web experience that could make the collection feel desirable while keeping shopping simple and confident.", challenge: "Create a visual fashion journey that still makes product discovery and purchase decisions easy.", approach: "We paired editorial energy with a clean product path so the collection stays the focus.", direction: "Sun-led fashion story", system: "Product-first storefront", nextChapter: "More ways to wear it", note: "A product-first storefront keeps SunBeachWear's collection desirable, discoverable and easy to shop." },
+	},
+];

@@ -1,11 +1,30 @@
 ---
-const workSamples = {
-	mainLarge: "/img/nymora-bag-main.webp",
-	topRight: "/img/nymora-shades.webp",
-	midRight: "/img/nymora-brand-book.webp",
-	bottomLeft: "/img/nymora-salon.webp",
-	bottomRight: "/img/nymora-products.webp",
+interface WorkProject {
+	image?: string;
+	title?: string;
+}
+
+interface WorkSection {
+	projects?: WorkProject[];
+}
+
+interface Props {
+	work?: WorkSection;
+}
+
+const { work } = Astro.props as Props;
+const fallbackProject: WorkProject = {
+	image: "/img/project.png",
+	title: "Selected work",
 };
+const projectAt = (index: number) => work?.projects?.[index] ?? work?.projects?.[0] ?? fallbackProject;
+const workSamples = [0, 1, 2, 3, 4].map((index) => {
+	const project = projectAt(index);
+	return {
+		src: project.image ?? fallbackProject.image,
+		alt: project.title ?? fallbackProject.title,
+	};
+});
 ---
 
 <section class="w-full py-14 md:py-20 lg:py-24">
@@ -24,8 +43,8 @@ const workSamples = {
 				<!-- Left big image -->
 				<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 					<img
-						src={workSamples.mainLarge}
-						alt="Nymora shopping bags"
+						src={workSamples[0].src}
+						alt={workSamples[0].alt}
 						class="h-[350px] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:h-[470px] xl:h-[560px]"
 					/>
 				</div>
@@ -34,16 +53,16 @@ const workSamples = {
 				<div class="grid grid-rows-2 gap-[4px] lg:gap-[5px]">
 					<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 						<img
-							src={workSamples.topRight}
-							alt="Nymora color palette samples"
+							src={workSamples[1].src}
+							alt={workSamples[1].alt}
 							class="h-[173px] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:h-[232px] xl:h-[277px]"
 						/>
 					</div>
 
 					<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 						<img
-							src={workSamples.midRight}
-							alt="Nymora brand book"
+							src={workSamples[2].src}
+							alt={workSamples[2].alt}
 							class="h-[173px] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:h-[232px] xl:h-[277px]"
 						/>
 					</div>
@@ -54,16 +73,16 @@ const workSamples = {
 			<div class="mt-[4px] grid grid-cols-[1.18fr_0.94fr] gap-[4px] lg:mt-[5px] lg:gap-[5px]">
 				<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 					<img
-						src={workSamples.bottomLeft}
-						alt="Nymora salon interior"
+							src={workSamples[3].src}
+							alt={workSamples[3].alt}
 						class="h-[170px] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:h-[210px] xl:h-[240px]"
 					/>
 				</div>
 
 				<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 					<img
-						src={workSamples.bottomRight}
-						alt="Nymora beauty products"
+							src={workSamples[4].src}
+							alt={workSamples[4].alt}
 						class="h-[170px] w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:h-[210px] xl:h-[240px]"
 					/>
 				</div>
@@ -74,40 +93,40 @@ const workSamples = {
 		<div class="grid grid-cols-1 gap-3 md:hidden">
 			<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 				<img
-					src={workSamples.mainLarge}
-					alt="Nymora shopping bags"
+					src={workSamples[0].src}
+					alt={workSamples[0].alt}
 					class="h-[300px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
 				/>
 			</div>
 
 			<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 				<img
-					src={workSamples.topRight}
-					alt="Nymora color palette samples"
+					src={workSamples[1].src}
+					alt={workSamples[1].alt}
 					class="h-[220px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
 				/>
 			</div>
 
 			<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 				<img
-					src={workSamples.midRight}
-					alt="Nymora brand book"
+					src={workSamples[2].src}
+					alt={workSamples[2].alt}
 					class="h-[220px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
 				/>
 			</div>
 
 			<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 				<img
-					src={workSamples.bottomLeft}
-					alt="Nymora salon interior"
+					src={workSamples[3].src}
+					alt={workSamples[3].alt}
 					class="h-[220px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
 				/>
 			</div>
 
 			<div class="group overflow-hidden rounded-[4px] bg-[#ece9e4]">
 				<img
-					src={workSamples.bottomRight}
-					alt="Nymora beauty products"
+					src={workSamples[4].src}
+					alt={workSamples[4].alt}
 					class="h-[220px] w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.03]"
 				/>
 			</div>

@@ -22,11 +22,9 @@ navbar:
     - title: Services
       href: /brand-strategy
     - title: Work
-      href: /portfolio
+      href: /work
     - title: Insights
       href: /blog
-    - title: Work-Inner
-      href: /portfolio-inner
     - title: Partner
       href: partner
   buttonText: Get in Touch
@@ -171,6 +169,7 @@ services:
       buttonLink: /photography-production
       buttonIcon: mdi:arrow-top-right
 work:
+  buttonLink: /work
   title: A look at the ideas, stories and experiences we’ve brought to life.
   buttonText: See What We’ve Done
   buttonIcon: mdi:arrow-right
@@ -356,7 +355,7 @@ footer:
     - title: About
       href: /about
     - title: Work
-      href: /portfolio
+      href: /work
     - title: Blog
       href: /blog
     - title: Contact

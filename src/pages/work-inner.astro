@@ -1,0 +1,12 @@
+---
+import { createReader } from "@keystatic/core/reader";
+import config from "../../keystatic.config";
+import WorkDetailPage from "../components/portfolio/WorkDetailPage.astro";
+import { portfolioProjects } from "../data/portfolio";
+
+const reader = createReader(process.cwd(), config);
+const site = await reader.singletons.site.read();
+const project = portfolioProjects.find((item) => item.id === "nymora") ?? portfolioProjects[0];
+---
+
+<WorkDetailPage project={project} site={site} />
