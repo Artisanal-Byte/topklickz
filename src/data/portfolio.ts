@@ -88,7 +88,7 @@ export interface PortfolioInnerContent {
 
 export const portfolioProjects: PortfolioProject[] = [
 	{
-		id: "easypharmacy", client: "EasyPharmacy UK", title: "EasyPharmacy UK", categories: ["digital", "web"], image: "/img/project.png", year: "2024",
+		id: "easypharmacy", client: "EasyPharmacy UK", title: "EasyPharmacy UK", categories: ["digital", "web"], image: "", year: "2024",
 		inner: {
 			subtitle: "From everyday prescriptions to specialised healthcare services, EasyPharmacy has plenty to offer. The challenge was making all of it easier to find online. We gave the website a rethink, made the experience easier to navigate, worked on its SEO foundation, and brought its social presence into the picture for a more connected digital experience.",
 			client: "EasyPharmacy UK",
@@ -99,12 +99,12 @@ export const portfolioProjects: PortfolioProject[] = [
 			overviewTitle: "A lot to offer, now easier to explore",
 			tags: ["WordPress", "UI/UX", "SEO", "Website Development", "Social Media Management"],
 			showcase: [
-				{ image: "/img/project.png", label: "Website homepage", alt: "EasyPharmacy website homepage" },
-				{ image: "/img/service.png", label: "Service pages", alt: "EasyPharmacy service page" },
-				{ image: "/img/portfolioinner.png", label: "Desktop website views", alt: "EasyPharmacy desktop website view" },
-				{ image: "/img/neulearn.png", label: "Mobile responsive screens", alt: "EasyPharmacy mobile responsive screen" },
-				{ image: "/img/email.png", label: "Navigation and UI details", alt: "EasyPharmacy navigation detail" },
-				{ image: "/img/blog-middle.png", label: "Social media creatives", alt: "EasyPharmacy social media creative" },
+				{ image: "", label: "Website homepage", alt: "" },
+				{ image: "", label: "Service pages", alt: "" },
+				{ image: "", label: "Desktop website views", alt: "" },
+				{ image: "", label: "Mobile responsive screens", alt: "" },
+				{ image: "", label: "Navigation and UI details", alt: "" },
+				{ image: "", label: "Social media creatives", alt: "" },
 			],
 			finalWork: ["Full website visuals", "Key page layouts", "Responsive mobile designs", "Service information screens", "Social media grid and creatives"],
 			overview: "EasyPharmacy offers a range of healthcare services, but its website needed a clearer way to bring them all together. We worked on organising the information, simplifying the browsing experience, and building a stronger foundation for search visibility. Social media was part of the bigger picture too, giving the pharmacy another way to stay active and connected online.",

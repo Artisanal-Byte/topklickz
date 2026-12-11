@@ -1,6 +1,12 @@
 ---
 import { portfolioCategoryLabels as categoryLabels, portfolioProjects as projects } from "../../data/portfolio";
 
+interface Props {
+	showImages?: boolean;
+}
+
+const { showImages = true } = Astro.props as Props;
+
 const sections = [
 	{
 		id: "all",
@@ -237,8 +243,8 @@ const uniqueProjectIds = projects.map((project) => project.id);
 												"
 											>
 												<img
-													src={project.image}
-													alt={`${project.title} project`}
+														src={showImages ? project.image : ""}
+														alt={showImages ? `${project.title} project` : ""}
 													class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
 													loading="lazy"
 												/>
