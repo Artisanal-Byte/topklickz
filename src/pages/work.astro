@@ -15,7 +15,7 @@ const site = await reader.singletons.site.read();
 <Layout title="Work | TOPKLICKZ" description="Selected work by TOPKLICKZ across brand, digital and web experiences.">
 	<Header navbar={site?.navbar} />
 	<PortfolioHero projectName="Selected work" projectCount={23} image="" />
-	<ProjectsSection showImages={false} />
+	<ProjectsSection showImages={false} showCategorySections={false} />
 	<Cta cta={site?.cta} />
 	<Footer footer={site?.footer} />
 </Layout>

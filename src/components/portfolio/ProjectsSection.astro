@@ -3,33 +3,38 @@ import { portfolioCategoryLabels as categoryLabels, portfolioProjects as project
 
 interface Props {
 	showImages?: boolean;
+	showCategorySections?: boolean;
 }
 
-const { showImages = true } = Astro.props as Props;
+const { showImages = true, showCategorySections = true } = Astro.props as Props;
 const linkedProjectIds = new Set(["easypharmacy", "mahaarajaa", "puru-patel", "afro", "sai-finance", "neujin", "ecogreenz", "sawaca", "globofarm", "ipa", "sattvapediatric"]);
 
-const sections = [
-	{
-		id: "all",
-		title: "All Projects",
-		filter: "all",
-		projects,
-	},
-	...Object.entries(categoryLabels).map(([filter, title]) => ({
-		id: filter,
-		title,
-		filter,
-		projects: projects.filter((project) => project.categories.includes(filter)),
-	})),
-];
+const allSection = {
+	id: "all",
+	title: "All Projects",
+	filter: "all",
+	projects,
+};
 
-const filters = [
+const sections = showCategorySections
+	? [
+			allSection,
+			...Object.entries(categoryLabels).map(([filter, title]) => ({
+				id: filter,
+				title,
+				filter,
+				projects: projects.filter((project) => project.categories.includes(filter)),
+			})),
+		]
+	: [allSection];
+
+const filters = showCategorySections ? [
 	{
 		label: "All",
 		value: "all",
 	},
 	...Object.entries(categoryLabels).map(([value, label]) => ({ label, value })),
-];
+] : [{ label: "All", value: "all" }];
 
 const uniqueProjectIds = projects.map((project) => project.id);
 ---
