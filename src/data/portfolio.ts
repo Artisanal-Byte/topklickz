@@ -74,11 +74,13 @@ export interface PortfolioInnerContent {
 	contextTitle?: string;
 	contextDescription?: string;
 	overviewTitle?: string;
+	overviewParagraphs?: string[];
 	tags?: string[];
 	showcase?: PortfolioShowcaseItem[];
 	showcaseNote?: string;
 	finalWork?: string[];
 	deliverables?: PortfolioDeliverable[];
+	deliverablesTitle?: string;
 	overview: string;
 	challenge: string;
 	approach: string;
@@ -88,6 +90,7 @@ export interface PortfolioInnerContent {
 	nextChapter: string;
 	note: string;
 	results?: PortfolioResult[];
+	resultsTitle?: string;
 	testimonial?: PortfolioTestimonial;
 	nextProject?: PortfolioNextProject;
 	cta?: PortfolioCta;
@@ -245,7 +248,51 @@ export const portfolioProjects: PortfolioProject[] = [
 	},
 	{
 		id: "puru-patel", title: "Puru Patel", categories: ["web"], image: "/img/about.webp", year: "2023",
-		inner: { subtitle: "A personal website built around credibility and character.", overview: "Puru Patel needed a clear personal web presence that could bring experience, work and perspective into one memorable story.", challenge: "Make a personal profile feel distinctive without making the experience harder to scan.", approach: "We balanced personality with structure so visitors can quickly understand the person and the work.", direction: "Personal brand clarity", system: "Profile-led website", nextChapter: "A stronger personal platform", note: "A structured personal platform lets Puru Patel's experience and point of view lead the conversation." },
+		inner: {
+			subtitle: "Ranked No. 3 among India's professional pickleball players, Puru Patel is making some serious moves on the court. We wanted his online presence to match that energy. So, we built a personal website that brings his game, achievements and journey together, giving people a closer look at the player behind the paddle.",
+			client: "Puru Patel (Purvansh Patel)",
+			industry: "Sports · Pickleball",
+			services: ["Website Design", "UI/UX", "WordPress Development"],
+			contextTitle: "BIG GAME ENERGY. ONE PERSONAL DIGITAL SPACE.",
+			contextDescription: "There's more to an athlete than what you see on the court. The hard work, the wins and the journey all deserve their moment. We created a digital space that puts Puru's story in the spotlight and gives his growing career a place to call its own.",
+			overviewTitle: "NOT JUST A PROFILE. IT'S HIS GAME, HIS STORY.",
+			overviewParagraphs: [
+				"Puru needed more than a basic player introduction. He needed a website that felt personal, showed off his achievements and captured his journey in pickleball.",
+				"We started by exploring the sport and building a visual direction around its energy. Once the designs were finalised and Puru's profile, achievements and other details came in, we brought everything together to create a website that felt truly his.",
+			],
+			tags: ["Custom UI/UX", "Website Design", "WordPress", "Personal Branding"],
+			showcase: [],
+			showcaseNote: "Visual-led section",
+			overview: "Puru needed more than a basic player introduction. He needed a website that felt personal, showed off his achievements and captured his journey in pickleball.",
+			challenge: "We had the sport, but not the full player story yet. Puru's profile and achievements were still to come, so we couldn't start with a typical player website. The design needed to capture pickleball's energy first, while leaving room for his personal identity to take shape later.",
+			approach: "We flipped the process a little. Instead of waiting for every detail, we started with the sport itself and created the initial design direction around its movement and competitive spirit. Once the designs were locked and Puru's information came in, we brought his story into the mix and continued with the website development.",
+			process: [
+				{ number: "01", title: "GET INTO THE GAME", description: "We explored pickleball, its pace and competitive energy to find a visual direction that felt right for the sport." },
+				{ number: "02", title: "FIND THE RIGHT VIBE", description: "Before getting Puru's complete details, we started shaping the UI/UX around the movement and personality of pickleball." },
+				{ number: "03", title: "MAKE IT PERSONAL", description: "Once the designs were finalised and all the player details arrived, we brought his profile, achievements and journey into the experience." },
+				{ number: "04", title: "MAKE IT LIVE", description: "We developed the final design on WordPress, building a responsive website that's ready for his next win, milestone and everything coming up." },
+			],
+			deliverablesTitle: "07 — WHAT WE BUILT",
+			deliverables: [
+				{ title: "HIS OWN SPACE ON THE WEB", description: "A dedicated website bringing Puru's profile, achievements and career journey together." },
+				{ title: "PICKLEBALL-INSPIRED DESIGN", description: "A visual language that takes cues from the sport's movement, pace and competitive energy." },
+				{ title: "THE PLAYER BEHIND THE GAME", description: "A personal space to explore his story, milestones and achievements." },
+				{ title: "READY FOR THE NEXT WIN", description: "A flexible WordPress website that can grow with new tournaments, achievements and career updates." },
+			],
+			direction: "",
+			system: "",
+			nextChapter: "",
+			note: "",
+			resultsTitle: "BUILT TO KEEP UP WITH THE GAME",
+			results: [
+				{ value: "98%", title: "WEBSITE HEALTH SCORE", description: "" },
+				{ value: "100%", title: "RESPONSIVE DESIGN", description: "" },
+				{ value: "< 1 SEC", title: "WEBSITE LOAD TIME", description: "" },
+			],
+			testimonial: { status: "Client feedback to be added." },
+			nextProject: { title: "From One Athlete's Journey to a National Sporting Community.", description: "Individual talent and collective passion both deserve a platform. Explore how we supported the Indian Pickleball Association through creative campaigns, social media and World Cup-focused communication.", buttonText: "EXPLORE PROJECT", link: "/work/ipa" },
+			cta: { title: "YOUR GAME. YOUR STORY. YOUR OWN SPOTLIGHT.", description: "You've put in the work. You've got the wins, the milestones and a journey worth sharing. Now it's time to give it a digital space that does it justice. Whether you're an athlete, creator or someone building their own name, let's get your story out there.", button: { text: "BUILD YOUR PLAYER WEBSITE", link: "/contact", icon: "mdi:arrow-top-right" } },
+		},
 	},
 	{
 		id: "s2it", title: "S2IT", categories: ["web"], image: "/img/blog-middle.png", year: "2024",
