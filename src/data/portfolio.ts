@@ -24,6 +24,11 @@ export interface PortfolioShowcaseItem {
 	alt?: string;
 }
 
+export interface PortfolioDeliverable {
+	title: string;
+	description: string;
+}
+
 export interface PortfolioProcessItem {
 	number: string;
 	title: string;
@@ -71,7 +76,9 @@ export interface PortfolioInnerContent {
 	overviewTitle?: string;
 	tags?: string[];
 	showcase?: PortfolioShowcaseItem[];
+	showcaseNote?: string;
 	finalWork?: string[];
+	deliverables?: PortfolioDeliverable[];
 	overview: string;
 	challenge: string;
 	approach: string;
@@ -106,6 +113,7 @@ export const portfolioProjects: PortfolioProject[] = [
 				{ image: "", label: "Navigation and UI details", alt: "" },
 				{ image: "", label: "Social media creatives", alt: "" },
 			],
+			showcaseNote: "Visual-led section showcasing the finished work.",
 			finalWork: ["Full website visuals", "Key page layouts", "Responsive mobile designs", "Service information screens", "Social media grid and creatives"],
 			overview: "EasyPharmacy offers a range of healthcare services, but its website needed a clearer way to bring them all together. We worked on organising the information, simplifying the browsing experience, and building a stronger foundation for search visibility. Social media was part of the bigger picture too, giving the pharmacy another way to stay active and connected online.",
 			challenge: "The website lacked a clear structure, navigation needed improvement, and its SEO foundation wasn't doing enough to support discoverability. With a range of healthcare services to communicate, visitors needed a simpler way to find the right information.",
@@ -152,7 +160,44 @@ export const portfolioProjects: PortfolioProject[] = [
 	},
 	{
 		id: "mahaarajaa", title: "MahaaRajaa", categories: ["digital", "web"], image: "/img/mh.png", year: "2024",
-		inner: { subtitle: "Creating a richer digital home for a lifestyle brand.", overview: "MahaaRajaa needed a web experience that could hold its distinctive world together and make the brand feel memorable from the first scroll.", challenge: "Bring a premium lifestyle proposition to life without sacrificing speed, clarity or ease of use.", approach: "We created a more expressive digital rhythm around products, story and discovery.", direction: "Lifestyle-led storytelling", system: "Editorial shopping journey", nextChapter: "More room to explore", note: "An editorial shopping journey gives MahaaRajaa more space to connect product, story and discovery." },
+		inner: {
+			subtitle: "Good products deserve a storefront that does them justice. MahaaRajaa brings premium dry fruits and organic seeds to customers online, and we helped make that experience feel just as considered as the products themselves. From building its Shopify store to managing social media, influencer collaborations, LinkedIn, and Meta Ads, we brought the brand's digital touchpoints together to create a stronger online presence.",
+			client: "MahaaRajaa",
+			industry: "Premium Dry Fruits & Organic Seeds",
+			services: ["E-Commerce", "UI/UX", "Shopify Development", "Social Media", "Influencer Marketing", "Meta Ads", "LinkedIn"],
+			contextTitle: "Good taste deserves a good first impression.",
+			contextDescription: "From the product itself to the way it shows up online, every detail plays a part. We brought a premium look to the storefront and built a shopping experience that makes exploring, choosing, and buying feel easy.",
+			overviewTitle: "A premium product, with a digital presence to match",
+			tags: ["Shopify", "UI/UX", "E-Commerce", "Influencer Marketing", "Meta Ads", "Social Media", "LinkedIn"],
+			showcase: [],
+			overview: "MahaaRajaa wanted to carve out its space in a crowded dry fruits and healthy food market without getting lost in the usual look and feel. We built a Shopify storefront around premium product presentation and a smooth shopping journey, then took the brand beyond the store through social media, LinkedIn, influencer collaborations, and Meta Ads.",
+			challenge: "Dry fruits and healthy food products have plenty of competition. MahaaRajaa needed a premium feel that didn't get lost among similar products, along with an online store that made shopping simple and a digital presence that reached people beyond its website.",
+			approach: "We gave the Shopify storefront a clean, premium visual direction and made product discovery and purchasing easier through organised collections, product details, and a streamlined shopping flow. Beyond the store, we connected social content, LinkedIn, influencer marketing, and Meta Ads to create more consistent brand visibility across digital channels.",
+			process: [
+				{ number: "01", title: "GET TO KNOW THE BRAND", description: "We got into MahaaRajaa's products, audience, and premium positioning to understand what the brand needed to communicate and what its online store should feel like." },
+				{ number: "02", title: "SHAPE THE SHOPPING EXPERIENCE", description: "We planned the storefront, product collections, page layouts, and customer journey to make browsing and buying feel straightforward." },
+				{ number: "03", title: "BUILD THE STORE", description: "We designed and developed the Shopify experience, bringing product presentation, responsive layouts, and checkout functionality together." },
+				{ number: "04", title: "TAKE IT BEYOND THE STORE", description: "We worked across social media, LinkedIn, influencer collaborations, and Meta Ads to give MahaaRajaa more ways to reach potential customers and build awareness." },
+			],
+			deliverables: [
+				{ title: "A STORE THAT LOOKS THE PART", description: "A custom Shopify storefront built around premium product presentation and a smoother shopping experience." },
+				{ title: "SHOPPING, WITHOUT THE EXTRA STEPS", description: "Organised collections, clear product pages, cart functionality, and payment gateway integration to make buying easy." },
+				{ title: "A BRAND THAT SHOWS UP", description: "Social media and LinkedIn communication to keep MahaaRajaa active across digital platforms." },
+				{ title: "CREATORS IN THE MIX", description: "Influencer collaborations and Meta Ads to introduce the products to relevant audiences and bring more attention to the brand." },
+			],
+			direction: "",
+			system: "",
+			nextChapter: "",
+			note: "",
+			results: [
+				{ value: "294.6K", title: "INSTAGRAM VIEWS (30 Days)", description: "" },
+				{ value: "4.74 LAKH", title: "META ADS IMPRESSIONS (30 Days)", description: "" },
+				{ value: "3,299", title: "META ADS PROFILE VISITS (30 Days)", description: "" },
+			],
+			testimonial: { status: "To be added when genuine client feedback is available." },
+			nextProject: { title: "Good Products Deserve a Better Digital Storefront.", description: "From premium dry fruits to sustainable everyday products, explore another eCommerce experience where thoughtful design, product discovery and digital visibility come together.", buttonText: "EXPLORE PROJECT", link: "/work/ecogreenz" },
+			cta: { title: "READY TO TAKE YOUR BRAND BEYOND THE PRODUCT?", description: "From a premium storefront to a stronger digital presence, every touchpoint is an opportunity to make your brand stand out. Let's create an eCommerce experience that makes people want to explore, shop and come back.", button: { text: "BUILD YOUR ONLINE STORE", link: "/contact", icon: "mdi:arrow-top-right" } },
+		},
 	},
 	{
 		id: "globofarm", title: "Globofarm", categories: ["digital", "web"], image: "/img/gf.png", year: "2023",

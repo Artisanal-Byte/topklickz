@@ -6,6 +6,7 @@ interface Props {
 }
 
 const { showImages = true } = Astro.props as Props;
+const linkedProjectIds = new Set(["easypharmacy", "mahaarajaa"]);
 
 const sections = [
 	{
@@ -230,7 +231,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 										>
 							<!-- IMAGE -->
 
-							{project.id === "easypharmacy" ? <a
+							{linkedProjectIds.has(project.id) ? <a
 								href={project.link ?? `/work/${project.id}`}
 												class="
 													relative
@@ -282,7 +283,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 													gap-4
 												"
 											>
-								{project.id === "easypharmacy" ? <a
+								{linkedProjectIds.has(project.id) ? <a
 											href={project.link ?? `/work/${project.id}`}
 													class="
 														font-clash
