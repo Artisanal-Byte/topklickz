@@ -49,10 +49,12 @@ const pageCta = content?.cta ?? site?.cta;
 				class="absolute inset-0 z-10 overflow-y-auto bg-white will-change-[transform,opacity]"
 			>
 				<PortfolioInnerHero
-					category={categoryNames.join(" / ")}
+					category={content?.categoryLabel ?? categoryNames.join(" / ")}
 					client={content?.client ?? project.client ?? project.title}
 					industry={projectIndustry}
 					services={projectServices}
+					platform={content?.platform}
+					campaignHighlight={content?.campaignHighlight}
 					year={project.year ?? "2024"}
 					title={project.title}
 					subtitle={content?.subtitle ?? `${categoryNames.join(" and ")} project by TOPKLICKZ`}

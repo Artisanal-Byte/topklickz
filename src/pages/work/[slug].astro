@@ -5,10 +5,13 @@ import WorkDetailPage from "../../components/portfolio/WorkDetailPage.astro";
 import { portfolioProjects, type PortfolioProject } from "../../data/portfolio";
 
 export function getStaticPaths() {
-	return portfolioProjects.map((project) => ({
-		params: { slug: project.id },
-		props: { project },
-	}));
+	return portfolioProjects.flatMap((project) => {
+		const slugs = project.id === "afro" ? ["afro-house", "afro"] : [project.id];
+		return slugs.map((slug) => ({
+			params: { slug },
+			props: { project },
+		}));
+	});
 }
 
 const { project } = Astro.props as { project: PortfolioProject };
