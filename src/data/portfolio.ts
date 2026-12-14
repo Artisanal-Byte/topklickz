@@ -100,6 +100,7 @@ export interface PortfolioInnerContent {
 	note: string;
 	results?: PortfolioResult[];
 	resultsTitle?: string;
+	resultsNote?: string;
 	testimonial?: PortfolioTestimonial;
 	nextProject?: PortfolioNextProject;
 	cta?: PortfolioCta;
@@ -1091,8 +1092,57 @@ export const portfolioProjects: PortfolioProject[] = [
 		},
 	},
 	{
-		id: "renukrish", title: "Renukrish Cafe & Kitchen", categories: ["digital"], image: "/img/blog-middle-oat.png", year: "2023",
-		inner: { subtitle: "Keeping a cafe brand active, local and easy to choose.", overview: "Renukrish Cafe & Kitchen needed digital communication that could turn everyday attention into visits, cravings and repeat discovery.", challenge: "Keep the brand fresh and visible while making food, atmosphere and updates feel immediate.", approach: "We built a content direction around moments, menus and the reasons people come back.", direction: "Everyday food energy", system: "Local content rhythm", nextChapter: "More reasons to visit", note: "A local content rhythm keeps Renukrish visible, current and easy to choose for its community." },
+		id: "renukrish", client: "Renukrish Cafe & Kitchen", title: "Renukrish Cafe & Kitchen", categories: ["digital"], image: "/img/blog-middle-oat.png", year: "2023", link: "/work/renukrish",
+		inner: {
+			subtitle: "Our work with Renukrish started with building a stronger social media presence and getting more people interested in what the café had to offer. We handled social media content, professional shoots, influencer marketing and Meta Ads, including festive promotions like the Ganpati campaign.",
+			client: "Renukrish Cafe & Kitchen",
+			categoryLabel: "SOCIAL MEDIA MANAGEMENT / PHOTOGRAPHY & VIDEOGRAPHY / META ADS / CAMPAIGN STRATEGY / CONTENT CREATION",
+			industry: "Food & Beverage · South Indian Café",
+			services: ["Social Media Management", "Photography & Videography", "Meta Ads", "Influencer Marketing", "Campaign Strategy", "Content Creation"],
+			platform: ["Instagram", "Meta Ads"],
+			contextTitle: "Good food deserves to get people talking",
+			contextDescription: "From breakfast favourites to a proper evening outing, Renukrish Cafe & Kitchen had more to offer than just its menu. The idea was to bring its South Indian food, café atmosphere and everyday moments closer to the local audience. We worked on building that connection through social media, food shoots, influencer collaborations and targeted campaigns. And when the café decided to open its doors for evenings, we helped introduce that new experience with a campaign of its own.",
+			overviewTitle: "From breakfast dates to evening plans",
+			overviewParagraphs: [
+				"Our work with Renukrish started with building a stronger social media presence and getting more people interested in what the café had to offer.",
+				"We handled social media content, professional shoots, influencer marketing and Meta Ads, including festive promotions like the Ganpati campaign.",
+				"A month into the journey, Renukrish introduced evening dining alongside its existing breakfast and lunch service. We created a dedicated campaign called Evening at Renukrish to introduce the new timings and give people another reason to visit.",
+				"The campaign received a strong response, helping bring fresh customers through the doors.",
+			],
+			tags: ["Social Media Management", "Food Photography", "Videography", "Meta Ads", "Influencer Marketing", "Campaign Strategy"],
+			showcase: [],
+			showcaseNote: "Food Photography · Café Ambience · South Indian Dishes · Social Media Creatives · Ganpati Campaign · Evening at Renukrish Campaign · Influencer Collaborations · Reels & Video Content",
+			overview: "The campaign received a strong response, helping bring fresh customers through the doors.",
+			challenge: "Renukrish initially operated around breakfast and lunch, and needed to build stronger visibility among local food lovers. The next opportunity came when the café decided to introduce evening dining.\n\nThe challenge was to make people aware of this new offering, create interest beyond the existing customer base and give them a reason to visit during the evening.",
+			approach: "We built a consistent social media presence through food-focused content, professional photography and videos. Festive promotions like the Ganpati campaign helped create timely engagement, while influencer marketing and Meta Ads supported local discovery.\n\nFor the evening launch, we created Evening at Renukrish, a dedicated campaign designed to introduce the new experience and bring more people into the café.",
+			process: [
+				{ number: "01", title: "GET A TASTE OF THE BRAND", description: "Understood the café's food, audience, atmosphere and what made the experience worth sharing." },
+				{ number: "02", title: "CREATE THE CONTENT", description: "Planned social media creatives, food shoots and videos to bring the menu and café experience to life." },
+				{ number: "03", title: "GET PEOPLE TALKING", description: "Used influencer collaborations and Meta Ads to introduce the café to more local audiences." },
+				{ number: "04", title: "MAKE EVENINGS HAPPEN", description: "Built and promoted the Evening at Renukrish campaign when the café expanded its service hours." },
+			],
+			deliverablesTitle: "07 — WHAT WE BROUGHT TO THE TABLE",
+			deliverables: [
+				{ title: "FOOD THAT LOOKS AS GOOD AS IT TASTES", description: "Planned and conducted professional shoots to showcase the café's dishes, atmosphere and overall dining experience." },
+				{ title: "SOCIAL MEDIA WITH A LOCAL FLAVOUR", description: "Managed social media content and creatives to keep Renukrish visible and connected with its audience." },
+				{ title: "CAMPAIGNS FOR EVERY OCCASION", description: "Created promotional campaigns, including Ganpati creatives, to bring seasonal moments into the café's communication." },
+				{ title: "EVENINGS HAVE ENTERED THE CHAT", description: "Developed the Evening at Renukrish campaign to introduce the café's new evening dining experience and attract visitors beyond breakfast and lunch hours." },
+				{ title: "WORD OF MOUTH, WITH A DIGITAL PUSH", description: "Used influencer marketing and Meta Ads to expand local reach and encourage more people to discover the café." },
+			],
+			direction: "",
+			system: "",
+			nextChapter: "",
+			note: "",
+			results: [
+				{ value: "353K+", title: "INSTAGRAM VIEWS", description: "" },
+				{ value: "258K+", title: "ACCOUNT REACH", description: "" },
+				{ value: "292K+", title: "AD VIEWS", description: "" },
+			],
+			resultsNote: "Organic Instagram performance: June–September 2026. Paid profile visits: July–September 2026.",
+			testimonial: { status: "Add the client's actual testimonial here when available." },
+			nextProject: { title: "Powering Business Ideas with Better Digital Experiences.", description: "From agriculture-focused solutions to renewable energy, discover how we built a custom digital experience for a solar energy brand with a focus on performance and clarity.", buttonText: "EXPLORE PROJECT", link: "/work/helox" },
+			cta: { title: "Turn Local Cravings into Loyal Customers.", description: "Let's turn your food, space and story into a digital experience that gets people talking, builds local interest and brings more customers through the door.", button: { text: "MAKE YOUR CAFE THE TALK OF THE TOWN", link: "/contact", icon: "mdi:arrow-top-right" } },
+		},
 	},
 	{
 		id: "veer-prabhu", title: "Veer Prabhu Developers", categories: ["digital"], image: "/img/veer.png", year: "2024",
