@@ -1,5 +1,8 @@
 ---
-import { portfolioCategoryLabels as categoryLabels, portfolioProjects as projects } from "../../data/portfolio";
+import {
+	portfolioCategoryLabels as categoryLabels,
+	portfolioProjects as projects,
+} from "../../data/portfolio";
 
 interface Props {
 	showImages?: boolean;
@@ -7,7 +10,23 @@ interface Props {
 }
 
 const { showImages = true, showCategorySections = true } = Astro.props as Props;
-const linkedProjectIds = new Set(["easypharmacy", "mahaarajaa", "puru-patel", "afro", "sai-finance", "neujin", "ecogreenz", "sawaca", "globofarm", "ipa", "sattvapediatric", "anand-niketan-bopal", "rajmeen-agrotech", "helox"]);
+const linkedProjectIds = new Set([
+	"easypharmacy",
+	"mahaarajaa",
+	"puru-patel",
+	"afro",
+	"sai-finance",
+	"neujin",
+	"ecogreenz",
+	"sawaca",
+	"globofarm",
+	"ipa",
+	"sattvapediatric",
+	"anand-niketan-bopal",
+	"rajmeen-agrotech",
+	"helox",
+	"sunbeachwear",
+]);
 
 const allSection = {
 	id: "all",
@@ -23,7 +42,9 @@ const sections = showCategorySections
 				id: filter,
 				title,
 				filter,
-				projects: projects.filter((project) => project.categories.includes(filter)),
+				projects: projects.filter((project) =>
+					project.categories.includes(filter),
+				),
 			})),
 		]
 	: [allSection];
@@ -33,7 +54,10 @@ const filters = [
 		label: "All",
 		value: "all",
 	},
-	...Object.entries(categoryLabels).map(([value, label]) => ({ label, value })),
+	...Object.entries(categoryLabels).map(([value, label]) => ({
+		label,
+		value,
+	})),
 ];
 
 const uniqueProjectIds = projects.map((project) => project.id);
@@ -41,80 +65,69 @@ const uniqueProjectIds = projects.map((project) => project.id);
 
 <section
 	id="portfolio-projects"
-	class="
-		w-full
+	class="w-full
 		overflow-hidden
 		bg-white
 		pb-14
-		lg:pb-0
-	"
+		lg:pb-0"
 >
-	<div
-		class="
-			mx-auto max-w-7xl px-4 lg:px-8 lg:pb-20 pb-10 grid
-		"
-	>
+	<div class="mx-auto max-w-7xl px-4 lg:px-8 lg:pb-20 pb-10 grid">
 		<!-- ======================================== -->
 		<!-- FILTER BUTTONS -->
 		<!-- ======================================== -->
 
 		<div
-			class="
-				flex
+			class="flex
 				flex-col
 				gap-5
 				lg:flex-row
 				lg:items-center
-				lg:gap-7
-			"
+				lg:gap-7"
 		>
 			<div
-				class="
-					flex
+				class="flex
 					flex-wrap
 					items-center
 					gap-3
-					lg:gap-7
-				"
+					lg:gap-7"
 			>
-				{
-					filters.map((filter, index) => (
-						<button
-							type="button"
-							data-filter={filter.value}
-							class:list={[
-								"portfolio-filter",
-								"inline-flex",
-								"h-[40px]",
-								"items-center",
-								"justify-center",
-								"rounded-full",
-								"px-6",
-								"font-['Satoshi',sans-serif]",
-								"text-[15px]",
-								"font-medium",
-								"transition-all",
-								"duration-300",
+				{filters.map((filter, index) => (
+					<button
+						type="button"
+						data-filter={filter.value}
+						class:list={[
+							"portfolio-filter",
+							"inline-flex",
+							"h-[40px]",
+							"items-center",
+							"justify-center",
+							"rounded-full",
+							"px-6",
+							"font-['Satoshi',sans-serif]",
+							"text-[15px]",
+							"font-medium",
+							"transition-all",
+							"duration-300",
 
-								index === 0
-									? "active-filter text-white"
-									: "border border-black/[0.14] bg-white text-black hover:border-black/40",
-							]}
-						>
-							{filter.label}
-						</button>
-					))
-				}
+							index === 0
+								? "active-filter text-white"
+								: "border border-black/[0.14] bg-white text-black hover:border-black/40",
+						]}
+					>
+						{filter.label}
+					</button>
+				))}
 			</div>
 
 			<p
-				class="
-					font-['Satoshi',sans-serif]
+				class="font-['Satoshi',sans-serif]
 					text-[14px]
-					text-[#aaa]
-				"
+					text-[#aaa]"
 			>
-				<span id="portfolio-total-count" data-total-count={uniqueProjectIds.length}>
+				<span
+					id="portfolio-total-count"
+					data-total-count={uniqueProjectIds.length}
+				>
 					{uniqueProjectIds.length}
 				</span>
 				projects
@@ -127,97 +140,80 @@ const uniqueProjectIds = projects.map((project) => project.id);
 
 		<div
 			id="portfolio-sections"
-			class="
-				mt-16
-				sm:mt-20
-			"
+			class="mt-16
+				sm:mt-20"
 		>
-			{
-				sections.map((section) => (
-					<section
-						data-project-section
-						data-section-filter={section.filter}
-						class="
-							project-group
+			{sections.map((section) => (
+				<section
+					data-project-section
+					data-section-filter={section.filter}
+					class="project-group
 							mb-20
 							last:mb-0
-							lg:mb-24
-						"
-					>
-						<!-- ================================= -->
-						<!-- SECTION HEADER -->
-						<!-- ================================= -->
+							lg:mb-24"
+				>
+					<!-- ================================= -->
+					<!-- SECTION HEADER -->
+					<!-- ================================= -->
 
-						<div
-							class="
-								flex
+					<div
+						class="flex
 								items-center
 								justify-between
 								gap-6
 								border-b
 								border-black/[0.08]
-								pb-8
-							"
-						>
-							<div
-								class="
-									flex
+								pb-8"
+					>
+						<div
+							class="flex
 									flex-wrap
 									items-end
 									gap-x-4
-									gap-y-2
-								"
-							>
-								<h2
-									data-section-title
-									class="
-										font-['Clash_Display',sans-serif]
+									gap-y-2"
+						>
+							<h2
+								data-section-title
+								class="font-['Clash_Display',sans-serif]
 										text-[32px]
 										font-semibold
 										leading-none
 										tracking-[-0.04em]
 										text-black
 										sm:text-[38px]
-										lg:text-[42px]
-									"
-								>
-									{section.title}
-								</h2>
+										lg:text-[42px]"
+							>
+								{section.title}
+							</h2>
 
-								<p
-									data-section-count
-									class="
-										mb-[3px]
+							<p
+								data-section-count
+								class="mb-[3px]
 										font-['Satoshi',sans-serif]
 										text-[13px]
 										font-normal
 										text-[#aaa]
-										sm:text-[14px]
-									"
-								>
-									{section.projects.length} projects
-								</p>
-							</div>
+										sm:text-[14px]"
+							>
+								{section.projects.length} projects
+							</p>
+						</div>
 
-							<div
-								class="
-									h-[3px]
+						<div
+							class="h-[3px]
 									w-[45px]
 									shrink-0
 									rounded-full
-									bg-[linear-gradient(90deg,#FF9C3C_0%,#F32B59_46%,#7545DF_100%)]
-								"
-							>
-							</div>
-						</div>
+									bg-[linear-gradient(90deg,#FF9C3C_0%,#F32B59_46%,#7545DF_100%)]"
+						></div>
+					</div>
 
-						<!-- ================================= -->
-						<!-- PROJECT GRID -->
-						<!-- ================================= -->
+					<!-- ================================= -->
+					<!-- PROJECT GRID -->
+					<!-- ================================= -->
 
-						<div
-							class="
-								mt-12
+					<div
+						class="mt-12
 								grid
 								grid-cols-1
 								gap-x-8
@@ -225,76 +221,87 @@ const uniqueProjectIds = projects.map((project) => project.id);
 								md:grid-cols-2
 								xl:grid-cols-3
 								xl:gap-x-9
-								xl:gap-y-16
-							"
-						>
-							{
-								section.projects.map((project) => (
-										<article
-											data-project-categories={project.categories.join(" ")}
-											class="
-												group
-												min-w-0
-											"
-										>
-							<!-- IMAGE -->
+								xl:gap-y-16"
+					>
+						{section.projects.map((project) => (
+							<article
+								data-project-categories={project.categories.join(
+									" ",
+								)}
+								class="group
+												min-w-0"
+							>
+								<!-- IMAGE -->
 
-							{linkedProjectIds.has(project.id) ? <a
-								href={project.link ?? `/work/${project.id}`}
-												class="
-													relative
+								{linkedProjectIds.has(project.id) ? (
+									<a
+										href={
+											project.link ??
+											`/work/${project.id}`
+										}
+										class="relative
 													block
 													aspect-[1.34/1]
 													w-full
 													overflow-hidden
 													rounded-[4px]
-													bg-[#f4f4f4]
-												"
-											>
-												<img
-														src={showImages ? project.image : ""}
-														alt={showImages ? `${project.title} project` : ""}
-													class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-													loading="lazy"
-												/>
-												<div
-													class="
-														pointer-events-none
+													bg-[#f4f4f4]"
+									>
+										<img
+											src={
+												showImages ? project.image : ""
+											}
+											alt={
+												showImages
+													? `${project.title} project`
+													: ""
+											}
+											class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+											loading="lazy"
+										/>
+										<div
+											class="pointer-events-none
 														absolute
 														inset-0
 														bg-black/0
 														transition-colors
 														duration-500
-														group-hover:bg-black/[0.04]
-													"
-												>
-												</div>
-							</a> : <div
-								class="relative block aspect-[1.34/1] w-full overflow-hidden rounded-[4px] bg-[#f4f4f4]"
-							>
-								<img
-									src={showImages ? project.image : ""}
-									alt={showImages ? `${project.title} project` : ""}
-									class="h-full w-full object-cover"
-									loading="lazy"
-								/>
-							</div>}
+														group-hover:bg-black/[0.04]"
+										></div>
+									</a>
+								) : (
+									<div class="relative block aspect-[1.34/1] w-full overflow-hidden rounded-[4px] bg-[#f4f4f4]">
+										<img
+											src={
+												showImages ? project.image : ""
+											}
+											alt={
+												showImages
+													? `${project.title} project`
+													: ""
+											}
+											class="h-full w-full object-cover"
+											loading="lazy"
+										/>
+									</div>
+								)}
 
-											<!-- TITLE + YEAR -->
+								<!-- TITLE + YEAR -->
 
-											<div
-												class="
-													mt-5
+								<div
+									class="mt-5
 													flex
 													items-start
 													justify-between
-													gap-4
-												"
-											>
-								{linkedProjectIds.has(project.id) ? <a
-											href={project.link ?? `/work/${project.id}`}
-													class="
-														font-clash
+													gap-4"
+								>
+									{linkedProjectIds.has(project.id) ? (
+										<a
+											href={
+												project.link ??
+												`/work/${project.id}`
+											}
+											class="font-clash
 														text-[25px]
 														font-semibold
 														leading-none
@@ -303,61 +310,53 @@ const uniqueProjectIds = projects.map((project) => project.id);
 														transition-opacity
 														duration-300
 														hover:opacity-60
-														sm:text-[27px]
-													"
-												>
-													{project.title}
-								</a> : <p
-									class="font-clash text-[25px] font-semibold leading-none tracking-[-0.035em] text-black sm:text-[27px]"
-								>
-									{project.title}
-								</p>}
+														sm:text-[27px]"
+										>
+											{project.title}
+										</a>
+									) : (
+										<p class="font-clash text-[25px] font-semibold leading-none tracking-[-0.035em] text-black sm:text-[27px]">
+											{project.title}
+										</p>
+									)}
 
-												<p
-													class="
-														mt-[3px]
+									<p
+										class="mt-[3px]
 														shrink-0
 														font-geist
 														text-[13px]
-														text-[#aaa]
-													"
-												>
-														{project.year ?? ""}
-												</p>
-											</div>
+														text-[#aaa]"
+									>
+										{project.year ?? ""}
+									</p>
+								</div>
 
-											<!-- DESCRIPTION -->
+								<!-- DESCRIPTION -->
 
-											<p
-												class="
-													mt-2
+								<p
+									class="mt-2
 													font-satoshi
 													text-[14px]
 													font-normal
 													leading-[1.55]
 													text-[#888]
-													lg:text-[16px]
-												"
-											>
-												{project.description ?? "Selected TOPKLICKZ project."}
-											</p>
+													lg:text-[16px]"
+								>
+									{project.description ??
+										"Selected TOPKLICKZ project."}
+								</p>
 
-											<!-- TAGS -->
+								<!-- TAGS -->
 
-											<div
-												class="
-													mt-3
+								<div
+									class="mt-3
 													flex
 													flex-wrap
-													gap-[7px]
-												"
-											>
-												{
-														project.categories.map(
-														(tag) => (
-															<span
-																class="
-																	inline-flex
+													gap-[7px]"
+								>
+									{project.categories.map((tag) => (
+										<span
+											class="inline-flex
 																	min-h-[28px]
 																	items-center
 																	justify-center
@@ -368,55 +367,36 @@ const uniqueProjectIds = projects.map((project) => project.id);
 																	font-satoshi
 																	text-[13px]
 																	font-normal
-																	text-[#8a8a8a]
-																"
-															>
-																{categoryLabels[tag]}
-															</span>
-														),
-													)
-												}
-											</div>
-										</article>
-								))
-							}
-						</div>
-					</section>
-				))
-			}
+																	text-[#8a8a8a]"
+										>
+											{categoryLabels[tag]}
+										</span>
+									))}
+								</div>
+							</article>
+						))}
+					</div>
+				</section>
+			))}
 		</div>
 	</div>
-
-	
 </section>
 
 <script>
-	const portfolio = document.querySelector(
-		"#portfolio-projects",
-	);
+	const portfolio = document.querySelector("#portfolio-projects");
 
 	if (portfolio) {
-		const filterButtons =
-			portfolio.querySelectorAll(
-				"[data-filter]",
-			);
+		const filterButtons = portfolio.querySelectorAll("[data-filter]");
 
-		const projectSections =
-			portfolio.querySelectorAll(
-				"[data-project-section]",
-			);
+		const projectSections = portfolio.querySelectorAll(
+			"[data-project-section]",
+		);
 
-		const totalCount =
-			portfolio.querySelector(
-				"#portfolio-total-count",
-			);
+		const totalCount = portfolio.querySelector("#portfolio-total-count");
 
 		function setActiveFilter(activeButton) {
 			filterButtons.forEach((button) => {
-				button.classList.remove(
-					"active-filter",
-					"text-white",
-				);
+				button.classList.remove("active-filter", "text-white");
 
 				button.classList.add(
 					"border",
@@ -433,10 +413,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 				"text-black",
 			);
 
-			activeButton.classList.add(
-				"active-filter",
-				"text-white",
-			);
+			activeButton.classList.add("active-filter", "text-white");
 		}
 
 		function filterSections(filter) {
@@ -447,13 +424,20 @@ const uniqueProjectIds = projects.map((project) => project.id);
 			if (singleAllSection) {
 				const section = projectSections[0];
 				const cards = section.querySelectorAll("article");
-				const sectionTitle = section.querySelector("[data-section-title]");
-				const sectionCount = section.querySelector("[data-section-count]");
+				const sectionTitle = section.querySelector(
+					"[data-section-title]",
+				);
+				const sectionCount = section.querySelector(
+					"[data-section-count]",
+				);
 				let count = 0;
 
 				cards.forEach((card) => {
-					const categories = (card.dataset.projectCategories ?? "").split(" ");
-					const show = filter === "all" || categories.includes(filter);
+					const categories = (
+						card.dataset.projectCategories ?? ""
+					).split(" ");
+					const show =
+						filter === "all" || categories.includes(filter);
 
 					card.classList.toggle("hidden", !show);
 					card.style.display = show ? "" : "none";
@@ -465,9 +449,10 @@ const uniqueProjectIds = projects.map((project) => project.id);
 					(button) => button.dataset.filter === filter,
 				);
 				if (sectionTitle) {
-					sectionTitle.textContent = filter === "all"
-						? "All Projects"
-						: activeButton?.textContent?.trim() ?? filter;
+					sectionTitle.textContent =
+						filter === "all"
+							? "All Projects"
+							: (activeButton?.textContent?.trim() ?? filter);
 				}
 				if (sectionCount) {
 					sectionCount.textContent = `${filter === "all" ? (totalCount?.dataset.totalCount ?? count) : count} projects`;
@@ -481,9 +466,10 @@ const uniqueProjectIds = projects.map((project) => project.id);
 				);
 
 				if (totalCount) {
-						totalCount.textContent = filter === "all"
+					totalCount.textContent =
+						filter === "all"
 							? (totalCount.dataset.totalCount ?? "0")
-						: String(count);
+							: String(count);
 				}
 
 				return;
@@ -492,8 +478,7 @@ const uniqueProjectIds = projects.map((project) => project.id);
 			let visibleProjects = new Set();
 
 			projectSections.forEach((section) => {
-				const sectionFilter =
-					section.dataset.sectionFilter;
+				const sectionFilter = section.dataset.sectionFilter;
 
 				const show =
 					filter === sectionFilter ||
@@ -506,13 +491,11 @@ const uniqueProjectIds = projects.map((project) => project.id);
 						[
 							{
 								opacity: 0,
-								transform:
-									"translateY(18px)",
+								transform: "translateY(18px)",
 							},
 							{
 								opacity: 1,
-								transform:
-									"translateY(0)",
+								transform: "translateY(0)",
 							},
 						],
 						{
@@ -521,13 +504,12 @@ const uniqueProjectIds = projects.map((project) => project.id);
 						},
 					);
 
-					const cards =
-						section.querySelectorAll("article");
+					const cards = section.querySelectorAll("article");
 
 					cards.forEach((card) => {
-						const title =
-							card.querySelector("a")
-								?.getAttribute("href");
+						const title = card
+							.querySelector("a")
+							?.getAttribute("href");
 
 						if (title) {
 							visibleProjects.add(title);
@@ -552,40 +534,26 @@ const uniqueProjectIds = projects.map((project) => project.id);
 				} else {
 					let count = 0;
 
-					projectSections.forEach(
-						(section) => {
-							if (
-								!section.classList.contains(
-									"hidden",
-								)
-							) {
-								count +=
-									section.querySelectorAll(
-										"article",
-									).length;
-							}
-						},
-					);
+					projectSections.forEach((section) => {
+						if (!section.classList.contains("hidden")) {
+							count += section.querySelectorAll("article").length;
+						}
+					});
 
-					totalCount.textContent =
-						String(count);
+					totalCount.textContent = String(count);
 				}
 			}
 		}
 
 		filterButtons.forEach((button) => {
-			button.addEventListener(
-				"click",
-				() => {
-					const filter =
-						button.dataset.filter;
+			button.addEventListener("click", () => {
+				const filter = button.dataset.filter;
 
-					if (!filter) return;
+				if (!filter) return;
 
-					setActiveFilter(button);
-					filterSections(filter);
-				},
-			);
+				setActiveFilter(button);
+				filterSections(filter);
+			});
 		});
 	}
 </script>
@@ -603,7 +571,6 @@ const uniqueProjectIds = projects.map((project) => project.id);
 			#6240dc 100%
 		);
 
-		box-shadow: 0 8px 22px
-			rgba(218, 44, 112, 0.16);
+		box-shadow: 0 8px 22px rgba(218, 44, 112, 0.16);
 	}
 </style>
