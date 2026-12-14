@@ -75,6 +75,7 @@ export interface PortfolioInnerContent {
 	platform?: string[];
 	campaignHighlight?: string;
 	projectType?: string;
+	partnership?: string;
 	outcome?: {
 		title: string;
 		paragraphs: string[];
@@ -258,8 +259,64 @@ export const portfolioProjects: PortfolioProject[] = [
 		},
 	},
 	{
-		id: "bainbridge", title: "Bainbridge", categories: ["digital"], image: "/img/bb.png", year: "2024",
-		inner: { subtitle: "Turning a sports community into a digital conversation.", overview: "Bainbridge needed digital momentum around its community, events and experiences so more people could discover and join in.", challenge: "Keep the energy of an in-person sports community alive across fast-moving digital touchpoints.", approach: "We used timely content, event-led communication and an active visual rhythm to keep attention moving.", direction: "Community-first marketing", system: "Event content engine", nextChapter: "Growing the next match", note: "A consistent event-led content engine keeps the Bainbridge community active before, during and after every match." },
+		id: "bainbridge", client: "Bainbridge Pickleball Club LLP", title: "Bainbridge Pickleball Club LLP", categories: ["digital"], image: "/img/bb.png", year: "2024", link: "/work/bainbridge",
+		inner: {
+			subtitle: "Bainbridge Pickleball Club LLP is one of Gujarat's leading pickleball destinations. We've partnered with the team to bring that energy online and offline through content, event marketing, social media and local visibility.",
+			client: "Bainbridge Pickleball Club LLP",
+			categoryLabel: "SOCIAL MEDIA MANAGEMENT / EVENT MANAGEMENT / CONTENT CREATION / INFLUENCER MARKETING / META ADS / LOCAL SEO",
+			industry: "Sports · Pickleball · Events",
+			services: ["Social Media Management", "Event Management", "Photography & Videography", "Content Creation", "Influencer Marketing", "Meta Ads", "Graphic Design", "Standee Design", "Google Business Profile Management", "Local SEO"],
+			projectType: "Ongoing Digital Marketing & Brand Growth",
+			partnership: "1+ Year",
+			contextTitle: "More than a game. A community in motion.",
+			contextDescription: "A sports club is built on more than courts and players. It's about the people, the energy, the events and the community that grows around them. Bainbridge Pickleball Club LLP is one of Gujarat's leading pickleball destinations. We've partnered with the team to bring that energy online and offline through content, event marketing, social media and local visibility.",
+			overviewTitle: "One club, countless moments to capture.",
+			overviewParagraphs: [
+				"Our association with Bainbridge has grown into an ongoing partnership covering much more than regular social media posts.",
+				"From day-to-day content and professional shoots to tournament promotions, player collaborations and event execution, we support multiple parts of the club's marketing. We also supported the academy launch through Meta Ads and strengthened local discovery through Google Business Profile management and Local SEO.",
+				"A major highlight has been managing the marketing and creative requirements for Bainbridge Open 1.0, alongside several event-based campaigns and community activities.",
+			],
+			tags: ["Social Media Creatives", "Event Management", "Photography & Videography", "Content Creation", "Influencer Marketing", "Meta Ads", "Local SEO"],
+			showcase: [],
+			showcaseNote: "Social media feed and creative designs · Pickleball player shoots and interviews · Women's Day event coverage · Bainbridge Open 1.0 event highlights · Tournament promotional creatives · Standee and event branding designs · Academy launch campaign creatives · Meta Ads campaign previews · Google Business Profile visuals",
+			overview: "A major highlight has been managing the marketing and creative requirements for Bainbridge Open 1.0, alongside several event-based campaigns and community activities.",
+			challenge: "Sports marketing moves fast. Events come up unexpectedly, opportunities need quick execution and content has to capture the energy while it's happening. One memorable challenge was a Women's Day event where we received the requirement on the same morning as the evening event. We quickly coordinated the shoot, captured the event, conducted interviews and created content around it. Another challenge was arranging professional pickleball players for shoots through barter collaborations. We used our influencer marketing and coordination experience to connect with suitable players. All this had to happen while maintaining a consistent digital presence and improving the club's local visibility.",
+			approach: "We took a hands-on approach to Bainbridge's marketing. Rather than limiting our work to scheduled social media posts, we got involved in the activities that helped the club grow. We planned content around tournaments, players, events and everyday club moments. Our work covered shoots, editing, creative planning, influencer coordination and event promotions. For the academy launch, we used Meta Ads to generate enquiries. We also worked on Google Business Profile management and Local SEO to support local discovery.",
+			process: [
+				{ number: "01", title: "UNDERSTAND THE COMMUNITY", description: "Planned content and marketing around the club, its players, events and growing pickleball audience." },
+				{ number: "02", title: "CREATE & CAPTURE", description: "Managed social media creatives, professional shoots, interviews, reels and event coverage." },
+				{ number: "03", title: "BRING EVENTS TO LIFE", description: "Coordinated event promotions, influencer collaborations, on-ground requirements and creative execution." },
+				{ number: "04", title: "DRIVE REACH & ENQUIRIES", description: "Used Meta Ads, organic marketing and Local SEO to support visibility, engagement and academy enquiries." },
+			],
+			deliverablesTitle: "06 — FROM EVERYDAY CONTENT TO FULL-SCALE EVENT EXECUTION",
+			deliverables: [
+				{ title: "SOCIAL MEDIA MANAGEMENT", description: "Managed the club's social presence with regular creatives, reels, event updates and community-focused content." },
+				{ title: "EVENT MANAGEMENT & COVERAGE", description: "Handled event planning and execution, including shoots, editing, content planning, promotional creatives and on-ground coordination." },
+				{ title: "BAINBRIDGE OPEN 1.0", description: "Supported the tournament's marketing and event requirements through shoot coordination, content creation, editing, influencer marketing and standee creatives." },
+				{ title: "PLAYER COLLABORATIONS & INFLUENCER MARKETING", description: "Coordinated professional pickleball players for shoots and content collaborations, bringing the sport's personalities into the club's digital communication." },
+				{ title: "META ADS & ACADEMY PROMOTION", description: "Ran paid campaigns to promote the academy and generate genuine enquiries from interested audiences." },
+				{ title: "GOOGLE BUSINESS PROFILE & LOCAL SEO", description: "Managed the club's Google Business Profile and worked on Local SEO optimization to improve its local search presence." },
+			],
+			direction: "",
+			system: "",
+			nextChapter: "",
+			note: "",
+			results: [
+				{ value: "40.4K+", title: "ORGANIC VIEWS EVERY MONTH", description: "" },
+				{ value: "16K+", title: "ORGANIC REACH EVERY MONTH", description: "" },
+				{ value: "50+", title: "GENUINE ACADEMY ENQUIRIES IN 2 DAYS", description: "" },
+			],
+			outcome: {
+				title: "More visibility. More participation. A stronger community.",
+				paragraphs: [
+					"The academy launch campaign generated 50+ genuine enquiries within just 2 days through Meta Ads.",
+					"Across March–September 2026, the club averaged more than 40K Instagram views and reached around 16K accounts every month, with an average of 700+ monthly interactions.",
+					"Beyond the numbers, our ongoing work has helped Bainbridge stay active online, bring its events into the spotlight and connect with the pickleball community through content, collaborations and on-ground experiences. The partnership continues to grow with every tournament, shoot, event and new opportunity to bring more people into the game.",
+				],
+			},
+			nextProject: { title: "From Building Sports Communities to Building Athlete Brands.", description: "Every sport has its stories, and every athlete has a journey worth sharing. Discover how we created a digital presence for professional pickleball player Puru Patel.", buttonText: "EXPLORE PROJECT", link: "/work/puru-patel" },
+			cta: { title: "Have a Community Worth Bringing Together?", description: "Whether you're building a sports club, launching an academy or growing a local community, let's create experiences that get people involved.", button: { text: "BUILD YOUR COMMUNITY'S DIGITAL PRESENCE", link: "/contact", icon: "mdi:arrow-top-right" } },
+		},
 	},
 	{
 		id: "neujin", client: "Neujin Solutions", title: "Neujin Solutions", categories: ["digital", "web"], image: "/img/neujin.png", year: "2024", link: "/work/neujin",

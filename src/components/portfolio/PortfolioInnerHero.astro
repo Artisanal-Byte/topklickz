@@ -7,6 +7,7 @@ interface Props {
 	platform?: string[];
 	campaignHighlight?: string;
 	projectType?: string;
+	partnership?: string;
 	year?: string;
 	scope?: string[];
 	title?: string;
@@ -24,6 +25,7 @@ const {
 	platform = [],
 	campaignHighlight,
 	projectType,
+	partnership,
 	year = "2024",
 	scope = ["Brand Identity", "Packaging", "Art Direction"],
 	title = "Nymora",
@@ -315,6 +317,13 @@ const {
 							<p class="font-geist text-[18px] font-normal leading-[1.4] text-[#555555]">
 								{projectType}
 							</p>
+						</div>
+					)}
+
+					{partnership && (
+						<div>
+							<p class="mb-2 font-geist text-[15px] font-medium uppercase tracking-[0.12em] text-[#AFAFAF]">PARTNERSHIP</p>
+							<p class="font-geist text-[18px] font-normal leading-[1.4] text-[#555555]">{partnership}</p>
 						</div>
 					)}
 				</div>
