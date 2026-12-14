@@ -55,6 +55,7 @@ const pageCta = content?.cta ?? site?.cta;
 					services={projectServices}
 					platform={content?.platform}
 					campaignHighlight={content?.campaignHighlight}
+					projectType={content?.projectType}
 					year={project.year ?? "2024"}
 					title={project.title}
 					subtitle={content?.subtitle ?? `${categoryNames.join(" and ")} project by TOPKLICKZ`}
@@ -145,6 +146,21 @@ const pageCta = content?.cta ?? site?.cta;
 	initPortfolioContextScroll();
 	document.addEventListener("astro:page-load", initPortfolioContextScroll);
 </script>
+
+<style is:global>
+	[data-portfolio-context-hero],
+	[data-portfolio-context-layer] {
+		scrollbar-width: none;
+		-ms-overflow-style: none;
+	}
+
+	[data-portfolio-context-hero]::-webkit-scrollbar,
+	[data-portfolio-context-layer]::-webkit-scrollbar {
+		display: none;
+		width: 0;
+		height: 0;
+	}
+</style>
 
 <style>
 	@media (prefers-reduced-motion: reduce) {

@@ -43,6 +43,7 @@ const deliverables = content.deliverables ?? [];
 const testimonial = content.testimonial ?? {
 	status: "Client feedback will be shared when available.",
 };
+const outcome = content.outcome;
 ---
 
 <section class="w-full py-14 md:py-20 lg:py-24">
@@ -161,7 +162,7 @@ const testimonial = content.testimonial ?? {
 						The Challenge
 					</h3>
 					<div class="mt-5 h-px w-full bg-[#dfdfdf]"></div>
-					<p class="mt-6 text-[17px] leading-[1.9] text-[#7f7f7f] lg:text-[18px]">
+					<p class="mt-6 whitespace-pre-line text-[17px] leading-[1.9] text-[#7f7f7f] lg:text-[18px]">
 						{content.challenge}
 					</p>
 				</div>
@@ -170,7 +171,7 @@ const testimonial = content.testimonial ?? {
 						Our Approach
 					</h3>
 					<div class="mt-5 h-px w-full bg-[#dfdfdf]"></div>
-					<p class="mt-6 text-[17px] leading-[1.9] text-[#7f7f7f] lg:text-[18px]">
+					<p class="mt-6 whitespace-pre-line text-[17px] leading-[1.9] text-[#7f7f7f] lg:text-[18px]">
 						{content.approach}
 					</p>
 				</div>
@@ -232,7 +233,21 @@ const testimonial = content.testimonial ?? {
 	</div>
 </section>
 
-<section class="w-full bg-[#f3f3f3]">
+{outcome ? (
+	<section class="w-full bg-[#f3f3f3]">
+		<div class="mx-auto w-full max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
+			<div class="flex flex-col lg:pt-2">
+				<p class="text-[10px] font-medium uppercase tracking-[1.8px] text-black/35">09 — THE OUTCOME</p>
+				<div class="mt-3 h-px w-full max-w-[190px] bg-[linear-gradient(90deg,#f3b33e_0%,#f24f63_45%,#7c5cff_100%)]"></div>
+			</div>
+			<div class="mt-10 max-w-[860px]">
+				<h2 class="text-[28px] font-semibold leading-[1.18] tracking-[-0.02em] text-black lg:text-[33px]">{outcome.title}</h2>
+				{outcome.paragraphs.map((paragraph) => <p class="mt-6 text-[20px] leading-[1.7] text-black/55">{paragraph}</p>)}
+			</div>
+		</div>
+	</section>
+) : (
+	<section class="w-full bg-[#f3f3f3]">
 	<div class="px-5 pt-8 px-8 lg:px-12 max-w-7xl w-full mx-auto">
 		<div class="flex flex-col lg:pt-2">
 			<p class="text-[10px] font-medium uppercase tracking-[1.8px] text-black/35">
@@ -268,4 +283,5 @@ const testimonial = content.testimonial ?? {
 			)}
 		</div>
 	</div>
-</section>
+	</section>
+)}

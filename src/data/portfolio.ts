@@ -74,6 +74,11 @@ export interface PortfolioInnerContent {
 	services?: string[];
 	platform?: string[];
 	campaignHighlight?: string;
+	projectType?: string;
+	outcome?: {
+		title: string;
+		paragraphs: string[];
+	};
 	contextTitle?: string;
 	contextDescription?: string;
 	overviewTitle?: string;
@@ -145,8 +150,61 @@ export const portfolioProjects: PortfolioProject[] = [
 		},
 	},
 	{
-		id: "nymora", title: "Nymora", categories: ["digital", "branding"], image: "/img/brandstratagy.png", year: "2024",
-		inner: { subtitle: "A refined identity for a modern beauty ritual.", overview: "Nymora was shaped as a calm, premium beauty world with a visual language that feels considered across every customer touchpoint.", challenge: "Balance luxury and warmth so the brand feels elevated without becoming distant or overly polished.", approach: "We built the direction around ritual, texture and a softer digital presence that gives the brand room to breathe.", direction: "Premium beauty language", system: "Ritual-led identity", nextChapter: "A wider brand world", note: "A calmer identity system gives Nymora a distinctive world to extend across packaging, content and digital touchpoints." },
+		id: "nymora", client: "Nymora", title: "Nymora", categories: ["digital", "branding"], image: "/img/brandstratagy.png", year: "2024", link: "/work/nymora",
+		inner: {
+			subtitle: "From finding the right name to shaping the salon's entire look and feel, we helped turn a fresh business idea into a premium salon brand ready to make its first impression.",
+			client: "Nymora",
+			categoryLabel: "BRAND NAMING / BRAND IDENTITY / LOGO DESIGN / BRAND COLLATERALS / SOCIAL MEDIA / META ADS / LOCAL SEO",
+			industry: "Beauty & Wellness · Salon",
+			services: ["Brand Naming", "Brand Identity", "Logo Design", "Brand Collaterals", "Social Media Management", "Meta Ads", "Pre-Launch Marketing", "Google Business Profile Management", "Local SEO"],
+			projectType: "Complete Brand Creation & Digital Marketing",
+			contextTitle: "A name that feels like a whole new experience",
+			contextDescription: "Some brands start with a logo. Nymora started with an idea that needed an identity of its own. From finding the right name to shaping the salon's entire look and feel, we helped turn a fresh business idea into a premium salon brand ready to make its first impression.",
+			overviewTitle: "From a name to a brand people wanted to experience",
+			overviewParagraphs: [
+				"Nymora was more than just a salon launch. The vision was to create a premium beauty destination with a distinct personality, a memorable identity and a consistent experience across every touchpoint.",
+				"We started right from the beginning, working on name ideation, logo design and complete brand identity. From the salon's visual direction to staff uniforms, accessories and menu design, we helped shape how Nymora would look and feel.",
+				"Alongside branding, we handled social media, organic pre-launch marketing, Meta Ads and local search optimization to build awareness before the salon officially opened.",
+			],
+			tags: ["Brand Naming", "Logo Design", "Brand Identity", "Brand Collaterals", "Social Media", "Meta Ads", "Local SEO"],
+			showcase: [],
+			showcaseNote: "Nymora Name & Logo · Brand Identity · Salon Visual Direction · Staff Uniforms · Accessories · Menu Design · Social Media Creatives · Pre-Launch Campaigns · Google Business Profile",
+			overview: "Alongside branding, we handled social media, organic pre-launch marketing, Meta Ads and local search optimization to build awareness before the salon officially opened.",
+			challenge: "The first challenge was finding a name and identity that felt premium, distinctive and connected to the beauty and salon space without looking too obvious or predictable.\n\nBut creating the identity was only one part of the job. We also needed to build excitement before launch, introduce the salon to its local audience and bring potential customers through the door.\n\nThe goal was to make Nymora feel like a brand people already knew before they even experienced it.",
+			approach: "We approached Nymora as a complete brand-building project, not just a logo or social media assignment.\n\nWe began with naming and visual identity, then carried that direction across the salon's physical branding, staff uniforms, accessories and menus. Once the brand started taking shape, we focused on building its digital presence through social media, organic content and Meta Ads.\n\nWe also worked on Google Business Profile management and local SEO optimization to help people nearby discover Nymora when searching for salon and beauty services.",
+			process: [
+				{ number: "01", title: "FIND THE NAME", description: "Explored naming directions and developed Nymora as a distinctive, premium and memorable identity." },
+				{ number: "02", title: "BUILD THE BRAND", description: "Created the logo, visual identity and brand elements to establish a consistent personality." },
+				{ number: "03", title: "BRING THE BRAND TO LIFE", description: "Extended the identity across the salon's visual direction, staff uniforms, accessories and menu designs." },
+				{ number: "04", title: "BUILD ANTICIPATION", description: "Created pre-launch awareness through organic social media content, Meta Ads and local discovery activities." },
+			],
+			deliverablesTitle: "07 — WHAT WE PUT TOGETHER",
+			deliverables: [
+				{ title: "A NAME THAT BECAME A BRAND", description: "Started from scratch with name ideation and developed a distinctive identity that gave Nymora its own personality." },
+				{ title: "BRANDING BEYOND THE LOGO", description: "Carried the visual identity into physical touchpoints, including staff uniforms, accessories and menu designs, keeping the overall look consistent and premium." },
+				{ title: "A COMPLETE SALON VISUAL DIRECTION", description: "Helped shape the salon's visual look and feel so the physical experience aligned with the brand identity." },
+				{ title: "SOCIAL MEDIA & PRE-LAUNCH MARKETING", description: "Built a digital presence and created anticipation through organic content and planned pre-launch communication." },
+				{ title: "META ADS & LOCAL DISCOVERY", description: "Used Meta Ads to support awareness and customer acquisition, while managing the Google Business Profile and local SEO optimization to strengthen local discoverability." },
+			],
+			direction: "",
+			system: "",
+			nextChapter: "",
+			note: "",
+			results: [
+				{ value: "150K+", title: "META ADS VIEWS", description: "" },
+				{ value: "149.5K", title: "ORGANIC REACH IN 30 DAYS", description: "" },
+				{ value: "+125%", title: "FOLLOWERS GROWTH", description: "" },
+			],
+			outcome: {
+				title: "The launch made its mark from day one",
+				paragraphs: [
+					"The pre-launch marketing helped build interest before Nymora officially opened. On the very first day, the salon received around 8–10 bookings, followed by a strong first week of sales.",
+					"The response was beyond what the client had expected. It showed how a well-planned brand identity, consistent marketing and the right launch strategy can work together to create real excitement around a new business.",
+				],
+			},
+			nextProject: { title: "From Beauty Experiences to Beautiful Spaces.", description: "Great brands create experiences people remember. Take a look at how we helped a bohemian café bring its atmosphere, food and personality to life through creative marketing.", buttonText: "EXPLORE PROJECT", link: "/work/afro-house" },
+			cta: { title: "Got a new business idea? Let's make it a brand people remember.", description: "From finding the perfect name to creating the complete brand experience and taking it to market, let's build something people connect with from day one.", button: { text: "BUILD YOUR BRAND FROM DAY ONE", link: "/contact", icon: "mdi:arrow-top-right" } },
+		},
 	},
 	{
 		id: "ipa", client: "Indian Pickleball Association", title: "Indian Pickleball Association (IPA)", categories: ["branding", "digital"], image: "/img/ipl.png", year: "2023", link: "/work/ipa",
