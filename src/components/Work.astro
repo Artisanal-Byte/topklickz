@@ -10,46 +10,46 @@ const { work } = Astro.props;
     <!-- Header -->
     <div
       class="
-        lg:mb-12 flex flex-col gap-6 pb-8
-        lg:flex-row lg:items-start lg:justify-between
+        lg:mb-12 grid grid-cols-1 gap-8 pb-8
+        lg:grid-cols-[minmax(0,1fr)_250px] lg:items-start lg:gap-10
       "
     >
       <h2
         class="
           font-clash text-4xl font-semibold
-          leading-[93%] tracking-[0]
-          md:text-[48px]
-          lg:text-[50px] uppercase
+          lg:text-[40px] uppercase
         "
       >
         {work.title}
       </h2>
 
-      <p
-        class="
-          max-w-xl
-          font-geist text-base
-          leading-[134%] tracking-[0]
-          sm:text-lg
-          lg:text-[22px]
-        "
-      >
-        {work.description}
-      </p>
+      {work.description && (
+        <p
+          class="
+            max-w-xl
+            font-geist text-base
+            leading-[134%] tracking-[0]
+            sm:text-lg
+            lg:text-[22px]
+          "
+        >
+          {work.description}
+        </p>
+      )}
 
       <a
         href={work.buttonLink}
         class="
-          group mt-2 inline-flex items-center gap-2
+          group mt-2 flex w-full items-start justify-between gap-3
           font-geist text-lg font-light
           leading-[114%] tracking-[0]
           text-black
           transition-colors duration-300
           hover:text-violet-600
-          sm:text-[22px]
+          lg:mt-1
         "
       >
-        <span>{work.buttonText}</span>
+        <span class="">{work.buttonText}</span>
 
         <Icon
           name={work.buttonIcon}
