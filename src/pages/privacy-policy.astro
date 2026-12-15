@@ -8,19 +8,6 @@ import { createReader } from "@keystatic/core/reader";
 const reader = createReader(process.cwd(), config);
 const site = await reader.singletons.site.read();
 
-const sections = [
-  { id: "introduction", label: "Introduction" },
-  { id: "information-we-collect", label: "Information We Collect" },
-  { id: "how-we-use-your-information", label: "How We Use Your Information" },
-  { id: "data-retention-and-erasure", label: "Data Retention and Erasure" },
-  { id: "cookies-and-tracking", label: "Cookies and Tracking Technologies" },
-  { id: "data-security", label: "Data Security" },
-  { id: "third-party-services", label: "Third-Party Services" },
-  { id: "childrens-privacy", label: "Children’s Privacy" },
-  { id: "your-rights", label: "Your Rights" },
-  { id: "changes", label: "Changes to this Privacy Policy" },
-  { id: "contact", label: "Contact Us" },
-];
 ---
 
 <Layout
@@ -47,28 +34,8 @@ const sections = [
       </div>
     </section>
 
-    <section class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20 lg:px-8 lg:py-24">
-      <aside class="h-fit lg:sticky lg:top-8">
-        <p class="font-satoshi text-xs font-bold uppercase tracking-[0.2em] text-black/45">On this page</p>
-        <nav class="mt-5 border-l border-black/10" aria-label="Privacy policy sections">
-          <ul class="space-y-1">
-            {sections.map((section) => (
-              <li>
-                <a href={`#${section.id}`} class="block border-l border-transparent py-1.5 pl-4 font-satoshi text-sm leading-5 text-black/55 transition hover:border-fuchsia-500 hover:text-black">
-                  {section.label}
-                </a>
-              </li>
-            ))}  
-          </ul>
-        </nav>
-        <div class="mt-10 rounded-2xl bg-[#0f0f11] p-5 text-white">
-          <p class="font-clash text-lg font-medium">Have a question?</p>
-          <p class="mt-2 font-satoshi text-sm leading-6 text-white/65">We’re happy to clarify how we handle your information.</p>
-          <a href="mailto:inquiry@topklickz.com" class="mt-4 inline-flex font-satoshi text-sm font-bold text-white underline decoration-fuchsia-400 decoration-2 underline-offset-4 transition hover:text-fuchsia-300">Email us</a>
-        </div>
-      </aside>
-
-      <article class="max-w-3xl font-satoshi text-[16px] leading-8 text-black/70 sm:text-[17px] sm:leading-[1.85] [&_h2]:m-0 [&_h2]:font-clash [&_h2]:text-[clamp(1.5rem,2.4vw,2.15rem)] [&_h2]:font-medium [&_h2]:leading-[1.15] [&_h2]:tracking-[-0.035em] [&_h2]:text-[#0f0f11] [&_h3]:mb-[0.45rem] [&_h3]:mt-7 [&_h3]:font-clash [&_h3]:text-[1.15rem] [&_h3]:font-medium [&_h3]:leading-[1.3] [&_h3]:text-[#0f0f11] [&_p]:m-0 [&_p+p]:mt-[1.15rem] [&_ol]:mt-4 [&_ol]:mb-0 [&_ol]:pl-6 [&_li]:pl-[0.4rem] [&_li+li]:mt-[0.6rem] [&_strong]:font-bold [&_strong]:text-[#0f0f11] [&_.policy-link]:text-violet-600 [&_.policy-link]:underline [&_.policy-link]:decoration-2 [&_.policy-link]:decoration-fuchsia-400/55 [&_.policy-link]:underline-offset-[3px] [&_.policy-link]:transition-colors [&_.policy-link:hover]:text-pink-600">
+    <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-0 lg:py-24">
+      <article class="max-w-7xl font-satoshi text-[16px] leading-8 text-black/70 sm:text-[17px] sm:leading-[1.85] [&_h2]:m-0 [&_h2]:font-clash [&_h2]:text-[clamp(1.5rem,2.4vw,2.15rem)] [&_h2]:font-medium [&_h2]:leading-[1.15] [&_h2]:tracking-[-0.035em] [&_h2]:text-[#0f0f11] [&_h3]:mb-[0.45rem] [&_h3]:mt-7 [&_h3]:font-clash [&_h3]:text-[1.15rem] [&_h3]:font-medium [&_h3]:leading-[1.3] [&_h3]:text-[#0f0f11] [&_p]:m-0 [&_p+p]:mt-[1.15rem] [&_ol]:mt-4 [&_ol]:mb-0 [&_ol]:pl-6 [&_li]:pl-[0.4rem] [&_li+li]:mt-[0.6rem] [&_strong]:font-bold [&_strong]:text-[#0f0f11] [&_.policy-link]:text-violet-600 [&_.policy-link]:underline [&_.policy-link]:decoration-2 [&_.policy-link]:decoration-fuchsia-400/55 [&_.policy-link]:underline-offset-[3px] [&_.policy-link]:transition-colors [&_.policy-link:hover]:text-pink-600">
         <section id="introduction" class="scroll-mt-8">
           <h2 class="mb-4">Introduction</h2>
           <p>Welcome to Topklickz! We appreciate your trust in our services. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website <a href="https://topklickz.com" class="policy-link">topklickz.com</a> and use our digital marketing, SEO, SaaS development, web design, and other related services (collectively, the “Services”). By accessing or using our Services, you agree to the terms of this Privacy Policy.</p>
