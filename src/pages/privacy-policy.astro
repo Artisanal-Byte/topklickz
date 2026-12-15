@@ -1,0 +1,140 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import config from "../../keystatic.config";
+import { createReader } from "@keystatic/core/reader";
+
+const reader = createReader(process.cwd(), config);
+const site = await reader.singletons.site.read();
+
+const sections = [
+  { id: "introduction", label: "Introduction" },
+  { id: "information-we-collect", label: "Information We Collect" },
+  { id: "how-we-use-your-information", label: "How We Use Your Information" },
+  { id: "data-retention-and-erasure", label: "Data Retention and Erasure" },
+  { id: "cookies-and-tracking", label: "Cookies and Tracking Technologies" },
+  { id: "data-security", label: "Data Security" },
+  { id: "third-party-services", label: "Third-Party Services" },
+  { id: "childrens-privacy", label: "Children’s Privacy" },
+  { id: "your-rights", label: "Your Rights" },
+  { id: "changes", label: "Changes to this Privacy Policy" },
+  { id: "contact", label: "Contact Us" },
+];
+---
+
+<Layout
+  title="Privacy Policy | Topklickz"
+  description="Read the Topklickz Privacy Policy to learn how we collect, use, and protect your personal information."
+  keywords="Topklickz privacy policy, data protection, personal information"
+>
+  <Header navbar={site?.navbar} />
+
+  <main>
+    <section class="relative overflow-hidden border-b border-black/5 px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-16">
+      <div class="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-fuchsia-500/10 blur-3xl" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -left-24 bottom-0 h-64 w-64 rounded-full bg-orange-400/10 blur-3xl" aria-hidden="true"></div>
+      <div class="relative mx-auto max-w-7xl">
+        <p class="mb-6 font-satoshi text-xs font-bold uppercase tracking-[0.24em] text-black/50">
+          Legal <span class="mx-2 text-fuchsia-500">/</span> Privacy
+        </p>
+        <h1 class="max-w-4xl font-clash text-5xl font-medium leading-[0.98] tracking-[-0.04em] text-[#0f0f11] sm:text-7xl lg:text-[92px]">
+          Privacy <span class="gradient-text">Policy</span>
+        </h1>
+        <p class="mt-7 max-w-2xl font-satoshi text-base leading-7 text-black/60 sm:text-lg sm:leading-8">
+          We believe trust is built through clarity. Here’s how Topklickz collects, uses, and protects your information when you use our website and services.
+        </p>
+      </div>
+    </section>
+
+    <section class="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-20 lg:px-8 lg:py-24">
+      <aside class="h-fit lg:sticky lg:top-8">
+        <p class="font-satoshi text-xs font-bold uppercase tracking-[0.2em] text-black/45">On this page</p>
+        <nav class="mt-5 border-l border-black/10" aria-label="Privacy policy sections">
+          <ul class="space-y-1">
+            {sections.map((section) => (
+              <li>
+                <a href={`#${section.id}`} class="block border-l border-transparent py-1.5 pl-4 font-satoshi text-sm leading-5 text-black/55 transition hover:border-fuchsia-500 hover:text-black">
+                  {section.label}
+                </a>
+              </li>
+            ))}  
+          </ul>
+        </nav>
+        <div class="mt-10 rounded-2xl bg-[#0f0f11] p-5 text-white">
+          <p class="font-clash text-lg font-medium">Have a question?</p>
+          <p class="mt-2 font-satoshi text-sm leading-6 text-white/65">We’re happy to clarify how we handle your information.</p>
+          <a href="mailto:inquiry@topklickz.com" class="mt-4 inline-flex font-satoshi text-sm font-bold text-white underline decoration-fuchsia-400 decoration-2 underline-offset-4 transition hover:text-fuchsia-300">Email us</a>
+        </div>
+      </aside>
+
+      <article class="max-w-3xl font-satoshi text-[16px] leading-8 text-black/70 sm:text-[17px] sm:leading-[1.85] [&_h2]:m-0 [&_h2]:font-clash [&_h2]:text-[clamp(1.5rem,2.4vw,2.15rem)] [&_h2]:font-medium [&_h2]:leading-[1.15] [&_h2]:tracking-[-0.035em] [&_h2]:text-[#0f0f11] [&_h3]:mb-[0.45rem] [&_h3]:mt-7 [&_h3]:font-clash [&_h3]:text-[1.15rem] [&_h3]:font-medium [&_h3]:leading-[1.3] [&_h3]:text-[#0f0f11] [&_p]:m-0 [&_p+p]:mt-[1.15rem] [&_ol]:mt-4 [&_ol]:mb-0 [&_ol]:pl-6 [&_li]:pl-[0.4rem] [&_li+li]:mt-[0.6rem] [&_strong]:font-bold [&_strong]:text-[#0f0f11] [&_.policy-link]:text-violet-600 [&_.policy-link]:underline [&_.policy-link]:decoration-2 [&_.policy-link]:decoration-fuchsia-400/55 [&_.policy-link]:underline-offset-[3px] [&_.policy-link]:transition-colors [&_.policy-link:hover]:text-pink-600">
+        <section id="introduction" class="scroll-mt-8">
+          <h2 class="mb-4">Introduction</h2>
+          <p>Welcome to Topklickz! We appreciate your trust in our services. This Privacy Policy explains how we collect, use, and protect your personal information when you visit our website <a href="https://topklickz.com" class="policy-link">topklickz.com</a> and use our digital marketing, SEO, SaaS development, web design, and other related services (collectively, the “Services”). By accessing or using our Services, you agree to the terms of this Privacy Policy.</p>
+        </section>
+
+        <section id="information-we-collect" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Information We Collect</h2>
+          <h3>Personal Information</h3>
+          <p>When you submit information through our contact page, we collect personal information that you voluntarily provide, such as your name, email address, phone number, and any other details you choose to share. We use this information to respond to your inquiries and provide the requested services.</p>
+          <h3>Usage Data</h3>
+          <p>We automatically collect certain information when you visit our website, including your IP address, browser type, device type, operating system, pages visited, time spent, and other data. This information helps us analyze and improve our Services, understand user behavior, and enhance your experience.</p>
+        </section>
+
+        <section id="how-we-use-your-information" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">How We Use Your Information</h2>
+          <p>We use your personal information for the following purposes:</p>
+          <ol>
+            <li><strong>Communication:</strong> We use your contact information to respond to your inquiries and provide customer support.</li>
+            <li><strong>Service Delivery:</strong> We process your information to deliver the requested services, such as digital marketing, SEO, web design, and SaaS development.</li>
+            <li><strong>Analytics:</strong> We analyze usage data to improve our Services, optimize content, and enhance user experience.</li>
+            <li><strong>Legal Compliance:</strong> We may use your information to comply with legal obligations, respond to legal requests, and protect our rights and interests.</li>
+          </ol>
+        </section>
+
+        <section id="data-retention-and-erasure" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Data Retention and Erasure</h2>
+          <p>We retain your personal information only as long as necessary to fulfill the purposes outlined in this Privacy Policy. If you request erasure of your data, we will delete it promptly, unless retention is required by law or for legitimate business purposes.</p>
+        </section>
+
+        <section id="cookies-and-tracking" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Cookies and Tracking Technologies</h2>
+          <p>We use cookies and similar technologies to enhance your browsing experience, analyze usage patterns, and personalize content. You can manage your cookie preferences through your browser settings.</p>
+        </section>
+
+        <section id="data-security" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Data Security</h2>
+          <p>We implement reasonable security measures to protect your personal information from unauthorized access, disclosure, alteration, or destruction. However, no method of transmission over the internet or electronic storage is completely secure. Please use caution when sharing sensitive information online.</p>
+        </section>
+
+        <section id="third-party-services" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Third-Party Services</h2>
+          <p>Our website may contain links to third-party websites or services. This Privacy Policy applies only to our Services. We are not responsible for the privacy practices of external sites or services.</p>
+        </section>
+
+        <section id="childrens-privacy" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Children’s Privacy</h2>
+          <p>Our Services are not intended for children under 13 years of age. We do not knowingly collect personal information from children. If you believe a child has provided us with their information, please contact us, and we will promptly delete it.</p>
+        </section>
+
+        <section id="your-rights" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Your Rights</h2>
+          <p>You have the right to access, correct, update, or delete your personal information. If you wish to exercise any of these rights, please contact us at <a href="mailto:inquiry@topklickz.com" class="policy-link">inquiry@topklickz.com</a>.</p>
+        </section>
+
+        <section id="changes" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Changes to this Privacy Policy</h2>
+          <p>We may update this Privacy Policy from time to time. Any changes will be posted on our website. Please review this policy periodically to stay informed about how we handle your information.</p>
+        </section>
+
+        <section id="contact" class="scroll-mt-8 mt-[3.25rem] border-t border-black/10 pt-[3.25rem] max-lg:mt-11 max-lg:pt-11">
+          <h2 class="mb-4">Contact Us</h2>
+          <p>If you have any questions or concerns about this privacy policy, please contact us at <a href="mailto:inquiry@topklickz.com" class="policy-link">inquiry@topklickz.com</a>.</p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <Footer footer={site?.footer} />
+</Layout>
