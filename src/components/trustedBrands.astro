@@ -51,7 +51,7 @@ const { trustedBrands } = Astro.props;
                 orbit.name === "outer" && "[--orbit-radius:132px] sm:[--orbit-radius:clamp(158px,19vw,208px)] [animation-duration:100s]",
               ]}
               style={`animation-duration: ${orbit.name === "inner" ? "60s" : orbit.name === "middle" ? "90s" : "120s"}`}
-            >
+            > 
               <span
                 class:list={[
                   "absolute inset-[calc(50%_-_var(--orbit-radius))] rounded-full border",
