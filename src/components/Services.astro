@@ -93,7 +93,12 @@ const { services } = Astro.props;
                       lg:text-[30px]
                     "
                   >
-                    {service.title}
+                    <a
+                      href={service.buttonLink}
+                      class="transition-opacity hover:opacity-70 focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black"
+                    >
+                      {service.title}
+                    </a>
                   </h3>
 
                   <!-- Features -->
@@ -282,13 +287,10 @@ const { services } = Astro.props;
               <!-- Image -->
               {
                 service.image && (
-                  <div
-                    class="
-                      group mt-6 overflow-hidden
-                      rounded-xl
-                      bg-gray-100
-                      md:mt-12
-                    "
+                  <a
+                    href={service.buttonLink}
+                    class="group mt-6 block overflow-hidden rounded-xl bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black md:mt-12"
+                    aria-label={`View ${service.title} service`}
                   >
                     <Image
                       src={service.image}
@@ -312,7 +314,7 @@ const { services } = Astro.props;
                         group-hover:scale-[1.025]
                       "
                     />
-                  </div>
+                  </a>
                 )
               }
             </div>
