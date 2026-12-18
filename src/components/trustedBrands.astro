@@ -46,10 +46,11 @@ const { trustedBrands } = Astro.props;
             <div
               class:list={[
                 "absolute inset-0 motion-safe:animate-spin motion-reduce:animate-none group-hover:[animation-play-state:paused]",
-                orbit.name === "inner" && "[--orbit-radius:76px] sm:[--orbit-radius:clamp(88px,11vw,124px)] [animation-duration:180s]",
-                orbit.name === "middle" && "[--orbit-radius:104px] sm:[--orbit-radius:clamp(122px,15vw,166px)] [animation-direction:reverse] [animation-duration:240s]",
-                orbit.name === "outer" && "[--orbit-radius:132px] sm:[--orbit-radius:clamp(158px,19vw,208px)] [animation-duration:300s]",
+                orbit.name === "inner" && "[--orbit-radius:76px] sm:[--orbit-radius:clamp(88px,11vw,124px)] [animation-duration:40s]",
+                orbit.name === "middle" && "[--orbit-radius:104px] sm:[--orbit-radius:clamp(122px,15vw,166px)] [animation-direction:reverse] [animation-duration:70s]",
+                orbit.name === "outer" && "[--orbit-radius:132px] sm:[--orbit-radius:clamp(158px,19vw,208px)] [animation-duration:100s]",
               ]}
+              style={`animation-duration: ${orbit.name === "inner" ? "60s" : orbit.name === "middle" ? "90s" : "120s"}`}
             >
               <span
                 class:list={[
@@ -88,7 +89,7 @@ const { trustedBrands } = Astro.props;
           ))
         }
 
-        <div class="absolute left-1/2 top-1/2 z-[1] grid h-[154px] w-[154px] -translate-x-1/2 -translate-y-1/2 place-items-center motion-safe:animate-pulse [animation-duration:4s] motion-reduce:animate-none sm:h-[clamp(52px,10vw,98px)] sm:w-[clamp(52px,10vw,98px)]">
+        <div class="absolute left-1/2 top-1/2 z-[1] grid h-[154px] w-[154px] -translate-x-1/2 -translate-y-1/2 place-items-center motion-safe:animate-pulse [animation-duration:12s] motion-reduce:animate-none sm:h-[clamp(52px,10vw,98px)] sm:w-[clamp(52px,10vw,98px)]">
           <Image
             src="/uploads/logo/navbar/logo.png"
             alt="Topklickz"
