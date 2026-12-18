@@ -1,52 +1,106 @@
 ---
 const clientLogos = [
 	{
-		name: "Artisanal Byte",
-		image: "/img/ab.png",
+		name: "EasyPharmacy UK",
+		image: "/img/client-logos/easypharmacy.png",
 	},
 	{
-		name: "Neujin Solutions",
-		image: "/img/neujin.png",
-	},
-	{
-		name: "NeuLearn",
-		image: "/img/neulearn.png",
-	},
-	{
-		name: "Mahaa Rajaa",
-		image: "/img/mh.png",
-	},
-	{
-		name: "Veer Prabhu Developers",
-		image: "/img/veer.png",
+		name: "Nymora",
+		image: "/img/client-logos/nymora.png",
 	},
 	{
 		name: "Indian Pickleball Association",
-		image: "/img/ipl.png",
+		image: "/img/client-logos/ipl-colour.png",
 	},
 	{
-		name: "Cafe & Kitchen",
-		image: "/img/Vector.png",
+		name: "Bainbridge Pickleball Club",
+		image: "/img/client-logos/bainbridge-official.png",
+	},
+	{
+		name: "Neujin Solutions",
+		image: "/img/client-logos/neujin.svg",
+		surface: true,
 	},
 	{
 		name: "Sawaca Enterprises",
-		image: "/img/sawaca.png",
+		image: "/img/client-logos/sawaca-colour.png",
 	},
 	{
-		name: "Pickleball",
-		image: "/img/bb.png",
+		name: "MahaaRajaa",
+		image: "/img/client-logos/mahaarajaa.png",
+		surface: true,
+	},
+	{
+		name: "Globofarm International",
+		image: "/img/client-logos/globofarm-official.png",
+	},
+	{
+		name: "EcoGreenz",
+		image: "/img/client-logos/ecogreenz-visible.svg",
+		surface: true,
+	},
+	{
+		name: "Anand Niketan Bopal",
+		image: "/img/client-logos/anand-niketan-official.png",
+		surface: true,
+	},
+	{
+		name: "Sattva Pediatric Clinic",
+		image: "/img/client-logos/sattva-pediatric.png",
+	},
+	{
+		name: "SAI Finance",
+		image: "/img/client-logos/sai-finance-official.png",
+		surface: true,
+	},
+	{
+		name: "Rajmeen Agrotech",
+		image: "/img/client-logos/rajmeen-agrotech.png",
+	},
+	{
+		name: "Helox Power",
+		image: "/img/client-logos/helox-official.png",
+	},
+	{
+		name: "Design Mohalla",
+		image: "/img/client-logos/design-mohalla.png",
 	},
 	{
 		name: "Afro House",
-		image: "/img/Layer_1 2.png",
+		image: "/img/client-logos/afro-house.png",
 	},
 	{
-		name: "Anand Niketan",
-		image: "/img/an.png",
+		name: "VR5 Luxury",
+		image: "/img/client-logos/vr5.png",
 	},
 	{
-		name: "Globo Farm",
-		image: "/img/gf.png",
+		name: "Havoc Consultants",
+		image: "/img/client-logos/havoc.png",
+	},
+	{
+		name: "Puru Patel",
+		image: "/img/client-logos/puru-patel-colour.png",
+	},
+	{
+		name: "S2IT",
+		image: "/img/client-logos/s2it.png",
+		surface: true,
+	},
+	{
+		name: "Renukrish Cafe & Kitchen",
+		image: "/img/client-logos/renukrish-colour.png",
+	},
+	{
+		name: "Veer Prabhu Developers",
+		image: "/img/client-logos/veer-colour.png",
+	},
+	{
+		name: "Navdurga Rice Mill",
+		image: "/img/client-logos/navdurga-rice-mill.png",
+	},
+	{
+		name: "SunBeach Wear",
+		image: "/img/client-logos/sunbeach-transparent.png",
 	},
 ];
 ---
@@ -156,21 +210,20 @@ const clientLogos = [
 								items-center
 								justify-center"
 					>
-						<img
-							src={client.image}
-							alt={client.name}
-							loading="lazy"
-							class="max-h-[54px]
-									w-auto
-									max-w-[145px]
-									object-contain
-									brightness-0
-									invert
-									opacity-80
-									transition-all
-									duration-300
-									hover:opacity-100"
-						/>
+						{client.image ? (
+							<div>
+								<img
+									src={client.image}
+									alt={client.name}
+								loading="eager"
+									class="max-h-[54px] w-auto max-w-[145px] object-contain brightness-0 invert opacity-90 transition-all duration-300 hover:opacity-100"
+								/>
+							</div>
+						) : (
+							<span class="max-w-[145px] text-center font-clash-display text-[12px] font-semibold uppercase leading-[1.1] tracking-[0.04em] text-white/80 transition-opacity duration-300 hover:text-white">
+								{client.wordmark}
+							</span>
+						)}
 					</div>
 				))}
 			</div>
