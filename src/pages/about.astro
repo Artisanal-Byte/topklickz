@@ -5,6 +5,7 @@ import config from "../../keystatic.config";
 import { createReader } from "@keystatic/core/reader";
 import Footer from "../components/Footer.astro";
 import Whoweare from "../components/WhoWeAre.astro";
+import AboutStats from "../components/AboutStats.astro";
 import OurStroy from "../components/OurStroy.astro";
 import WhatWeBelieve from "../components/WhatWeBelieve.astro";
 import OurProcess from "../components/OurProcess.astro";
@@ -63,6 +64,7 @@ const site = await reader.singletons.site.read();
 
     <!-- who we are -->
     <Whoweare />
+    <AboutStats />
 
     <!-- our stroy -->
 
