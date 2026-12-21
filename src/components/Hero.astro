@@ -67,6 +67,8 @@ const youtubeSrc =
                     relative
                     z-20
                     max-w-[990px]
+                    lg:max-w-none
+                    xl:max-w-[990px]
                     will-change-[transform,opacity]
                 "
             >
@@ -80,7 +82,9 @@ const youtubeSrc =
                         tracking-[-0.02em]
                         text-black
                         md:text-[48px]
-                        lg:text-[70px]
+                        lg:text-[42px]
+                        xl:text-[70px]
+                        lg:whitespace-nowrap
                     "
                 >
                     {hero?.title}
@@ -102,7 +106,9 @@ const youtubeSrc =
                         tracking-[-0.02em]
                         text-transparent
                         md:text-[48px]
-                        lg:text-[70px]
+                        lg:text-[42px]
+                        xl:text-[70px]
+                        lg:whitespace-nowrap
                     "
                 >
                     {hero?.subtitle}
@@ -120,7 +126,9 @@ const youtubeSrc =
                         tracking-[-0.02em]
                         text-black
                         md:text-[48px]
-                        lg:text-[68px]
+                        lg:text-[42px]
+                        xl:text-[68px]
+                        lg:whitespace-nowrap
                     "
                 >
                     {hero?.description}
@@ -140,9 +148,11 @@ const youtubeSrc =
                         font-normal
                         leading-none
                         text-black
-                        lg:mt-14
+                        lg:mt-10
+                        xl:mt-14
                         lg:gap-4
-                        lg:text-[28px]
+                        lg:text-[24px]
+                        xl:text-[28px]
                     "
                 >
                     <span>
@@ -159,8 +169,10 @@ const youtubeSrc =
                             duration-300
                             ease-out
                             group-hover:translate-y-1
-                            lg:h-8
-                            lg:w-8
+                            lg:h-7
+                            lg:w-7
+                            xl:h-8
+                            xl:w-8
                         "
                     />
                 </a>
@@ -324,7 +336,7 @@ const youtubeSrc =
 
             const isTablet =
                 viewportWidth >= 640 &&
-                viewportWidth < 1024;
+                viewportWidth < 1280;
 
             let startWidth = 480;
             let startHeight = 307;
@@ -350,8 +362,8 @@ const youtubeSrc =
             else if (isTablet) {
                 startWidth =
                     Math.min(
-                        viewportWidth * 0.47,
-                        520
+                        viewportWidth * 0.43,
+                        480
                     );
 
                 startHeight = startWidth * heroMediaRatio;
@@ -362,7 +374,7 @@ const youtubeSrc =
                     32;
 
                 startCenterY =
-                    viewportHeight * 0.69;
+                    viewportHeight * 0.78;
             }
 
             else {
