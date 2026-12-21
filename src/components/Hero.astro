@@ -3,6 +3,19 @@ const { hero } = Astro.props;
 
 import { Icon } from "astro-icon/components";
 
+const splitHighlightWord = (value = "") => {
+    const text = value.trim();
+    const match = text.match(/^(.*\s)([^\s]+)$/s);
+
+    return match
+        ? { prefix: match[1], highlight: match[2] }
+        : { prefix: "", highlight: text };
+};
+
+const titleParts = splitHighlightWord(hero?.title);
+const subtitleParts = splitHighlightWord(hero?.subtitle);
+const descriptionParts = splitHighlightWord(hero?.description);
+
 const youtubeId = "w6uX9jamcwQ";
 
 const youtubeSrc =
@@ -83,35 +96,30 @@ const youtubeSrc =
                         text-black
                         md:text-[48px]
                         lg:text-[42px]
-                        xl:text-[70px]
+                        xl:text-[60px]
                         lg:whitespace-nowrap
                     "
                 >
-                    {hero?.title}
+                    {titleParts.prefix}<span class="gradient-text">{titleParts.highlight}</span>
                 </h1>
 
                 <!-- Gradient Subtitle -->
                 <h2
                     class="
                         mt-2
-                        bg-gradient-to-r
-                        from-[#FEC053]
-                        via-[#F2203E]
-                        to-[#5342D6]
-                        bg-clip-text
                         font-clash
                         text-[40px]
                         font-semibold
                         leading-[0.93]
                         tracking-[-0.02em]
-                        text-transparent
+                        text-black
                         md:text-[48px]
                         lg:text-[42px]
-                        xl:text-[70px]
+                        xl:text-[60px]
                         lg:whitespace-nowrap
                     "
                 >
-                    {hero?.subtitle}
+                    {subtitleParts.prefix}<span class="gradient-text">{subtitleParts.highlight}</span>
                 </h2>
 
                 <!-- Description -->
@@ -127,11 +135,11 @@ const youtubeSrc =
                         text-black
                         md:text-[48px]
                         lg:text-[42px]
-                        xl:text-[68px]
+                        xl:text-[58px]
                         lg:whitespace-nowrap
                     "
                 >
-                    {hero?.description}
+                    {descriptionParts.prefix}<span class="gradient-text">{descriptionParts.highlight}</span>
                 </h3>
 
                 <!-- CTA -->
@@ -152,7 +160,7 @@ const youtubeSrc =
                         xl:mt-14
                         lg:gap-4
                         lg:text-[24px]
-                        xl:text-[28px]
+                        xl:text-[24px]
                     "
                 >
                     <span>
@@ -171,8 +179,8 @@ const youtubeSrc =
                             group-hover:translate-y-1
                             lg:h-7
                             lg:w-7
-                            xl:h-8
-                            xl:w-8
+                            xl:h-7
+                            xl:w-7
                         "
                     />
                 </a>
