@@ -16,7 +16,7 @@ const post = await reader.collections.posts.read(postSlug);
 const entry = await getEntry("posts", postSlug);
 const Content = entry ? (await render(entry)).Content : null;
 ---
-
+  
 <Layout
      title={post?.title ?? "Blog Article | TOPKLICKZ"}
      description={blog?.seo?.description ?? undefined}

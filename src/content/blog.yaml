@@ -12,7 +12,7 @@ hero:
     Designed to help ambitious brands stay ahead.
 featuredPost:
   badge: Ducimus ut Nam inve
-  post: first-post
+  post: how-ai-search-is-changing-seo-what-every
 latestInsights:
   title: Latest insights
   viewAllText: View all insights
@@ -27,6 +27,30 @@ latestInsights:
         Learn how Google’s E-E-A-T principles impact SEO and discover strategies
         to build expertise, authority, and trust to improve your search
         visibility.
+    - slug: second-post
+      image: /uploads/blog/cards/latestInsights/posts/1/image.png
+      imageAlt: 'How AI Search Is Changing SEO: What Every'
+      badge: NEWS
+      title: 'How AI Search Is Changing SEO: What Every'
+      description: >
+        The paper’s primary analysis revolves around the relationship between
+        [**AI search and
+        SEO**](https://topklickz.com/search-engine-optimization-seo-in-the-age-of-ai-how-ai-is-shaping-search-engine-algorithms/).
+        In conventional search, users need to open a browser, launch the search
+        engine, and type the query. Modern searchers interact with chatbots and
+        assistants; the user experience is more natural and conversational.
+        Users will ask questions to their smart devices and expect instant
+        answers by 2026.
+    - slug: three-post
+      image: /uploads/blog/cards/latestInsights/posts/2/image.png
+      imageAlt: 'GEO vs Traditional SEO: Key Differences'
+      badge: NEWS
+      title: 'GEO vs Traditional SEO: Key Differences'
+      description: >
+        A client asked me last month why her rankings looked fine but her
+        traffic had quietly dropped 20% over six months. Nothing had changed on
+        her site. No algorithm penalty, no technical issue, nothing her SEO
+        dashboard was flagging.&nbsp;
 newsletter:
   title: Stay ahead of the curve.
   description: >+
