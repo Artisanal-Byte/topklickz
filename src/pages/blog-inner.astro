@@ -9,25 +9,34 @@ const site = await reader.singletons.site.read();
 import BlogDetail from "../components/blog/BlogDetail.astro";
 import Footer from "../components/Footer.astro";
 import AboutCtc from "../components/AboutCtc.astro";
+import { cleanPreviewText } from "../lib/text";
 
 const blog = await reader.singletons.blog.read();
-const postSlug = blog?.featuredPost?.post ?? "first-post";
+const configuredPostSlug = blog?.featuredPost?.post;
+const configuredPost = configuredPostSlug
+	? await reader.collections.posts.read(configuredPostSlug)
+	: null;
+const fallbackCard = blog?.latestInsights?.posts?.[0];
+const postSlug = configuredPost
+	? configuredPostSlug
+	: fallbackCard?.slug ?? "first-post";
 const post = await reader.collections.posts.read(postSlug);
 const entry = await getEntry("posts", postSlug);
 const Content = entry ? (await render(entry)).Content : null;
+const description = cleanPreviewText(fallbackCard?.description); 
 ---
   
 <Layout
-     title={post?.title ?? "Blog Article | TOPKLICKZ"}
+     title={post?.title ?? fallbackCard?.title ?? "Blog Article | TOPKLICKZ"}
      description={blog?.seo?.description ?? undefined}
 >
      <Header navbar={site?.navbar} />
      <BlogDetail
-          title={post?.title ?? undefined}
-          heroImage={post?.coverImage ?? undefined}
-          heroImageAlt={post?.title ?? undefined}
+          title={post?.title ?? fallbackCard?.title ?? undefined}
+          heroImage={post?.coverImage ?? fallbackCard?.image ?? undefined}
+          heroImageAlt={post?.title ?? fallbackCard?.imageAlt ?? undefined}
      >
-          {Content && <Content />}
+          {Content ? <Content /> : description && <p>{description}</p>}
      </BlogDetail>
      <AboutCtc />
       <Footer footer={site?.footer} />

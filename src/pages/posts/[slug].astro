@@ -7,6 +7,7 @@ import AboutCtc from '../../components/AboutCtc.astro';
 import BlogDetail from '../../components/blog/BlogDetail.astro';
 import { createReader } from '@keystatic/core/reader';
 import config from '../../../keystatic.config';
+import { cleanPreviewText } from '../../lib/text';
 
 export const prerender = true;
 
@@ -26,7 +27,7 @@ const Content = entry ? (await render(entry)).Content : undefined;
 const nonEmpty = (value?: string | null) => value?.trim() || undefined;
 
 const displayTitle = nonEmpty(card?.title) ?? nonEmpty(post?.title) ?? 'Blog Article';
-const displayDescription = nonEmpty(card?.description);
+const displayDescription = cleanPreviewText(card?.description);
 const displayImage = card?.image ?? post?.coverImage ?? undefined;
 const displayImageAlt = nonEmpty(card?.imageAlt) ?? displayTitle;
 
@@ -51,7 +52,9 @@ export async function getStaticPaths() {
 		heroImage={displayImage}
 		heroImageAlt={displayImageAlt}
 	>
-		{Content && <Content />}
+		{Content ? <Content /> : displayDescription && (
+			<p>{displayDescription}</p>
+		)}
 	</BlogDetail>
 	<AboutCtc />
 	<Footer footer={site?.footer} />

@@ -10,15 +10,23 @@ import BlogCard from "../components/blog/BlogCard.astro";
 import LatestBlog from "../components/blog/LatestBlog.astro";
 import Newsletter from "../components/blog/Newsletter.astro";
 import AboutCtc from "../components/AboutCtc.astro";
+import { cleanPreviewText } from "../lib/text";
 const reader = createReader(process.cwd(), config);
 const site = await reader.singletons.site.read();
 const blog = await reader.singletons.blog.read();
 const allPostEntries = await getCollection("posts");
 
-const featuredPostSlug = blog?.featuredPost?.post;
-const featuredPost = featuredPostSlug
-	? await reader.collections.posts.read(featuredPostSlug)
+const configuredFeaturedPostSlug = blog?.featuredPost?.post;
+const configuredFeaturedPost = configuredFeaturedPostSlug
+	? await reader.collections.posts.read(configuredFeaturedPostSlug)
 	: null;
+const fallbackFeaturedCard = blog?.latestInsights?.posts?.[0];
+const featuredPostSlug = configuredFeaturedPost
+	? configuredFeaturedPostSlug
+	: fallbackFeaturedCard?.slug;
+const featuredPost = configuredFeaturedPost ?? (fallbackFeaturedCard?.slug
+	? await reader.collections.posts.read(fallbackFeaturedCard.slug)
+	: null);
 
 const latestPostEntries = await Promise.all(
 	(blog?.latestInsights?.posts ?? []).map((card) =>
@@ -36,7 +44,7 @@ const configuredInsights = latestPostEntries
 		imageAlt: card.imageAlt || post?.title || card.title || card.slug,
 		category: card.badge || "NEWS",
 		title: card.title || post?.title || card.slug,
-		description: card.description || "",
+		description: cleanPreviewText(card.description),
 		date: "",
 		readTime: "",
 		link: `/posts/${card.slug}`,
@@ -78,7 +86,7 @@ const insightPosts = [...configuredInsights, ...automaticInsights];
 		viewAllText={blog?.latestInsights?.viewAllText}
 		viewAllLink={blog?.latestInsights?.viewAllLink}
 		insights={insightPosts}
-	/>
+	/>  
 	<Newsletter
 		image={blog?.newsletter?.image ?? undefined}
 		title={blog?.newsletter?.title ?? undefined}
@@ -89,4 +97,4 @@ const insightPosts = [...configuredInsights, ...automaticInsights];
     <AboutCtc />
     <Footer footer={site?.footer} />
 </Layout>
- 
+
