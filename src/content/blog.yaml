@@ -51,6 +51,85 @@ latestInsights:
         traffic had quietly dropped 20% over six months. Nothing had changed on
         her site. No algorithm penalty, no technical issue, nothing her SEO
         dashboard was flagging.&nbsp;
+    - slug: four-post
+      image: /uploads/blog/cards/latestInsights/posts/3/image.webp
+      imageAlt: AI Is Not a Strategy. It’s Your Assistant.
+      badge: NEWS
+      title: AI Is Not a Strategy. It’s Your Assistant.
+      description: >-
+        Everywhere you look, people are saying the same thing: “We need an AI
+        strategy.”
+    - slug: five-post
+      image: /uploads/blog/cards/latestInsights/posts/4/image.webp
+      imageAlt: 'Social And Ethical Marketing: Essence, Goals, Features'
+      badge: NEWS
+      title: 'Social And Ethical Marketing: Essence, Goals, Features'
+      description: >-
+        Socio-ethical marketing is one of the concepts of marketing, which
+        consists in the fact that in addition to the traditional desire for
+        profit and emphasis on meeting the needs of customers, the interests of
+        the well-being of society and the positive impact of products on the
+        environment are at the heart of the company’s policy.
+    - slug: six-post
+      image: /uploads/blog/cards/latestInsights/posts/5/image.jpg
+      imageAlt: Top 7 AI Tools for Reverse Image Search in 2026
+      badge: NEWS
+      title: Top 7 AI Tools for Reverse Image Search in 2026
+      description: >
+        AI reverse image search has emerged as a necessity in the increasingly
+        digital world we live in. These AI tools are incredibly valuable,
+        whether you are a marketer checking content for fakes, a researcher
+        looking for an image’s source, or even just a curious individual
+        searching for the backstory of a photo. In 2025, the sophistication of
+        the AI image search engines will already be providing accuracy, speed,
+        and ease of use. In this article, we’ll discuss the top five AI tools
+        for reverse image search to explore this year.
+    - slug: seven-post
+      image: /uploads/blog/cards/latestInsights/posts/6/image.webp
+      imageAlt: The Complete Local SEO Checklist
+      badge: NEWS
+      title: The Complete Local SEO Checklist
+      description: >
+        Running a restaurant has become a really overwhelming competition,
+        especially in today’s era dominated by online reviews and user
+        experience. It is a time when everybody eats with their eyes open and
+        optimize their local SEO.
+    - slug: eight-post
+      image: /uploads/blog/cards/latestInsights/posts/7/image.webp
+      imageAlt: What’s Next for Search Engine Marketing in 2025?
+      badge: NEWS
+      title: What’s Next for Search Engine Marketing in 2025?
+      description: >
+        Search Engine Marketing (SEM) has evolved rapidly over the years,
+        shaping the way businesses reach their audience online. With
+        advancements in artificial intelligence, automation, and data analytics,
+        the future of SEM promises to be even more dynamic. As businesses strive
+        to stay ahead, it is crucial to understand emerging trends, potential
+        challenges, and the opportunities that lie ahead.
+    - slug: nine-post
+      image: /uploads/blog/cards/latestInsights/posts/8/image.webp
+      imageAlt: 'AEO vs SEO: What’s the Difference and Why It Matters in 2025'
+      badge: NEWS
+      title: 'AEO vs SEO: What’s the Difference and Why It Matters in 2025'
+      description: >
+        In today’s digital world, **SEO** and **AEO** are two important
+        strategies that help businesses get found online. **SEO (Search Engine
+        Optimization)** helps websites rank higher on Google and other search
+        engines, while **AEO (Answer Engine Optimization)** focuses on making
+        content easy for AI assistants like Google Assistant, Siri, and Alexa to
+        understand and provide direct answers.
+    - slug: ten-post
+      image: /uploads/blog/cards/latestInsights/posts/9/image.webp
+      imageAlt: 'SEO vs PPC: Which Is Best for Your Business?'
+      badge: NEWS
+      title: 'SEO vs PPC: Which Is Best for Your Business?'
+      description: >-
+        In the digital marketing world, businesses constantly struggle to
+        balance organic and paid strategies. The two dominant approaches, Search
+        Engine Optimization (SEO) and Pay-Per-Click (PPC), offer different
+        benefits. But which one is right for your business? In this blog, we
+        will explore the SEO vs PPC: Which One is Best for Your Business?, and
+        when to use each strategy for maximum impact.
 newsletter:
   title: Stay ahead of the curve.
   description: >+
