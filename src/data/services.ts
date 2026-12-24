@@ -205,7 +205,7 @@ export const servicePages: Record<string, ServicePageData> = {
   },
   "web-design-development": {
     slug: "web-design-development", number: "05", category: "Web Design & Development", title: "Web Design &", gradientTitle: "Development.",
-    description: "Your website should do more than look the part. It should guide visitors, make information easy to find, and turn interest into action. Whether you need a template-based website or a fully custom digital experience, we combine thoughtful design, smart technology, and solid development to create websites that are built to perform.", heroPrimaryCta: "HAVE A PROJECT IN MIND?", heroSecondaryCta: "EXPLORE OUR CAPABILITIES", compactHeroTitle: true, image: "/img/portfolioinner.png", imageAlt: "Web design and development project",
+    description: "Your website should do more than look the part. It should guide visitors, make information easy to find, and turn interest into action. Whether you need a template-based website or a fully custom digital experience, we combine thoughtful design, smart technology, and solid development to create websites that are built to perform.", heroPrimaryCta: "HAVE A PROJECT IN MIND?", heroSecondaryCta: "EXPLORE OUR CAPABILITIES", compactHeroTitle: true, image: "/uploads/services/services/items/4/image.png", imageAlt: "Web design and development project",
     cta: {
       title: "YOUR NEXT BIG IDEA DESERVES",
       highlight: "A BETTER WEBSITE.",
@@ -237,7 +237,7 @@ export const servicePages: Record<string, ServicePageData> = {
   },
   "creative-design": {
     slug: "creative-design", number: "06", category: "Creative Design", title: "Creative", gradientTitle: "Design.",
-    description: "Basic visuals? Not our thing. We create bold graphics, engaging edits, and motion-led content that give your brand a distinct look and a personality of its own. From everyday content to big campaign moments, we make sure your visuals catch the eye, hold attention, and leave something worth remembering.", heroPrimaryCta: "LET'S SEE YOUR VISION", heroSecondaryCta: "TAKE A LOOK AT OUR CREATIVE SIDE", image: "/img/ipl.png", imageAlt: "Creative design work",
+    description: "Basic visuals? Not our thing. We create bold graphics, engaging edits, and motion-led content that give your brand a distinct look and a personality of its own. From everyday content to big campaign moments, we make sure your visuals catch the eye, hold attention, and leave something worth remembering.", heroPrimaryCta: "LET'S SEE YOUR VISION", heroSecondaryCta: "TAKE A LOOK AT OUR CREATIVE SIDE", image: "/uploads/services/services/items/5/image.png", imageAlt: "Creative design work",
     cta: {
       title: "YOUR BRAND HAS A LOOK.",
       highlight: "LET'S MAKE IT UNMISSABLE.",
@@ -269,7 +269,7 @@ export const servicePages: Record<string, ServicePageData> = {
   },
   "photography-production": {
     slug: "photography-production", number: "07", category: "Photography & Production", title: "Photography &", gradientTitle: "Production.",
-    description: "The way your brand looks tells a story before a single word is read. We capture the details, people, products, and moments that bring your brand to life. From planned photoshoots to full-scale video production, we create visual content that feels authentic, looks polished, and gives people a closer look at what makes you different.", heroPrimaryCta: "HAVE A SHOOT IN MIND?", heroSecondaryCta: "EXPLORE OUR VISUAL WORK", compactHeroTitle: true, image: "/img/project.png", imageAlt: "Photography and production project",
+    description: "The way your brand looks tells a story before a single word is read. We capture the details, people, products, and moments that bring your brand to life. From planned photoshoots to full-scale video production, we create visual content that feels authentic, looks polished, and gives people a closer look at what makes you different.", heroPrimaryCta: "HAVE A SHOOT IN MIND?", heroSecondaryCta: "EXPLORE OUR VISUAL WORK", compactHeroTitle: true, image: "/uploads/services/services/items/6/image.png", imageAlt: "Photography and production project",
     cta: {
       title: "YOUR STORY DESERVES ",
       highlight: "TO BE SEEN.",

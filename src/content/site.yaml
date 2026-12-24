@@ -135,6 +135,7 @@ services:
         - Custom Website Development
         - SaaS Platforms
         - E-commerce Development
+      image: /uploads/services/services/items/4/image.png
       buttonText: EXPLORE THE BUILD
       buttonLink: /web-design-development
       buttonIcon: mdi:arrow-top-right
@@ -149,6 +150,7 @@ services:
         - Motion Graphics
         - 'Campaign Creatives '
         - Marketing Collaterals
+      image: /uploads/services/services/items/5/image.png
       buttonText: BEYOND THE BRIEF
       buttonLink: /creative-design
       buttonIcon: mdi:arrow-top-right
@@ -163,6 +165,7 @@ services:
         - Lifestyle Content
         - Commercial Films
         - Podcast Production
+      image: /uploads/services/services/items/6/image.png
       buttonText: 'TAKE THE SPOTLIGHT '
       buttonLink: /photography-production
       buttonIcon: mdi:arrow-top-right
