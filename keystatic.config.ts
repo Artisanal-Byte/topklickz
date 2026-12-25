@@ -645,6 +645,10 @@ export default config({
             label: "Email",
           }),
 
+          secondaryEmail: fields.text({
+            label: "Secondary Email",
+          }),
+
           phone: fields.text({
             label: "Phone",
           }),

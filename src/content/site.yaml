@@ -347,8 +347,9 @@ cta:
     icon: mdi:arrow-right
 footer:
   logo: /uploads/footer/footer/logo.png
-  email: hello@topklickz.com
-  phone: +91 XXXXX XXXXX
+  email: inquiry@topklickz.com
+  secondaryEmail: topklickz.in@gmail.com
+  phone: '+917990496601'
   address: Ahmedabad, India
   copyright: © 2026 TOPKLICKZ
   companyLinks:
@@ -366,6 +367,12 @@ footer:
     - title: Website Design
   socialLinks:
     - title: Instagram
-    - title: Instagram
+      href: https://www.instagram.com/top_klickz/
+    - title: WhatsApp
+      href: https://api.whatsapp.com/send/?phone=917990496601&text=Hello+Topklickz+Team+%21&type=phone_number&app_absent=0
+    - title: Facebook
+      href: https://www.facebook.com/topklickz.in/
+    - title: LinkedIn
+      href: https://www.linkedin.com/company/top-klickz/
   marqueeImage: /uploads/footer/footer/marqueeImage.png
   tagline: CLICK. GROW. RELISH.
