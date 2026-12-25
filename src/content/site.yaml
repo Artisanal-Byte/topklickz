@@ -196,27 +196,63 @@ work:
         Creating a premium hospitality experience through strategy, design and
         storytelling.
 trustedBrands:
-  title: THE BRANDS BEHIND
-  highlight: THE JOURNEY
+  title: THE BRANDS WE’RE PROUD TO
+  highlight: WORK WITH
   description: >
     Proud to work with brands that trust us to bring their ideas to life, build
     their presence and create something worth remembering.
   logos:
-    - image: /uploads/clients/trustedBrands/logos/0/image.png
+    - image: /img/client-logos/easypharmacy.png
+      alt: EasyPharmacy UK Logo
+    - image: /img/client-logos/nymora.png
+      alt: Nymora Logo
+    - image: /img/client-logos/ipl-colour.png
+      alt: Indian Pickleball Association Logo
+    - image: /img/client-logos/bainbridge-official.png
+      alt: Bainbridge Pickleball Club Logo
+    - image: /img/client-logos/neujin.svg
       alt: Neujin Solutions Logo
       url: https://neujinsolutions.com/
-    - image: /uploads/clients/trustedBrands/logos/1/image.png
-      alt: IPA Logo
-    - image: /uploads/clients/trustedBrands/logos/2/image.png
-      alt: Sawaca Enterprises Ltd Logo
+    - image: /img/client-logos/sawaca-colour.png
+      alt: Sawaca Enterprises Logo
       url: https://sawacaenterprises.com/
-    - image: /uploads/clients/trustedBrands/logos/3/image.png
-      alt: Mahaa Rajaa Logo
+    - image: /img/client-logos/mahaarajaa.png
+      alt: MahaaRajaa Logo
       url: https://mahaarajaa.life/
-    - image: /uploads/clients/trustedBrands/logos/4/image.png
-      alt: globofarm
-    - image: /uploads/clients/trustedBrands/logos/5/image.png
-      alt: veer prabhu
+    - image: /img/client-logos/globofarm-official.png
+      alt: Globofarm International Logo
+    - image: /img/client-logos/ecogreenz-visible.svg
+      alt: EcoGreenz Logo
+    - image: /img/client-logos/anand-niketan-official.png
+      alt: Anand Niketan Bopal Logo
+    - image: /img/client-logos/sattva-pediatric.png
+      alt: Sattva Pediatric Clinic Logo
+    - image: /img/client-logos/sai-finance-official.png
+      alt: SAI Finance Logo
+    - image: /img/client-logos/rajmeen-agrotech.png
+      alt: Rajmeen Agrotech Logo
+    - image: /img/client-logos/helox-official.png
+      alt: Helox Power Logo
+    - image: /img/client-logos/design-mohalla.png
+      alt: Design Mohalla Logo
+    - image: /img/client-logos/afro-house.png
+      alt: Afro House Logo
+    - image: /img/client-logos/vr5.png
+      alt: VR5 Luxury Logo
+    - image: /img/client-logos/havoc.png
+      alt: Havoc Consultants Logo
+    - image: /img/client-logos/puru-patel-colour.png
+      alt: Puru Patel Logo
+    - image: /img/client-logos/s2it.png
+      alt: S2IT Logo
+    - image: /img/client-logos/renukrish-colour.png
+      alt: Renukrish Cafe and Kitchen Logo
+    - image: /img/client-logos/veer-colour.png
+      alt: Veer Prabhu Developers Logo
+    - image: /img/client-logos/navdurga-rice-mill.png
+      alt: Navdurga Rice Mill Logo
+    - image: /img/client-logos/sunbeach-transparent.png
+      alt: SunBeach Wear Logo
 testimonials:
   title: 'Real Experiences from '
   highlight: Our Clients

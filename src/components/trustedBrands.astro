@@ -68,8 +68,8 @@ const { trustedBrands } = Astro.props;
                       href={logo.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="absolute left-1/2 top-1/2 grid h-16 w-16 place-items-center rounded-full transition duration-200 [transform:translate(-50%,-50%)_rotate(var(--orbit-angle))_translateY(calc(var(--orbit-radius)*-1))] hover:z-[2] hover:scale-110 hover:drop-shadow-[0_8px_12px_rgba(83,66,214,0.2)] focus-visible:outline-2 focus-visible:outline-violet-700 focus-visible:outline-offset-4 sm:h-[clamp(48px,5.8vw,54px)] sm:w-[clamp(48px,5.8vw,54px)]"
-                      style={`--orbit-angle: ${orbit.offset + index * 180}deg`}
+                      class="absolute left-1/2 top-1/2 grid h-12 w-12 place-items-center rounded-full transition duration-200 [transform:translate(-50%,-50%)_rotate(var(--orbit-angle))_translateY(calc(var(--orbit-radius)*-1))] hover:z-[2] hover:scale-110 hover:drop-shadow-[0_8px_12px_rgba(83,66,214,0.2)] focus-visible:outline-2 focus-visible:outline-violet-700 focus-visible:outline-offset-4 sm:h-[clamp(48px,5.8vw,54px)] sm:w-[clamp(48px,5.8vw,54px)]"
+                      style={`--orbit-angle: ${orbit.offset + index * 45}deg`}
                       aria-label={logo.alt}
                     >
                       <span class="grid h-full w-full place-items-center p-[3px]">
@@ -101,7 +101,7 @@ const { trustedBrands } = Astro.props;
         </div>
       </div>
     </div>
-  </div>
+  </div> 
 
   <!-- Full-width Bottom Gradient Border -->
   <div
