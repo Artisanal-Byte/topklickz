@@ -69,7 +69,7 @@ const site = await reader.singletons.site.read();
   />
   <SelectedWorkBrandStrategy />
   <StatsStripBrandStrategy />
-  <BrandsBrandStrategy />
+  <BrandsBrandStrategy brandKeys={service.brandKeys} />
   <FaqBrandStrategy faqs={service.faqs} />
   <BrandPhilosophy />
 

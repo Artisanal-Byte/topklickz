@@ -1,49 +1,46 @@
 ---
 interface Brand {
+	key: string;
 	name: string;
 	image: string;
 }
 
-const brands: Brand[] = [
-	{
-		name: "Nymora",
-		image: "/img/bb.png",
-	},
-	{
-		name: "Afro House",
-		image: "/img/ab.png",
-	},
-	{
-		name: "Veer Prabhu",
-		image: "/img/gf.png",
-	},
-	{
-		name: "Brand 04",
-		image: "/img/Layer_1 2.png",
-	},
-	{
-		name: "Sawaca",
-		image: "/img/neujin.png",
-	},
-	{
-		name: "Brand 06",
-		image: "/img/neulearn.png",
-	},
-	{
-		name: "Artisanal Byte",
-		image: "/img/veer.png",
-	},
-	{
-		name: "Brand 08",
-		image: "/img/Vector.png",
-	},
-	
+const brandCatalog: Brand[] = [
+	{ key: "easypharmacy", name: "EasyPharmacy UK", image: "/img/client-logos/easypharmacy.png" },
+	{ key: "nymora", name: "Nymora", image: "/img/client-logos/nymora.png" },
+	{ key: "ipa", name: "Indian Pickleball Association", image: "/img/client-logos/ipl-colour.png" },
+	{ key: "bainbridge", name: "Bainbridge Pickleball Club", image: "/img/client-logos/bainbridge-official.png" },
+	{ key: "neujin", name: "Neujin Solutions", image: "/img/client-logos/neujin.svg" },
+	{ key: "sawaca", name: "Sawaca Enterprises", image: "/img/client-logos/sawaca-colour.png" },
+	{ key: "mahaarajaa", name: "MahaaRajaa", image: "/img/client-logos/mahaarajaa.png" },
+	{ key: "globofarm", name: "Globofarm International", image: "/img/client-logos/globofarm-official.png" },
+	{ key: "ecogreenz", name: "EcoGreenz", image: "/img/client-logos/ecogreenz-visible.svg" },
+	{ key: "anandNiketan", name: "Anand Niketan Bopal", image: "/img/client-logos/anand-niketan-official.png" },
+	{ key: "sattva", name: "Sattva Pediatric Clinic", image: "/img/client-logos/sattva-pediatric.png" },
+	{ key: "saiFinance", name: "SAI Finance", image: "/img/client-logos/sai-finance-official.png" },
+	{ key: "rajmeen", name: "Rajmeen Agrotech", image: "/img/client-logos/rajmeen-agrotech.png" },
+	{ key: "helox", name: "Helox Power", image: "/img/client-logos/helox-official.png" },
+	{ key: "designMohalla", name: "Design Mohalla", image: "/img/client-logos/design-mohalla.png" },
+	{ key: "afro", name: "Afro House", image: "/img/client-logos/afro-house.png" },
+	{ key: "vr5", name: "VR5 Luxury", image: "/img/client-logos/vr5.png" },
+	{ key: "havoc", name: "Havoc Consultants", image: "/img/client-logos/havoc.png" },
+	{ key: "puruPatel", name: "Puru Patel", image: "/img/client-logos/puru-patel-colour.png" },
+	{ key: "s2it", name: "S2IT", image: "/img/client-logos/s2it.png" },
+	{ key: "renukrish", name: "Renukrish Cafe and Kitchen", image: "/img/client-logos/renukrish-colour.png" },
+	{ key: "veerPrabhu", name: "Veer Prabhu Developers", image: "/img/client-logos/veer-colour.png" },
+	{ key: "nrm", name: "Navdurga Rice Mill", image: "/img/client-logos/navdurga-rice-mill.png" },
+	{ key: "sunbeachwear", name: "SunBeach Wear", image: "/img/client-logos/sunbeach-transparent.png" },
 ];
+
+const { brandKeys = ["nymora", "ipa", "afro", "nrm"] } = Astro.props as { brandKeys?: string[] };
+const brands = brandKeys
+	.map((key) => brandCatalog.find((brand) => brand.key === key))
+	.filter((brand): brand is Brand => Boolean(brand));
 ---
 
 <section class="w-full bg-black">
 	<div
-		class="mx-auto max-w-4xl px-4 lg:px-8 lg:py-10 py-10"
+		class="mx-auto max-w-7xl px-4 py-10 sm:px-8 lg:px-12 lg:py-12"
 	>
 		<!-- Heading -->
 		<h2
@@ -63,48 +60,19 @@ const brands: Brand[] = [
 
 		<!-- Logos -->
 		<div
-			class="
-				mt-[30px]
-				grid
-				grid-cols-2
-				items-center
-				gap-x-8
-				gap-y-8
-				sm:grid-cols-3
-				md:grid-cols-5
-				lg:mt-[34px]
-				lg:grid-cols-8
-				lg:gap-x-[30px]
-			"
+			class:list={["brand-logo-grid mt-[34px]", brands.length <= 8 && "brand-logo-grid-single"]}
+			style={brands.length <= 8 ? `--brand-count: ${brands.length};` : undefined}
 		>
 			{
 				brands.map((brand) => (
 					<div
-						class="
-							group
-							flex
-							h-[42px]
-							w-full
-							items-center
-							justify-center
-						"
+						class="group flex h-[82px] w-full items-center justify-center"
 					>
 						<img
 							src={brand.image}
 							alt={brand.name}
 							loading="lazy"
-							class="
-								max-h-[34px]
-								max-w-[90px]
-								object-contain
-								opacity-90
-								transition-all
-								duration-300
-								group-hover:opacity-100
-								group-hover:scale-105
-								lg:max-h-[31px]
-								lg:max-w-[92px]
-							"
+							class="max-h-[56px] max-w-[150px] object-contain opacity-95 transition-all duration-300 group-hover:opacity-100 group-hover:scale-105 sm:max-h-[62px] sm:max-w-[165px]"
 						/>
 					</div>
 				))
@@ -112,3 +80,40 @@ const brands: Brand[] = [
 		</div>
 	</div>
 </section>
+
+<style>
+	.brand-logo-grid {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		column-gap: 0;
+		row-gap: 2rem;
+	}
+
+	.brand-logo-grid > div {
+		flex: 0 0 50%;
+	}
+
+	@media (min-width: 640px) {
+		.brand-logo-grid > div {
+			flex-basis: 33.333333%;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.brand-logo-grid > div {
+			flex-basis: 16.666667%;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.brand-logo-grid-single {
+			flex-wrap: nowrap;
+		}
+
+		.brand-logo-grid-single > div {
+			flex-basis: calc(100% / var(--brand-count));
+		}
+	}
+</style>

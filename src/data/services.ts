@@ -31,6 +31,7 @@ export interface ServicePageData {
   deliverables: { number: string; title: string }[];
   deliverablesDescription: string;
   whatYouGetHeading?: string;
+  brandKeys?: string[];
   faqs: { question: string; answer: string }[];
 }
 
@@ -67,6 +68,7 @@ export const servicePages: Record<string, ServicePageData> = {
     ]),
     deliverablesDescription: "A clear, actionable set of deliverables that gives your team everything needed to build and grow with confidence.",
     deliverables: ["Brand Strategy Document", "Positioning Statement", "Core Messaging Framework", "Brand Voice Guidelines", "Audience Personas", "Competitive Landscape Report", "Brand Architecture Map", "Customer Journey Map"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["nymora", "ipa", "afro", "nrm"],
     faqs: [
       { question: "What makes your brand strategy different?", answer: "Our approach combines research, positioning, messaging and creative thinking to build a strategy that is practical, distinctive and aligned with your business goals." },
       { question: "How long does a brand strategy project take?", answer: "Most brand strategy engagements take several weeks depending on the scope, complexity and level of research required." },
@@ -99,6 +101,7 @@ export const servicePages: Record<string, ServicePageData> = {
       { number: "05", title: "Make It Consistent", description: "We put the rules and assets in one place, so your team knows what goes where and how everything should look. Consistency gets easier when everyone’s on the same page." },
     ]),
     whatYouGetHeading: "Everything you need to bring your brand together.", deliverablesDescription: "The strategy, visuals, and brand assets to show up consistently and make every touchpoint feel connected.", deliverables: ["Brand Strategy Document", "Brand Positioning", "Logo & Visual Identity", "Colour & Typography System", "Brand Collaterals", "Brand Guidelines", "Digital Brand Assets", "Organised Asset Handover"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["nymora", "ipa", "afro", "nrm"],
     faqs: [
       { question: "Do you create a logo from scratch?", answer: "Yes. We build identity systems around the right idea, including the logo, typography, colour and supporting visual language." },
       { question: "Can you work with an existing logo?", answer: "Yes. We can refine, extend or systemise an existing identity when the foundations are worth keeping." },
@@ -132,6 +135,7 @@ export const servicePages: Record<string, ServicePageData> = {
       { number: "05", title: "Keep Improving What Works", description: "We track rankings, organic traffic, search visibility, and other meaningful signals to understand what’s working and where the next opportunity lies." },
     ]),
     whatYouGetHeading: "Everything Working Together to Get Your Brand Noticed.", deliverablesDescription: "A connected search strategy that covers your website, your content, and your wider online presence, with clear priorities and progress you can track.", deliverables: ["SEO Audit & Action Plan", "Keyword Research", "On-Page Optimisation", "Technical SEO", "Answer Engine Optimisation", "Generative Engine Optimisation", "Link Building", "Local SEO", "Performance Tracking & Reporting"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["neujin", "ecogreenz", "saiFinance"],
     faqs: [
       { question: "How is AI visibility different from SEO?", answer: "SEO helps you appear in search results; AI visibility also considers how answer engines understand, summarise and recommend your brand." },
       { question: "How quickly will we see results?", answer: "Timelines vary by market and starting point, but we focus on early technical wins while building sustainable long-term visibility." },
@@ -164,6 +168,7 @@ export const servicePages: Record<string, ServicePageData> = {
       { number: "05", title: "FOLLOW THE SIGNALS", description: "We look beyond likes to understand what's actually connecting with people, then use those insights to make the next round better." },
     ]),
     whatYouGetHeading: "A Social Presence with a Plan Behind It.", deliverablesDescription: "A clear content direction, creative assets, and a strategy to help your brand stay relevant, connect with its audience, and keep improving.", deliverables: ["Social Media Strategy", "Content Calendar", "Content Pillars & Creative Direction", "Posts, Reels & Carousel Creatives", "Influencer Campaign Planning", "Trend & Culture Insights", "Audience Engagement Support", "Performance Tracking & Reporting"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["nymora", "easypharmacy", "bainbridge", "veerPrabhu", "neujin", "sawaca", "mahaarajaa", "globofarm", "anandNiketan", "afro", "renukrish"],
     faqs: [
       { question: "Which platforms do you work on?", answer: "We choose platforms based on your audience and goals, with experience across Instagram, LinkedIn, YouTube, TikTok and more." },
       { question: "Do you create the content too?", answer: "Yes. We can provide strategy, concepts, copy, design direction, production and publishing support depending on the engagement." },
@@ -196,6 +201,7 @@ export const servicePages: Record<string, ServicePageData> = {
       { number: "05", title: "DOUBLE DOWN ON WHAT WORKS", description: "We keep an eye on the numbers, cut what isn't delivering, and put more focus on the campaigns showing real potential." },
     ]),
     whatYouGetHeading: "Less Guesswork. More Focus on Performance.", deliverablesDescription: "The right mix of planning, creative, targeting, and optimisation to help your paid marketing perform better.", deliverables: ["Performance Marketing Strategy", "Google Search & Display Ads", "Meta Advertising", "Audience & Keyword Research", "Ad Creatives & Copywriting", "Lead Generation", "Conversion Tracking Setup", "Landing Page Optimisation", "Retargeting Setup", "Performance Analysis & Reporting"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["easypharmacy", "nymora", "anandNiketan", "bainbridge", "afro"],
     faqs: [
       { question: "Which ad platforms do you manage?", answer: "We work across Google, Meta and other relevant platforms based on where your audience converts best." },
       { question: "What budget do we need to start?", answer: "The right starting budget depends on your market and goals. We recommend a testable level that can produce useful learning." },
@@ -228,6 +234,7 @@ export const servicePages: Record<string, ServicePageData> = {
       { number: "05", title: "READY, SET, LAUNCH", description: "Before going live, we put everything through its paces. From mobile responsiveness to loading speed and functionality, we fine-tune the details for a smooth launch." },
     ]),
     whatYouGetHeading: "Everything Under the Hood and Everything on the Screen.", deliverablesDescription: "A well-designed digital experience backed by the right technology, functionality, and performance essentials.", deliverables: ["Website Planning & Architecture", "UI/UX Design", "Responsive Web Design", "Template-Based Websites", "Custom Website Development", "SaaS Platform Development", "E-commerce Solutions", "API & Third-Party Integrations", "Speed & Performance Optimisation", "Testing & Deployment"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["mahaarajaa", "globofarm", "easypharmacy", "ecogreenz", "sawaca", "helox", "neujin", "anandNiketan", "sattva", "saiFinance", "rajmeen", "designMohalla", "afro", "vr5", "havoc", "puruPatel", "s2it", "sunbeachwear"],
     faqs: [
       { question: "Do you design and develop websites in-house?", answer: "Yes. Our design and development process is connected from the start so the final experience is both beautiful and buildable." },
       { question: "Can you work with our existing CMS?", answer: "Usually, yes. We can work with your existing stack or recommend a better fit based on your team and content needs." },
@@ -260,6 +267,7 @@ export const servicePages: Record<string, ServicePageData> = {
       { number: "05", title: "READY FOR THE REAL WORLD", description: "We get the final files sorted, adapt them to the right formats, and make sure every creative is ready for its intended platform or placement." },
     ]),
     whatYouGetHeading: "The Visuals. The Edits. The Whole Creative Package.", deliverablesDescription: "Everything you need to keep your brand looking fresh, communicating clearly, and showing up with a consistent visual identity.", deliverables: ["Graphic Design", "Social Media Creatives", "Video Editing", "Motion Graphics & Animation", "Campaign Concepts & Visuals", "Digital Advertising Creatives", "Presentations & Brochures", "Flyers, Posters & Banners", "Promotional Materials", "Print & Digital-Ready Artwork"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["easypharmacy", "nymora", "ipa", "bainbridge", "neujin", "sawaca", "mahaarajaa", "globofarm", "ecogreenz", "anandNiketan", "sattva", "saiFinance", "rajmeen", "helox", "designMohalla", "afro", "vr5", "havoc", "puruPatel", "s2it", "renukrish", "veerPrabhu", "nrm", "sunbeachwear"],
     faqs: [
       { question: "What kind of creative work do you make?", answer: "We create campaign concepts, social assets, motion graphics, video edits, presentations and marketing collateral." },
       { question: "Can you work from an existing brand identity?", answer: "Yes. We can work within your current system or help evolve it when the creative needs more room to perform." },
@@ -292,6 +300,7 @@ export const servicePages: Record<string, ServicePageData> = {
       { number: "05", title: "READY FOR THE SPOTLIGHT", description: "We prepare the final visuals in the required formats and resolutions, ready for websites, social platforms, campaigns, and other brand touchpoints." },
     ]),
     whatYouGetHeading: "MADE TO CAPTURE. CREATED TO CONNECT.", deliverablesDescription: "From shoot planning to polished final outputs, everything is tailored to the story you're telling and where the content will be used.", deliverables: ["Creative Concepts & Shoot Planning", "Brand & Product Imagery", "Lifestyle & Behind-the-Scenes Content", "Professional Photo Editing", "Commercial Video Production", "Brand Storytelling Films", "Podcast Recording Setup", "Podcast Audio & Video Edits", "Colour Correction & Grading", "Platform-Ready Visual Assets"].map((title, index) => ({ number: String(index + 1).padStart(2, "0"), title })),
+    brandKeys: ["mahaarajaa", "bainbridge", "afro", "renukrish", "ipa", "anandNiketan", "veerPrabhu"],
     faqs: [
       { question: "Do you handle the full production?", answer: "Yes. We can support the concept, pre-production, shoot, post-production and delivery as one connected process." },
       { question: "Can you work with our existing photographer or crew?", answer: "Yes. We can join an existing production team or bring the right specialists in for the brief." },
