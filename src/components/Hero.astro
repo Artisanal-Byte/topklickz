@@ -203,6 +203,7 @@ const youtubeSrc =
                     pointer-events-none
                     absolute
                     inset-0
+                    hero-video-viewport
                     overflow-hidden
                     bg-black
                 "
@@ -218,10 +219,7 @@ const youtubeSrc =
                         absolute
                         left-1/2
                         top-1/2
-                        h-[56.25vw]
-                        min-h-[30%]
-                        w-[177.77778vh]
-                        min-w-[110%]
+                        hero-video
                         -translate-x-1/2
                         -translate-y-1/2
                         scale-[1.04]
@@ -353,19 +351,34 @@ const youtubeSrc =
                 viewportHeight * 0.64;
 
             if (isMobile) {
-                startWidth =
-                    Math.max(
-                        viewportWidth - 32,
-                        280
-                    );
+                // Keep the card inside the viewport even on very narrow devices.
+                // The previous 280px minimum pushed the video beyond the right edge.
+                const mobileInset = Math.min(
+                    16,
+                    Math.max(8, viewportWidth * 0.06)
+                );
+
+                startWidth = Math.max(
+                    viewportWidth - mobileInset * 2,
+                    0
+                );
 
                 startHeight = startWidth * heroMediaRatio;
 
-                startLeft = 16;
+                startLeft = mobileInset;
                 startCenterY =
                     viewportHeight -
                     startHeight / 2 -
                     18;
+
+                // On short phones the copy can be taller than the viewport.
+                // Let the video start after the CTA instead of covering it.
+                const minimumMediaTop =
+                    copy.offsetTop + copy.offsetHeight + 24;
+                startCenterY = Math.max(
+                    startCenterY,
+                    minimumMediaTop + startHeight / 2
+                );
             }
             else if (isTablet) {
                 startWidth =

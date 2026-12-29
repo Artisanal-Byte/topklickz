@@ -20,6 +20,8 @@
 html,
 body {
   width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
   scrollbar-width: none;
 }
 
@@ -32,6 +34,19 @@ body::-webkit-scrollbar {
 
 body {
   overflow-x: clip;
+}
+
+/* Keep the YouTube embed cropped to the hero card at every aspect ratio. */
+.hero-video {
+  width: max(100%, calc(100% * 16 / 9));
+  height: max(100%, calc(100% * 9 / 16));
+  max-width: none;
+  clip-path: inset(0);
+}
+
+.hero-video-viewport {
+  contain: strict;
+  overflow: clip;
 }
 
 .gradient-bg {

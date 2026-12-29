@@ -17,7 +17,7 @@ const pages = Array.from(
       <span class="gradient-text"> {testimonials.highlight}</span>
     </h2>
 
-    <div class="relative mt-8" data-testimonial-carousel>
+    <div class="relative mt-8 overflow-hidden" data-testimonial-carousel>
       <div
         class="relative overflow-hidden transition-[height] duration-500 ease-out"
         data-testimonial-viewport
@@ -157,13 +157,16 @@ const pages = Array.from(
 
     const setActivePage = (nextIndex) => {
       activeIndex = nextIndex;
+      const isLargeScreen = window.matchMedia("(min-width: 1024px)").matches;
 
       pages.forEach((page, index) => {
         const isActive = index === activeIndex;
         page.style.opacity = isActive ? "1" : "0";
         page.style.transform = isActive
           ? "translate3d(0, 0, 0)"
-          : "translate3d(32px, 0, 0)";
+          : isLargeScreen
+            ? "translate3d(32px, 0, 0)"
+            : "translate3d(0, 0, 0)";
         page.style.pointerEvents = isActive ? "auto" : "none";
         page.style.position = isActive ? "relative" : "absolute";
         page.style.inset = isActive ? "auto" : "0";
