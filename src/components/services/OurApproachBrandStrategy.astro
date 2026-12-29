@@ -26,7 +26,7 @@ const { steps, heading, intro } = Astro.props;
         : "block",
     ]}>
       <h2 class:list={[
-        "max-w-[620px] font-clash text-[40px] font-semibold leading-[0.99] tracking-[-0.045em] text-balance text-black lg:text-[54px]",
+        "max-w-[620px] font-clash text-[32px] font-semibold leading-[1.02] tracking-[-0.045em] text-balance text-black md:text-[36px] lg:text-[42px]",
         intro ? "max-w-[540px]" : "max-w-none",
       ]}>{heading}</h2>
       {intro && <p class="max-w-[520px] font-geist text-[16px] leading-[1.55] tracking-[-0.015em] text-[#222222] lg:text-[20px] lg:leading-[1.5]">{intro}</p>}
@@ -37,7 +37,7 @@ const { steps, heading, intro } = Astro.props;
         <div class="relative grid grid-cols-1 gap-3 py-4 md:grid-cols-[45px_minmax(180px,0.8fr)_minmax(260px,1fr)] md:gap-x-7 lg:grid-cols-[70px_310px_minmax(330px,1fr)] lg:items-start lg:gap-x-[38px] lg:py-5">
           <div class="absolute left-0 top-0 h-px w-full bg-[linear-gradient(90deg,#FFB547_0%,#FF5B53_32%,#E12CA8_64%,#6F48F5_100%)]"></div>
           <div class="font-clash text-[24px] font-extralight leading-none">{step.number}</div>
-          <h3 class="font-clash text-[22px] font-medium leading-[1.1] tracking-[-0.03em] text-[#0B0B0B] lg:text-[25px]">{step.title}</h3>
+          <h3 class="font-clash text-[18px] font-medium leading-[1.1] tracking-[-0.03em] text-[#0B0B0B] md:text-[20px] lg:text-[22px]">{step.title}</h3>
           <p class="w-full max-w-none font-geist text-[14px] leading-[1.55] text-[#010101] lg:text-[18px] lg:leading-[1.6]">{step.description}</p>
         </div>
       ))}
