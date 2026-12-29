@@ -202,33 +202,57 @@ trustedBrands:
     Proud to work with brands that trust us to bring their ideas to life, build
     their presence and create something worth remembering.
   logos:
-    - alt: EasyPharmacy UK Logo
-    - alt: Nymora Logo
-    - alt: Indian Pickleball Association Logo
-    - alt: Bainbridge Pickleball Club Logo
-    - alt: Neujin Solutions Logo
+    - image: /img/client-logos/easypharmacy.png
+      alt: EasyPharmacy UK Logo
+    - image: /img/client-logos/nymora.png
+      alt: Nymora Logo
+    - image: /img/client-logos/ipa-official-blue.png
+      alt: Indian Pickleball Association Logo
+    - image: /img/client-logos/bainbridge-official.png
+      alt: Bainbridge Pickleball Club Logo
+    - image: /img/client-logos/neujin.svg
+      alt: Neujin Solutions Logo
       url: https://neujinsolutions.com/
-    - alt: Sawaca Enterprises Logo
+    - image: /img/client-logos/sawaca-colour.png
+      alt: Sawaca Enterprises Logo
       url: https://sawacaenterprises.com/
-    - alt: MahaaRajaa Logo
+    - image: /img/client-logos/mahaarajaa.png
+      alt: MahaaRajaa Logo
       url: https://mahaarajaa.life/
-    - alt: Globofarm International Logo
-    - alt: EcoGreenz Logo
-    - alt: Anand Niketan Bopal Logo
-    - alt: Sattva Pediatric Clinic Logo
-    - alt: SAI Finance Logo
-    - alt: Rajmeen Agrotech Logo
-    - alt: Helox Power Logo
-    - alt: Design Mohalla Logo
-    - alt: Afro House Logo
-    - alt: VR5 Luxury Logo
-    - alt: Havoc Consultants Logo
-    - alt: Puru Patel Logo
-    - alt: S2IT Logo
-    - alt: Renukrish Cafe and Kitchen Logo
-    - alt: Veer Prabhu Developers Logo
-    - alt: Navdurga Rice Mill Logo
-    - alt: SunBeach Wear Logo
+    - image: /img/client-logos/globofarm-official.png
+      alt: Globofarm International Logo
+    - image: /img/client-logos/ecogreenz-official.webp
+      alt: EcoGreenz Logo
+    - image: /img/client-logos/anand-niketan-official.png
+      alt: Anand Niketan Bopal Logo
+    - image: /img/client-logos/sattva-pediatric.png
+      alt: Sattva Pediatric Clinic Logo
+    - image: /img/client-logos/sai-finance-official.png
+      alt: SAI Finance Logo
+    - image: /img/client-logos/rajmeen-agrotech.png
+      alt: Rajmeen Agrotech Logo
+    - image: /img/client-logos/helox-official.png
+      alt: Helox Power Logo
+    - image: /img/client-logos/design-mohalla.png
+      alt: Design Mohalla Logo
+    - image: /img/client-logos/afro-house.png
+      alt: Afro House Logo
+    - image: /img/client-logos/vr5.png
+      alt: VR5 Luxury Logo
+    - image: /img/client-logos/havoc.png
+      alt: Havoc Consultants Logo
+    - image: /img/client-logos/puru-patel-colour.png
+      alt: Puru Patel Logo
+    - image: /img/client-logos/s2it.png
+      alt: S2IT Logo
+    - image: /img/client-logos/renukrish-colour.png
+      alt: Renukrish Cafe and Kitchen Logo
+    - image: /img/client-logos/veer-colour.png
+      alt: Veer Prabhu Developers Logo
+    - image: /img/client-logos/navdurga-rice-mill.png
+      alt: Navdurga Rice Mill Logo
+    - image: /img/client-logos/sunbeach-transparent.png
+      alt: SunBeach Wear Logo
 testimonials:
   title: 'Real Experiences from '
   highlight: Our Clients
@@ -239,6 +263,7 @@ testimonials:
         to finish. They truly stand out as a top digital marketing agency and
         one of the best advertising agencies you  
       name: Keyur Patel
+      image: /img/client-logos/bainbridge-official.png
       designation: ' Owner - Bainbridge Pickleball Club LLP'
     - quote: >
         I strongly recommend "Topklickz-Digital Marketing Agency" for anyone
@@ -247,22 +272,26 @@ testimonials:
         final product that exceeds expectations. A big thanks to Topklickz, my
         new website now serves live as an effective platform for my business! 
       name: 'Neha Goyal '
+      image: /img/client-logos/design-mohalla.png
       designation: ' Owner - Designmohalla'
     - quote: >
         Recently got my website developed with Topklickz, and it turned out
         amazing! The entire team was super supportive throughout the process.
         Highly professional and efficient. 100% recommended! 
       name: 'Vanshita '
+      image: /img/client-logos/helox-official.png
       designation: Manager - Helox Power
     - quote: >
         Very good agency with wide range of services. Very knowledgeable people
         with great attitude towards work. Highly recommended for their services.
       name: Aalap Sharma
+      image: /img/client-logos/ipa-official-blue.png
       designation: Treasurer - Indian Pickleball Association
     - quote: >
         Great Work, Great Team, always ready to help and solve your problems.
         Happy to have such agency to work with.
       name: Zeel Salecha
+      image: /img/client-logos/ecogreenz-official.webp
       designation: 'Founder - Ecogreenz '
     - quote: >
         We got our website designed and developed by Topklickz, and we’re really
@@ -271,11 +300,13 @@ testimonials:
         Consultants. The team was responsive and easy to work with throughout
         the process. Highly recommended !!!
       name: M R Shah
+      image: /img/client-logos/havoc.png
       designation: Founder - Havoc consultants Pvt Ltd
     - quote: >
         Apurva at the Helm is pure Magic!!!Team is just Wowww, covered all Bases
         and super quick with all the changes suggested!!Highly Recommended💯
       name: Munil Shah
+      image: /img/client-logos/havoc.png
       designation: Havoc Consultants Pvt Ltd
 fieldNotes:
   title: 'The Klick '
