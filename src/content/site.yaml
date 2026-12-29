@@ -202,57 +202,33 @@ trustedBrands:
     Proud to work with brands that trust us to bring their ideas to life, build
     their presence and create something worth remembering.
   logos:
-    - image: /img/client-logos/easypharmacy.png
-      alt: EasyPharmacy UK Logo
-    - image: /img/client-logos/nymora.png
-      alt: Nymora Logo
-    - image: /img/client-logos/ipa-official-blue.png
-      alt: Indian Pickleball Association Logo
-    - image: /img/client-logos/bainbridge-official.png
-      alt: Bainbridge Pickleball Club Logo
-    - image: /img/client-logos/neujin.svg
-      alt: Neujin Solutions Logo
+    - alt: EasyPharmacy UK Logo
+    - alt: Nymora Logo
+    - alt: Indian Pickleball Association Logo
+    - alt: Bainbridge Pickleball Club Logo
+    - alt: Neujin Solutions Logo
       url: https://neujinsolutions.com/
-    - image: /img/client-logos/sawaca-colour.png
-      alt: Sawaca Enterprises Logo
+    - alt: Sawaca Enterprises Logo
       url: https://sawacaenterprises.com/
-    - image: /img/client-logos/mahaarajaa.png
-      alt: MahaaRajaa Logo
+    - alt: MahaaRajaa Logo
       url: https://mahaarajaa.life/
-    - image: /img/client-logos/globofarm-official.png
-      alt: Globofarm International Logo
-    - image: /img/client-logos/ecogreenz-official.webp
-      alt: EcoGreenz Logo
-    - image: /img/client-logos/anand-niketan-official.png
-      alt: Anand Niketan Bopal Logo
-    - image: /img/client-logos/sattva-pediatric.png
-      alt: Sattva Pediatric Clinic Logo
-    - image: /img/client-logos/sai-finance-official.png
-      alt: SAI Finance Logo
-    - image: /img/client-logos/rajmeen-agrotech.png
-      alt: Rajmeen Agrotech Logo
-    - image: /img/client-logos/helox-official.png
-      alt: Helox Power Logo
-    - image: /img/client-logos/design-mohalla.png
-      alt: Design Mohalla Logo
-    - image: /img/client-logos/afro-house.png
-      alt: Afro House Logo
-    - image: /img/client-logos/vr5.png
-      alt: VR5 Luxury Logo
-    - image: /img/client-logos/havoc.png
-      alt: Havoc Consultants Logo
-    - image: /img/client-logos/puru-patel-colour.png
-      alt: Puru Patel Logo
-    - image: /img/client-logos/s2it.png
-      alt: S2IT Logo
-    - image: /img/client-logos/renukrish-colour.png
-      alt: Renukrish Cafe and Kitchen Logo
-    - image: /img/client-logos/veer-colour.png
-      alt: Veer Prabhu Developers Logo
-    - image: /img/client-logos/navdurga-rice-mill.png
-      alt: Navdurga Rice Mill Logo
-    - image: /img/client-logos/sunbeach-transparent.png
-      alt: SunBeach Wear Logo
+    - alt: Globofarm International Logo
+    - alt: EcoGreenz Logo
+    - alt: Anand Niketan Bopal Logo
+    - alt: Sattva Pediatric Clinic Logo
+    - alt: SAI Finance Logo
+    - alt: Rajmeen Agrotech Logo
+    - alt: Helox Power Logo
+    - alt: Design Mohalla Logo
+    - alt: Afro House Logo
+    - alt: VR5 Luxury Logo
+    - alt: Havoc Consultants Logo
+    - alt: Puru Patel Logo
+    - alt: S2IT Logo
+    - alt: Renukrish Cafe and Kitchen Logo
+    - alt: Veer Prabhu Developers Logo
+    - alt: Navdurga Rice Mill Logo
+    - alt: SunBeach Wear Logo
 testimonials:
   title: 'Real Experiences from '
   highlight: Our Clients
@@ -262,7 +238,6 @@ testimonials:
         event extremely well. Their team's performance was excellent from start
         to finish. They truly stand out as a top digital marketing agency and
         one of the best advertising agencies you  
-      image: /img/client-logos/bainbridge-official.png
       name: Keyur Patel
       designation: ' Owner - Bainbridge Pickleball Club LLP'
     - quote: >
@@ -271,26 +246,22 @@ testimonials:
         design expertise, technical knowledge, and high end support results in a
         final product that exceeds expectations. A big thanks to Topklickz, my
         new website now serves live as an effective platform for my business! 
-      image: /img/client-logos/design-mohalla.png
       name: 'Neha Goyal '
       designation: ' Owner - Designmohalla'
     - quote: >
         Recently got my website developed with Topklickz, and it turned out
         amazing! The entire team was super supportive throughout the process.
         Highly professional and efficient. 100% recommended! 
-      image: /img/client-logos/helox-official.png
       name: 'Vanshita '
       designation: Manager - Helox Power
     - quote: >
         Very good agency with wide range of services. Very knowledgeable people
         with great attitude towards work. Highly recommended for their services.
-      image: /img/client-logos/ipa-official-blue.png
       name: Aalap Sharma
       designation: Treasurer - Indian Pickleball Association
     - quote: >
         Great Work, Great Team, always ready to help and solve your problems.
         Happy to have such agency to work with.
-      image: /img/client-logos/ecogreenz-official.webp
       name: Zeel Salecha
       designation: 'Founder - Ecogreenz '
     - quote: >
@@ -299,13 +270,11 @@ testimonials:
         right improvements, and built a clean and professional website for Havoc
         Consultants. The team was responsive and easy to work with throughout
         the process. Highly recommended !!!
-      image: /img/client-logos/havoc.png
       name: M R Shah
       designation: Founder - Havoc consultants Pvt Ltd
     - quote: >
         Apurva at the Helm is pure Magic!!!Team is just Wowww, covered all Bases
         and super quick with all the changes suggested!!Highly Recommended💯
-      image: /img/client-logos/havoc.png
       name: Munil Shah
       designation: Havoc Consultants Pvt Ltd
 fieldNotes:
@@ -408,7 +377,8 @@ footer:
     - title: Instagram
       href: https://www.instagram.com/top_klickz/
     - title: WhatsApp
-      href: https://api.whatsapp.com/send/?phone=917990496601&text=Hello+Topklickz+Team+%21&type=phone_number&app_absent=0
+      href: >-
+        https://api.whatsapp.com/send/?phone=917990496601&text=Hello+Topklickz+Team+%21&type=phone_number&app_absent=0
     - title: Facebook
       href: https://www.facebook.com/topklickz.in/
     - title: LinkedIn

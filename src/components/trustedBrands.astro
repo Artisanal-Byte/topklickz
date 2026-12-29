@@ -2,6 +2,9 @@
 import { Image } from "astro:assets";
 
 const { trustedBrands } = Astro.props;
+const logos = (trustedBrands?.logos ?? []).filter(
+  (logo) => typeof logo?.image === "string" && logo.image.trim().length > 0,
+);
 ---
 
 <section class="relative bg-white py-14">
@@ -61,7 +64,7 @@ const { trustedBrands } = Astro.props;
                 aria-hidden="true"
               ></span>
               {
-                trustedBrands.logos
+                logos
                   .filter((_, index) => index % 3 === ["inner", "middle", "outer"].indexOf(orbit.name))
                   .map((logo, index) => (
                     <a
