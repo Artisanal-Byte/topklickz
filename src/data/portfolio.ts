@@ -209,7 +209,7 @@ export const portfolioProjects: PortfolioProject[] = [
 		},
 	},
 	{
-		id: "ipa", client: "Indian Pickleball Association", title: "Indian Pickleball Association (IPA)", categories: ["branding", "digital"], image: "/img/ipl.png", year: "2023", link: "/work/ipa",
+		id: "ipa", client: "Indian Pickleball Association", title: "Indian Pickleball Association (IPA)", categories: ["branding", "digital"], image: "/img/client-logos/ipa-official-blue.png", year: "2023", link: "/work/ipa",
 		inner: {
 			subtitle: "Our work with IPA is about making its digital presence as active as the sport itself. We create social media graphics, develop creative content and support the association's communication around players, tournaments and important moments in pickleball.",
 			client: "Indian Pickleball Association",

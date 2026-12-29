@@ -10,7 +10,7 @@ const clientLogos = [
 	},
 	{
 		name: "Indian Pickleball Association",
-		image: "/img/client-logos/ipl-colour.png",
+		image: "/img/client-logos/ipa-official-blue.png",
 	},
 	{
 		name: "Bainbridge Pickleball Club",
@@ -36,7 +36,7 @@ const clientLogos = [
 	},
 	{
 		name: "EcoGreenz",
-		image: "/img/client-logos/ecogreenz-visible.svg",
+		image: "/img/client-logos/ecogreenz-official.webp",
 		surface: true,
 	},
 	{
@@ -216,7 +216,10 @@ const clientLogos = [
 									src={client.image}
 									alt={client.name}
 								loading="eager"
-									class="max-h-[54px] w-auto max-w-[145px] object-contain brightness-0 invert opacity-90 transition-all duration-300 hover:opacity-100"
+									class:list={[
+										"max-h-[54px] w-auto max-w-[145px] object-contain opacity-90 transition-all duration-300 hover:opacity-100",
+										!client.surface && client.name !== "Indian Pickleball Association" && "brightness-0 invert",
+									]}
 								/>
 							</div>
 						) : (

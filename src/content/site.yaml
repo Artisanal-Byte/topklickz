@@ -206,7 +206,7 @@ trustedBrands:
       alt: EasyPharmacy UK Logo
     - image: /img/client-logos/nymora.png
       alt: Nymora Logo
-    - image: /img/client-logos/ipl-colour.png
+    - image: /img/client-logos/ipa-official-blue.png
       alt: Indian Pickleball Association Logo
     - image: /img/client-logos/bainbridge-official.png
       alt: Bainbridge Pickleball Club Logo
@@ -221,7 +221,7 @@ trustedBrands:
       url: https://mahaarajaa.life/
     - image: /img/client-logos/globofarm-official.png
       alt: Globofarm International Logo
-    - image: /img/client-logos/ecogreenz-visible.svg
+    - image: /img/client-logos/ecogreenz-official.webp
       alt: EcoGreenz Logo
     - image: /img/client-logos/anand-niketan-official.png
       alt: Anand Niketan Bopal Logo
@@ -262,7 +262,7 @@ testimonials:
         event extremely well. Their team's performance was excellent from start
         to finish. They truly stand out as a top digital marketing agency and
         one of the best advertising agencies you  
-      image: /uploads/testimonials/testimonials/items/0/image.png
+      image: /img/client-logos/bainbridge-official.png
       name: Keyur Patel
       designation: ' Owner - Bainbridge Pickleball Club LLP'
     - quote: >
@@ -271,25 +271,26 @@ testimonials:
         design expertise, technical knowledge, and high end support results in a
         final product that exceeds expectations. A big thanks to Topklickz, my
         new website now serves live as an effective platform for my business! 
-      image: /uploads/testimonials/testimonials/items/1/image.png
+      image: /img/client-logos/design-mohalla.png
       name: 'Neha Goyal '
       designation: ' Owner - Designmohalla'
     - quote: >
         Recently got my website developed with Topklickz, and it turned out
         amazing! The entire team was super supportive throughout the process.
         Highly professional and efficient. 100% recommended! 
-      image: /uploads/testimonials/testimonials/items/2/image.png
+      image: /img/client-logos/helox-official.png
       name: 'Vanshita '
       designation: Manager - Helox Power
     - quote: >
         Very good agency with wide range of services. Very knowledgeable people
         with great attitude towards work. Highly recommended for their services.
-      image: /uploads/testimonials/testimonials/items/3/image.webp
+      image: /img/client-logos/ipa-official-blue.png
       name: Aalap Sharma
       designation: Treasurer - Indian Pickleball Association
     - quote: >
         Great Work, Great Team, always ready to help and solve your problems.
         Happy to have such agency to work with.
+      image: /img/client-logos/ecogreenz-official.webp
       name: Zeel Salecha
       designation: 'Founder - Ecogreenz '
     - quote: >
@@ -298,11 +299,13 @@ testimonials:
         right improvements, and built a clean and professional website for Havoc
         Consultants. The team was responsive and easy to work with throughout
         the process. Highly recommended !!!
+      image: /img/client-logos/havoc.png
       name: M R Shah
       designation: Founder - Havoc consultants Pvt Ltd
     - quote: >
         Apurva at the Helm is pure Magic!!!Team is just Wowww, covered all Bases
         and super quick with all the changes suggested!!Highly Recommended💯
+      image: /img/client-logos/havoc.png
       name: Munil Shah
       designation: Havoc Consultants Pvt Ltd
 fieldNotes:
