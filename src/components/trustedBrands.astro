@@ -3,8 +3,76 @@ import { Image } from "astro:assets";
 
 const { trustedBrands } = Astro.props;
 const logos = (trustedBrands?.logos ?? []).filter(
-  (logo) => typeof logo?.image === "string" && logo.image.trim().length > 0,
+  (logo) =>
+    typeof logo?.image === "string" &&
+    logo.image.trim().length > 0 &&
+    !/vidzooka/i.test(`${logo.alt ?? ""} ${logo.image}`),
 );
+
+const logoPlacements: Record<string, { left: string; top: string; width: string; height: string }> = {
+  "neujin.svg": { left: "10%", top: "9%", width: "17%", height: "8%" },
+  "mahaarajaa.png": { left: "48%", top: "4%", width: "15%", height: "10%" },
+  "afro-house.png": { left: "66%", top: "7%", width: "16%", height: "10%" },
+  "easypharmacy.png": { left: "43%", top: "17%", width: "17%", height: "8%" },
+  "globofarm-official.png": { left: "80%", top: "15%", width: "15%", height: "12%" },
+  "havoc.png": { left: "11%", top: "22%", width: "17%", height: "8%" },
+  "sattva-pediatric.png": { left: "45%", top: "27%", width: "17%", height: "9%" },
+  "neulearn.png": { left: "64%", top: "25%", width: "18%", height: "8%" },
+  "sai-finance-official.png": { left: "2%", top: "35%", width: "17%", height: "8%" },
+  "anand-niketan-official.png": { left: "85%", top: "35%", width: "13%", height: "10%" },
+  "design-mohalla.png": { left: "10%", top: "44%", width: "17%", height: "8%" },
+  "puru-patel-colour.png": { left: "27%", top: "43%", width: "14%", height: "8%" },
+  "navdurga-rice-mill.png": { left: "60%", top: "43%", width: "16%", height: "8%" },
+  "sawaca-colour.png": { left: "76%", top: "45%", width: "18%", height: "8%" },
+  "veer-colour.png": { left: "2%", top: "55%", width: "17%", height: "8%" },
+  "bainbridge-official.png": { left: "84%", top: "56%", width: "14%", height: "10%" },
+  "renukrish-colour.png": { left: "8%", top: "70%", width: "15%", height: "8%" },
+  "s2it.png": { left: "21%", top: "68%", width: "14%", height: "8%" },
+  "vr5.png": { left: "49%", top: "68%", width: "13%", height: "8%" },
+  "ipa-official-blue.png": { left: "68%", top: "68%", width: "18%", height: "8%" },
+  "nymora.png": { left: "11%", top: "84%", width: "17%", height: "7%" },
+  "helox-official.png": { left: "73%", top: "83%", width: "15%", height: "8%" },
+  "ecogreenz-official.webp": { left: "34%", top: "92%", width: "18%", height: "7%" },
+  "sunbeach-transparent.png": { left: "53%", top: "92%", width: "17%", height: "8%" },
+  "rajmeen-agrotech.png": { left: "33%", top: "92%", width: "15%", height: "7%" },
+};
+
+const logoOrder = [
+  "neujin.svg",
+  "mahaarajaa.png",
+  "afro-house.png",
+  "easypharmacy.png",
+  "globofarm-official.png",
+  "havoc.png",
+  "sattva-pediatric.png",
+  "neulearn.png",
+  "sai-finance-official.png",
+  "anand-niketan-official.png",
+  "design-mohalla.png",
+  "puru-patel-colour.png",
+  "navdurga-rice-mill.png",
+  "sawaca-colour.png",
+  "veer-colour.png",
+  "bainbridge-official.png",
+  "renukrish-colour.png",
+  "s2it.png",
+  "vr5.png",
+  "ipa-official-blue.png",
+  "nymora.png",
+  "helox-official.png",
+  "ecogreenz-official.webp",
+  "sunbeach-transparent.png",
+  "rajmeen-agrotech.png",
+];
+
+const orderedLogos = logoOrder
+  .map((key) => logos.find((logo) => logo.image.endsWith(`/${key}`)))
+  .filter((logo): logo is (typeof logos)[number] => Boolean(logo));
+const gridLogos = [
+  ...orderedLogos.slice(0, 12),
+  { image: "/uploads/logo/navbar/logo.png", alt: "Topklickz", center: true },
+  ...orderedLogos.slice(12),
+];
 ---
 
 <section class="relative bg-white py-14">
@@ -12,7 +80,7 @@ const logos = (trustedBrands?.logos ?? []).filter(
     <div
       class="grid grid-cols-1
     gap-12
-    lg:grid-cols-[1.7fr_1fr]
+    lg:grid-cols-2
     lg:items-center
     lg:gap-16"
     >
@@ -28,7 +96,7 @@ const logos = (trustedBrands?.logos ?? []).filter(
           >
             {" "}
             {trustedBrands.highlight}
-          </span>
+          </span> 
         </h2>
 
         <p
@@ -38,68 +106,50 @@ const logos = (trustedBrands?.logos ?? []).filter(
         </p>
       </div>
 
-      <!-- Animated Brand Orbit -->
-      <div class="group relative isolate mx-auto aspect-square w-full max-w-[350px] overflow-hidden sm:max-w-[520px]" aria-label="Brands trusted by Topklickz">
-        {
-          [
-            { name: "inner", offset: 0 },
-            { name: "middle", offset: 45 },
-            { name: "outer", offset: 90 },
-          ].map((orbit) => (
-            <div
-              class:list={[
-                "absolute inset-0 motion-safe:animate-spin motion-reduce:animate-none group-hover:[animation-play-state:paused]",
-                orbit.name === "inner" && "[--orbit-radius:clamp(32px,calc(50vw-64px),76px)] sm:[--orbit-radius:clamp(88px,11vw,124px)] [animation-duration:40s]",
-                orbit.name === "middle" && "[--orbit-radius:clamp(40px,calc(50vw-52px),104px)] sm:[--orbit-radius:clamp(122px,15vw,166px)] [animation-direction:reverse] [animation-duration:70s]",
-                orbit.name === "outer" && "[--orbit-radius:clamp(48px,calc(50vw-40px),132px)] sm:[--orbit-radius:clamp(158px,19vw,208px)] [animation-duration:100s]",
-              ]}
-              style={`animation-duration: ${orbit.name === "inner" ? "60s" : orbit.name === "middle" ? "90s" : "120s"}`}
-            > 
-              <span
-                class:list={[
-                  "absolute inset-[calc(50%_-_var(--orbit-radius))] rounded-full border",
-                  orbit.name === "middle" ? "border-dashed border-violet-600/25" : "border-violet-600/20",
-                  orbit.name === "outer" && "border-pink-500/20",
-                ]}
-                aria-hidden="true"
-              ></span>
-              {
-                logos
-                  .filter((_, index) => index % 3 === ["inner", "middle", "outer"].indexOf(orbit.name))
-                  .map((logo, index) => (
-                    <a
-                      href={logo.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="absolute left-1/2 top-1/2 grid h-12 w-12 place-items-center rounded-full transition duration-200 [transform:translate(-50%,-50%)_rotate(var(--orbit-angle))_translateY(calc(var(--orbit-radius)*-1))] hover:z-[2] hover:scale-110 hover:drop-shadow-[0_8px_12px_rgba(83,66,214,0.2)] focus-visible:outline-2 focus-visible:outline-violet-700 focus-visible:outline-offset-4 sm:h-[clamp(48px,5.8vw,54px)] sm:w-[clamp(48px,5.8vw,54px)]"
-                      style={`--orbit-angle: ${orbit.offset + index * 45}deg`}
-                      aria-label={logo.alt}
-                    >
-                      <span class="grid h-full w-full place-items-center p-[3px]">
-                        <Image
-                          src={logo.image}
-                          alt={logo.alt}
-                          width={180}
-                          height={90}
-                          loading="eager"
-                          class="h-full w-full object-contain drop-shadow-[0_4px_7px_rgba(27,21,58,0.12)]"
-                        />
-                      </span>
-                    </a>
-                  ))
-              }
-            </div>
-          ))
-        }
+      <!-- Static brand placement -->
+      <div class="relative mx-auto aspect-square w-full max-w-[560px] rounded-[18px] border border-black/5 bg-[#fafafa] p-5 shadow-[0_18px_50px_rgba(15,15,17,0.06)] sm:p-7" aria-label="Brands trusted by Topklickz">
+        <div class="relative h-full w-full">
+          {
+            logos.map((logo, index) => {
+              const key = logo.image.split("/").pop() ?? "";
+              const placement = logoPlacements[key] ?? {
+                left: `${8 + ((index * 31) % 80)}%`,
+                top: `${8 + ((index * 37) % 82)}%`,
+                width: "16%",
+                height: "8%",
+              };
 
-        <div class="absolute left-1/2 top-1/2 z-[1] grid h-[154px] w-[154px] -translate-x-1/2 -translate-y-1/2 place-items-center motion-safe:animate-pulse [animation-duration:12s] motion-reduce:animate-none sm:h-[clamp(52px,10vw,98px)] sm:w-[clamp(52px,10vw,98px)]">
+              return (
+              <a
+                href={logo.url}
+                target={logo.url ? "_blank" : undefined}
+                rel={logo.url ? "noopener noreferrer" : undefined}
+                class="group absolute grid place-items-center transition duration-200 hover:z-[2] hover:scale-105 hover:drop-shadow-[0_8px_12px_rgba(83,66,214,0.18)] focus-visible:z-[2] focus-visible:outline-2 focus-visible:outline-violet-700 focus-visible:outline-offset-4"
+                style={`left: ${placement.left}; top: ${placement.top}; width: ${placement.width}; height: ${placement.height};`}
+                aria-label={logo.alt}
+              >
+                <Image
+                  src={logo.image}
+                  alt={logo.alt}
+                  width={180}
+                  height={90}
+                  loading="eager"
+                  class="h-full w-full max-h-[50px] max-w-[86px] object-contain"
+                />
+              </a>
+              );
+            })
+          }
+        </div>
+
+        <div class="pointer-events-none absolute left-1/2 top-1/2 z-[1] grid h-[70px] w-[70px] -translate-x-1/2 -translate-y-1/2 place-items-center sm:h-[78px] sm:w-[78px]">
           <Image
             src="/uploads/logo/navbar/logo.png"
             alt="Topklickz"
             width={30}
             height={30}
             loading="eager"
-            class="h-[72%] w-[72%] object-contain"
+            class="h-full w-full object-contain"
           />
         </div>
       </div>

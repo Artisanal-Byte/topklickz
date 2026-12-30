@@ -213,6 +213,8 @@ trustedBrands:
     - image: /img/client-logos/neujin.svg
       alt: Neujin Solutions Logo
       url: https://neujinsolutions.com/
+    - image: /img/neulearn.png
+      alt: NeuLearn Logo
     - image: /img/client-logos/sawaca-colour.png
       alt: Sawaca Enterprises Logo
       url: https://sawacaenterprises.com/
