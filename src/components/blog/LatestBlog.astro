@@ -12,8 +12,6 @@ interface Insight {
 
 interface Props {
 	title?: string;
-	viewAllText?: string;
-	viewAllLink?: string;
 	insights?: Insight[];
 }
 
@@ -46,8 +44,6 @@ const defaultInsights: Insight[] = [
 
 const {
 	title = "Latest insights",
-	viewAllText = "View all insights",
-	viewAllLink = "/blog-inner",
 	insights = defaultInsights,
 } = Astro.props;
 ---
@@ -55,18 +51,10 @@ const {
 <section class="w-full bg-white py-12 lg:py-16">
 	<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
 		<!-- Header -->
-		<div class="mb-8 flex items-center justify-between">
+		<div class="mb-8">
 			<h2 class="text-[25px] font-semibold text-black">
 				{title}
 			</h2>
-
-			<a
-				href={viewAllLink}
-				class="flex items-center gap-3 text-[12px] font-medium text-black transition-opacity hover:opacity-60"
-			>
-				<span>{viewAllText}</span>
-				<span class="text-[20px] leading-none">→</span>
-			</a>
 		</div>
 
 		<!-- Cards -->

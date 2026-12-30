@@ -8,7 +8,6 @@ import config from "../../keystatic.config";
 import Footer from "../components/Footer.astro";
 import BlogCard from "../components/blog/BlogCard.astro";
 import LatestBlog from "../components/blog/LatestBlog.astro";
-import Newsletter from "../components/blog/Newsletter.astro";
 import AboutCtc from "../components/AboutCtc.astro";
 import { cleanPreviewText } from "../lib/text";
 const reader = createReader(process.cwd(), config);
@@ -83,17 +82,8 @@ const insightPosts = [...configuredInsights, ...automaticInsights];
 	/>
 	<LatestBlog
 		title={blog?.latestInsights?.title}
-		viewAllText={blog?.latestInsights?.viewAllText}
-		viewAllLink={blog?.latestInsights?.viewAllLink}
 		insights={insightPosts}
 	/>  
-	<Newsletter
-		image={blog?.newsletter?.image ?? undefined}
-		title={blog?.newsletter?.title ?? undefined}
-		description={blog?.newsletter?.description ?? undefined}
-		placeholder={blog?.newsletter?.placeholder ?? undefined}
-		buttonText={blog?.newsletter?.buttonText ?? undefined}
-	/>
     <AboutCtc />
     <Footer footer={site?.footer} />
 </Layout>
