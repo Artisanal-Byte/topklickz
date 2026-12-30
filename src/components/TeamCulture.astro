@@ -10,11 +10,10 @@ const { teamCulture } = Astro.props;
             <!-- Left Content -->
             <div>
                 <h2
-                    class="font-clash text-3xl font-semibold leading-[114%] tracking-normal uppercase sm:text-[36px] lg:text-[40px]"
+                    class="font-clash max-w-[760px] text-3xl font-semibold leading-[1.08] tracking-[-1px] uppercase sm:text-[32px] lg:text-[40px] lg:tracking-[-1px]"
                 >
-                    {teamCulture.title}
+                    <span class="block">{teamCulture.title}</span>
                     <span class="gradient-text">
-                        {" "}
                         {teamCulture.highlight}
                     </span>
                 </h2>
