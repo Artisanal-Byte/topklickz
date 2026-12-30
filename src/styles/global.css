@@ -105,6 +105,19 @@ body {
   vertical-align: baseline;
 }
 
+/* Consistent TOPKLICKZ gradient for inline/content hyperlinks. */
+.tk-gradient-link {
+  background-image: linear-gradient(90deg, #fec053 0%, #f2203e 33%, #b729a8 65%, #5342d6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-decoration-color: #d6248c;
+}
+
+.tk-gradient-link:hover {
+  text-decoration-color: #5342d6;
+}
+
 /* =========================================
    Gradient Expand Button
 ========================================= */

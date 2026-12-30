@@ -129,11 +129,23 @@ const {
     color: rgb(24 24 27 / 0.9);
   }
 
-  .article-content :global(a) {
-    color: #7c3aed;
+  .article-content :global(a),
+  .article-content :global(a strong),
+  .article-content :global(a em) {
+    background-image: linear-gradient(90deg, #fec053 0%, #f2203e 33%, #b729a8 65%, #5342d6 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
     text-decoration: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
+    text-decoration-color: #d6248c;
+  }
+
+  .article-content :global(a:hover),
+  .article-content :global(a:hover strong),
+  .article-content :global(a:hover em) {
+    text-decoration-color: #5342d6;
   }
 
   .article-content :global(ul),
