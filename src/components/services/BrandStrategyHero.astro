@@ -123,12 +123,15 @@ const {
                 </div>
 
                 <!-- Explore button -->
-                <a href={exploreLink} class="site-btn">
-                    <!-- Gradient circle -->
-                    <span class="h-[22px] w-[22px] gradient-bg rounded-full">
-                    </span>
+                <a
+                    href={exploreLink}
+                    class="group relative mt-7 inline-flex min-h-[54px] min-w-[260px] items-center justify-center gap-3 overflow-hidden rounded-full border border-[#F8BA57] bg-white py-[7px] pr-[22px] pl-[11px] font-clash text-[16px] font-medium leading-none no-underline transition-transform duration-300 hover:-translate-y-0.5 lg:mt-[37px] lg:min-h-[54px] lg:text-[18px]"
+                >
+                    <span
+                        class="absolute left-[11px] top-1/2 z-0 h-[28px] w-[28px] -translate-y-1/2 rounded-full gradient-bg transition-[left,width,height] duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:left-0 group-hover:h-full group-hover:w-full"
+                    ></span>
 
-                    <span>
+                    <span class="absolute inset-0 z-10 flex items-center justify-center pl-10 transition-colors duration-500 group-hover:text-white">
                         {exploreText}
                     </span>
                 </a>
