@@ -1,0 +1,24 @@
+<svg width="1600" height="1600" viewBox="0 0 1600 1600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(800 610) rotate(90) scale(520)">
+      <stop stop-color="#7A1234" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#101010" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="401" y1="252" x2="1198" y2="1052" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9945"/>
+      <stop offset="0.48" stop-color="#F01B65"/>
+      <stop offset="1" stop-color="#7043D9"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="1600" fill="#101010"/>
+  <rect width="1600" height="1600" fill="url(#glow)"/>
+
+  <rect x="400" y="252" width="800" height="800" rx="113" fill="url(#frame)"/>
+  <rect x="414" y="266" width="772" height="772" rx="100" fill="white"/>
+  <rect x="504" y="355" width="592" height="594" fill="#F1F1F1"/>
+  <text x="800" y="671" text-anchor="middle" fill="#555555" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="400">Client logo</text>
+
+  <text x="800" y="1293" text-anchor="middle" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="400">Social Media Management</text>
+  <rect x="652" y="1378" width="296" height="18" rx="9" fill="url(#frame)"/>
+</svg>

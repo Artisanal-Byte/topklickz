@@ -15,7 +15,18 @@ const site = await reader.singletons.site.read();
 <Layout title="Work | TOPKLICKZ" description="Selected work by TOPKLICKZ across brand, digital and web experiences.">
 	<Header navbar={site?.navbar} />
 	<PortfolioHero projectName="Selected work" projectCount={24} image="" />
-	<ProjectsSection showImages={false} showCategorySections={false} />
+	<ProjectsSection
+		showImages={true}
+		showCategorySections={false}
+		imageProjectIds={["easypharmacy", "nymora", "ipa", "bainbridge", "neujin", "sawaca"]}
+		imageOverride="/img/ipa-social-media-management.png"
+		imageFit="contain"
+		imageOverrides={{
+			bainbridge: "/img/social-media-management-light.svg",
+			neujin: "/img/social-media-management-light.svg",
+			sawaca: "/img/social-media-management-light.svg",
+		}}
+	/>
 	<Cta cta={site?.cta} />
 	<Footer footer={site?.footer} />
 </Layout>

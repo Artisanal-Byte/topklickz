@@ -7,9 +7,20 @@ import {
 interface Props {
 	showImages?: boolean;
 	showCategorySections?: boolean;
+	imageProjectIds?: string[];
+	imageOverride?: string;
+	imageOverrides?: Record<string, string>;
+	imageFit?: "cover" | "contain";
 }
 
-const { showImages = true, showCategorySections = true } = Astro.props as Props;
+const {
+	showImages = true,
+	showCategorySections = true,
+	imageProjectIds,
+	imageOverride,
+	imageOverrides,
+	imageFit = "cover",
+} = Astro.props as Props;
 const linkedProjectIds = new Set([
 	"easypharmacy",
 	"nymora",
@@ -70,6 +81,13 @@ const filters = [
 ];
 
 const uniqueProjectIds = projects.map((project) => project.id);
+const getProjectImage = (project: (typeof projects)[number]) => {
+	if (!showImages || (imageProjectIds && !imageProjectIds.includes(project.id))) {
+		return "";
+	}
+
+	return imageOverrides?.[project.id] ?? imageOverride ?? project.image;
+};
 ---
 
 <section
@@ -257,15 +275,16 @@ const uniqueProjectIds = projects.map((project) => project.id);
 													bg-[#f4f4f4]"
 									>
 										<img
-											src={
-												showImages ? project.image : ""
-											}
+																			src={getProjectImage(project)}
 											alt={
 												showImages
 													? `${project.title} project`
 													: ""
 											}
-											class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+																			class:list={[
+																				"h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]",
+																				imageFit === "contain" ? "object-contain bg-white" : "object-cover",
+																			]}
 											loading="lazy"
 										/>
 										<div
@@ -281,15 +300,13 @@ const uniqueProjectIds = projects.map((project) => project.id);
 								) : (
 									<div class="relative block aspect-[1.34/1] w-full overflow-hidden rounded-[4px] bg-[#f4f4f4]">
 										<img
-											src={
-												showImages ? project.image : ""
-											}
+																			src={getProjectImage(project)}
 											alt={
 												showImages
 													? `${project.title} project`
 													: ""
 											}
-											class="h-full w-full object-cover"
+																			class:list={["h-full w-full", imageFit === "contain" ? "object-contain bg-white" : "object-cover"]}
 											loading="lazy"
 										/>
 									</div>

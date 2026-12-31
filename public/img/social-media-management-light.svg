@@ -1,0 +1,29 @@
+<svg width="1072" height="1082" viewBox="0 0 1072 1082" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lightFrame" x1="270" y1="164" x2="818" y2="712" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9143"/>
+      <stop offset="0.48" stop-color="#F01B68"/>
+      <stop offset="1" stop-color="#7045D1"/>
+    </linearGradient>
+    <linearGradient id="lightText" x1="130" y1="840" x2="940" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF9945"/>
+      <stop offset="0.48" stop-color="#EE276B"/>
+      <stop offset="1" stop-color="#7045D1"/>
+    </linearGradient>
+    <filter id="softGlow" x="190" y="80" width="708" height="718" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="23"/>
+    </filter>
+    <filter id="shadow" x="235" y="129" width="618" height="618" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="11" stdDeviation="16" flood-color="#F32D74" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <rect width="1072" height="1082" fill="white"/>
+  <rect x="270" y="164" width="548" height="548" rx="78" fill="url(#lightFrame)" opacity="0.34" filter="url(#softGlow)"/>
+  <rect x="270" y="164" width="548" height="548" rx="78" fill="white" stroke="url(#lightFrame)" stroke-width="9" filter="url(#shadow)"/>
+  <rect x="340" y="234" width="408" height="405" fill="#F1F1F1"/>
+  <text x="544" y="451" text-anchor="middle" fill="#4D4D4D" font-family="Arial, Helvetica, sans-serif" font-size="38" font-weight="400">Client logo</text>
+
+  <text x="536" y="874" text-anchor="middle" fill="url(#lightText)" font-family="Arial, Helvetica, sans-serif" font-size="50" font-weight="400">Social Media Management</text>
+  <rect x="441" y="934" width="204" height="13" rx="6.5" fill="url(#lightFrame)"/>
+</svg>
