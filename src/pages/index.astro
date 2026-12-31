@@ -8,16 +8,25 @@ import config from "../../keystatic.config";
 import Studio from "../components/Studio.astro";
 import Services from "../components/Services.astro";
 import Work from "../components/Work.astro";
-import TrustedBrands from "../components/trustedBrands.astro";
 import Testimonials from "../components/Testimonials.astro";
-import FieldNotes from "../components/FieldNotes.astro";
+import LatestBlog from "../components/blog/LatestBlog.astro";
 import TeamCulture from "../components/TeamCulture.astro";
 import Faq from "../components/Faq.astro";
 import Cta from "../components/Cta.astro";
 import Footer from "../components/Footer.astro";
+import { cleanPreviewText } from "../lib/text";
 
 const reader = createReader(process.cwd(), config);
 const site = await reader.singletons.site.read();
+const blog = await reader.singletons.blog.read();
+const journalInsights = (blog?.latestInsights?.posts ?? []).slice(0, 3).map((post) => ({
+  image: post.image ?? "/img/blog.png",
+  imageAlt: post.imageAlt ?? post.title,
+  category: post.badge ?? "NEWS",
+  title: post.title,
+  description: cleanPreviewText(post.description),
+  link: `/posts/${post.slug}`,
+}));
 ---
 
 <Layout
@@ -30,9 +39,14 @@ const site = await reader.singletons.site.read();
   <Studio studio={site?.studio} />
   <Services services={site?.services} />
   <Work work={site?.work} />
-  <TrustedBrands trustedBrands={site?.trustedBrands} />
+  <LatestBlog
+    title="The Klick "
+    titleHighlight="Journal"
+    viewAllText="See All"
+    viewAllLink="/blog"
+    insights={journalInsights}
+  />
   <Testimonials testimonials={site?.testimonials} />
-  <FieldNotes fieldNotes={site?.fieldNotes} />
   <TeamCulture teamCulture={site?.teamCulture} />
   <Faq faq={site?.faq} />
   <Cta cta={site?.cta} />

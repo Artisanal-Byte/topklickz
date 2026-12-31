@@ -12,6 +12,9 @@ interface Insight {
 
 interface Props {
 	title?: string;
+	titleHighlight?: string;
+	viewAllText?: string;
+	viewAllLink?: string;
 	insights?: Insight[];
 }
 
@@ -44,6 +47,9 @@ const defaultInsights: Insight[] = [
 
 const {
 	title = "Latest insights",
+	titleHighlight,
+	viewAllText,
+	viewAllLink,
 	insights = defaultInsights,
 } = Astro.props;
 ---
@@ -51,10 +57,21 @@ const {
 <section class="w-full bg-white py-12 lg:py-16">
 	<div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
 		<!-- Header -->
-		<div class="mb-8">
-			<h2 class="text-[25px] font-semibold text-black">
+		<div class="mb-8 flex items-center justify-between gap-6 sm:mb-10">
+			<h2 class="font-clash text-[30px] font-semibold leading-none tracking-[-0.04em] text-black sm:text-[38px] lg:text-[42px]">
 				{title}
+				{titleHighlight && <span class="gradient-text">{titleHighlight}</span>}
 			</h2>
+
+			{viewAllText && viewAllLink && (
+				<a
+					href={viewAllLink}
+					class="group inline-flex shrink-0 items-center gap-2 font-geist text-[12px] font-medium text-black sm:text-[14px]"
+				>
+					{viewAllText}
+					<span class="text-base transition-transform duration-300 group-hover:translate-x-1 sm:text-lg">→</span>
+				</a>
+			)}
 		</div>
 
 		<!-- Cards -->
@@ -67,7 +84,7 @@ const {
 							<div
 								class="
 									relative
-									h-[230px] 
+									aspect-[1.62]
 									w-full
 									overflow-hidden
 									rounded-[14px]
@@ -113,7 +130,7 @@ const {
 							</div>
 
 							<!-- Content -->
-							<div class="pt-5">
+									<div class="pt-5">
 								<h3
 									class="
                                     font-geist
@@ -134,7 +151,7 @@ const {
 									</p>
 								)}
 
-								<div
+											{(item.date || item.readTime) && <div
 									class="
 										mt-5
 										flex
@@ -149,7 +166,7 @@ const {
 									{/* <span>•</span> */}
  
 									<span>{item.readTime}</span>
-								</div>
+											</div>}
 							</div>
 						</a>
 					</article> 
