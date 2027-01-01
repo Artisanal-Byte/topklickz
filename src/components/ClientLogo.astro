@@ -44,7 +44,7 @@ const clientLogos = [
 		image: "/img/client-logos/anand-niketan-official.png",
 		surface: true,
 	},
-	{
+	{ 
 		name: "Sattva Pediatric Clinic",
 		image: "/img/client-logos/sattva-pediatric.png",
 	},
@@ -217,8 +217,7 @@ const clientLogos = [
 									alt={client.name}
 								loading="eager"
 									class:list={[
-										"max-h-[54px] w-auto max-w-[145px] object-contain opacity-90 transition-all duration-300 hover:opacity-100",
-										!client.surface && client.name !== "Indian Pickleball Association" && "brightness-0 invert",
+										"max-h-[54px] w-auto max-w-[145px] object-contain opacity-90 transition-all duration-300 hover:opacity-100 brightness-0 invert",
 									]}
 								/>
 							</div>
