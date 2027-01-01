@@ -78,7 +78,7 @@ export const servicePages: Record<string, ServicePageData> = {
   },
   "brand-identity": {
     slug: "brand-identity", number: "01", category: "Brand Identity", title: "Brand", gradientTitle: "Identity.",
-    description: "We turn the right strategy into a distinctive visual system that people recognise, remember and trust.", image: "/uploads/services/services/items/0/image.png", imageAlt: "Brand identity design",
+    description: "Your brand deserves more than a good-looking logo. It needs a personality, a point of view, and an identity people recognise without checking the name twice. We bring all the pieces together to create a brand that feels truly yours.", image: "/uploads/services/services/items/0/image.png", imageAlt: "Brand identity design",
     cta: {
       title: "LET’S GIVE YOUR BRAND",
       highlight: "ITS OWN IDENTITY.",
